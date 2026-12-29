@@ -1,0 +1,2276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Agent 技能书：56 个技能的交互式学习地图。概念、实操、作品、传授四维点亮，点亮进度、实战任务与产出记录全部自动保存到本地知识库；8 大领域、5 个阶段、4 个实战项目与 94 个已核验学习资源。">
+  <title>Agent 技能书 · 把 Agent 学成一套可交付的能力</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c2733'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23f7f1e4'%3EA%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f3efe6;
+  --bg-soft: #ece6da;
+  --panel: #fbf8f1;
+  --panel-2: #f6f1e6;
+  --ink: #1c2733;
+  --ink-2: #3c4754;
+  --muted: #7b7569;
+  --line: #dcd3c1;
+  --line-2: #e9e2d4;
+  --accent: #b64e2a;
+  --accent-dark: #8d371c;
+  --teal: #1f5d63;
+  --gold: #b4853e;
+  --blue: #2f5d8a;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 18px 44px rgba(54, 42, 24, 0.08);
+  --shadow-sm: 0 6px 18px rgba(54, 42, 24, 0.06);
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --d1: #a34a2c; --d2: #2b6676; --d3: #4f7b45; --d4: #8a5a2b;
+  --d5: #5b5b8f; --d6: #8a4a6a; --d7: #3f6a92; --d8: #6f6250;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(182, 78, 42, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(31, 93, 99, 0.08), transparent 55%),
+    linear-gradient(180deg, #f6f2e9 0%, var(--bg) 46%, #efe9dd 100%);
+  background-attachment: fixed;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35;
+  background-image: radial-gradient(rgba(40, 30, 15, 0.06) 0.6px, transparent 0.6px);
+  background-size: 5px 5px;
+}
+::selection { background: rgba(182, 78, 42, 0.22); }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.wrap { width: min(1360px, calc(100% - 72px)); margin: 0 auto; position: relative; z-index: 1; }
+@media (max-width: 760px) { .wrap { width: calc(100% - 32px); } }
+
+/* ===== Header ===== */
+.site-head {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(244, 240, 231, 0.86);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border-bottom: 1px solid rgba(180, 168, 148, 0.55);
+}
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0 8px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 12px; flex: 0 0 auto;
+  background: var(--ink); color: #f7f1e4; display: grid; place-items: center;
+  font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15), 0 6px 14px rgba(28,39,51,.18);
+}
+.brand-name { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.15; }
+.brand-sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.save-hint { font-size: 12px; color: var(--muted); margin-right: 4px; }
+@media (max-width: 860px) { .save-hint { display: none; } .topbar { padding: 10px 0 6px; gap: 10px; } .top-actions { gap: 6px; } .brand-sub { display: none; } }
+@media (max-width: 520px) { .top-actions .btn span.btn-long { display: none; } .brand-mark { width: 36px; height: 36px; border-radius: 10px; } .brand-name { font-size: 16px; } .topbar { align-items: flex-start; } }
+
+.tabs { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  border: 0; background: transparent; color: var(--ink-2); white-space: nowrap;
+  padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 7px; transition: background .18s, color .18s;
+}
+.tab .tab-num { font-family: var(--mono); font-size: 10px; opacity: 0.55; font-weight: 500; }
+.tab:hover { background: rgba(28, 39, 51, 0.07); }
+.tab.active { background: var(--ink); color: #f8f2e6; box-shadow: 0 5px 12px rgba(28, 39, 51, 0.18); }
+.tab.active .tab-num { opacity: 0.7; }
+.tab-count { font-family: var(--mono); font-size: 10px; background: rgba(182, 78, 42, 0.12); color: var(--accent-dark); border-radius: 999px; padding: 1px 6px; }
+.tab.active .tab-count { background: rgba(255,255,255,.16); color: #f8f2e6; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid var(--line); background: rgba(251, 248, 241, 0.6); color: var(--ink);
+  padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  transition: transform .16s, background .16s, border-color .16s, box-shadow .16s;
+  text-decoration: none; line-height: 1.2; white-space: nowrap;
+}
+.btn:hover { background: var(--panel); border-color: #bfb39d; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.primary { background: var(--ink); color: #f8f2e6; border-color: var(--ink); }
+.btn.primary:hover { background: #2a3949; border-color: #2a3949; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff8ee; }
+.btn.accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn.lg { padding: 12px 20px; font-size: 14px; }
+.btn.ghost { background: transparent; }
+.btn-arrow { font-family: var(--mono); font-size: 13px; }
+
+:where(button, a, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ===== Hero ===== */
+main { padding-bottom: 80px; min-height: 70vh; }
+.view { animation: rise .38s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.68fr); gap: 48px; align-items: center; padding: 64px 0 42px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-dark); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); display: inline-block; }
+.hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(42px, 5.6vw, 78px); line-height: 1.1; letter-spacing: -0.025em; margin: 18px 0 20px; }
+.hero h1 em { font-style: normal; color: var(--accent); position: relative; white-space: nowrap; }
+.hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.04em; height: 0.14em; background: linear-gradient(90deg, rgba(182,78,42,.45), rgba(182,78,42,.06)); border-radius: 99px; z-index: -1; }
+.hero-lead { font-size: 16.5px; color: var(--ink-2); max-width: 640px; line-height: 1.8; }
+.hero-lead strong { color: var(--ink); font-weight: 700; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; align-items: center; }
+.hero-note { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
+
+.hero-panel {
+  background: linear-gradient(160deg, #23303f 0%, #1b2531 60%, #18212b 100%); color: #f3ecdf;
+  border-radius: 26px; padding: 26px 26px 22px; position: relative; overflow: hidden;
+  box-shadow: 0 28px 60px rgba(24, 33, 43, 0.28), inset 0 0 0 1px rgba(255,255,255,.07);
+}
+.hero-panel::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; right: -80px; top: -90px; background: radial-gradient(circle, rgba(182,78,42,.45), transparent 68%); pointer-events: none; }
+.hp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 236, 223, 0.62); }
+.hp-dot { display: inline-flex; align-items: center; gap: 7px; }
+.hp-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e0905f; box-shadow: 0 0 10px rgba(224,144,95,.9); }
+.hp-number { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 12px; position: relative; z-index: 1; }
+.hp-number b { font-family: var(--serif); font-size: 66px; font-weight: 600; line-height: 0.95; letter-spacing: -0.03em; }
+.hp-number span { font-family: var(--mono); font-size: 13px; color: rgba(243, 236, 223, 0.62); }
+.hp-label { font-size: 13px; color: rgba(243, 236, 223, 0.74); }
+.hp-bar { height: 7px; background: rgba(255,255,255,.1); border-radius: 99px; margin: 14px 0 16px; overflow: hidden; }
+.hp-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d26a3f, #e7b068); transition: width .4s cubic-bezier(.2,.7,.2,1); }
+.hp-dims { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); }
+.hp-dim { display: flex; gap: 9px; align-items: flex-start; font-size: 12px; color: rgba(243, 236, 223, 0.78); }
+.hp-dim b { color: #f3ecdf; font-weight: 600; display: block; font-size: 12.5px; }
+.hp-dim i { width: 5px; height: 5px; border-radius: 50%; background: #e0905f; margin-top: 7px; flex: 0 0 auto; }
+@media (max-width: 980px) { .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 44px; } .hero-panel { max-width: 560px; } }
+@media (max-width: 520px) { .hero h1 { font-size: clamp(38px, 11vw, 52px); } .hero-panel { padding: 20px; } .hp-number b { font-size: 54px; } }
+
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 10px 0 8px; }
+.stat-card { background: rgba(251, 248, 241, 0.68); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 18px; display: flex; align-items: baseline; gap: 12px; }
+.stat-card b { font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1; color: var(--ink); }
+.stat-card span { font-size: 12px; color: var(--muted); }
+.stat-card small { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 760px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+
+/* ===== Sections ===== */
+.section { padding: 52px 0 0; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.section-head h2 { font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.section-head .kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 7px; display: block; }
+.section-head p { color: var(--muted); max-width: 620px; font-size: 14px; margin-top: 7px; }
+.section-head .head-actions { display: flex; gap: 8px; flex: 0 0 auto; flex-wrap: wrap; }
+@media (max-width: 720px) { .section-head { align-items: flex-start; flex-direction: column; gap: 12px; } .section { padding-top: 38px; } }
+
+.page-head { padding: 44px 0 26px; }
+.page-head .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-dark); }
+.page-head h1 { font-family: var(--serif); font-size: clamp(34px, 4.4vw, 54px); line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0 12px; }
+.page-head p { color: var(--ink-2); max-width: 820px; font-size: 15.5px; line-height: 1.8; }
+.page-head .page-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.page-head .page-meta b { color: var(--ink); font-weight: 600; }
+
+/* ===== Domain cards ===== */
+.domain-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1120px) { .domain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .domain-grid { grid-template-columns: 1fr; } }
+.domain-card {
+  position: relative; border: 1px solid var(--line); border-radius: var(--radius-md);
+  background: rgba(251, 248, 241, 0.74); padding: 20px 20px 16px; overflow: hidden;
+  transition: transform .2s, box-shadow .2s, border-color .2s; display: flex; flex-direction: column; gap: 9px;
+  text-align: left; color: inherit; cursor: pointer;
+}
+.domain-card:hover { transform: translateY(-3px); border-color: #c5b8a2; box-shadow: var(--shadow-sm); }
+.domain-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--dc); opacity: 0.9; }
+.dc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dc-num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--dc); font-weight: 600; }
+.dc-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.dc-title { font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.dc-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; min-height: 2.9em; }
+.dc-question { font-size: 11.5px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 8px; line-height: 1.5; }
+.dc-foot { margin-top: auto; padding-top: 10px; }
+.dc-progress { height: 4px; background: var(--line-2); border-radius: 99px; overflow: hidden; margin-bottom: 7px; }
+.dc-progress i { display: block; height: 100%; background: var(--dc); border-radius: inherit; transition: width .4s; }
+.dc-counts { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.dc-counts b { color: var(--ink); font-weight: 600; }
+.dc-mastered { color: var(--dc); }
+
+/* ===== Overview extra ===== */
+.phase-rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.phase-mini {
+  text-align: left; border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(251,248,241,.64);
+  padding: 16px; display: flex; flex-direction: column; gap: 6px; transition: transform .18s, border-color .18s, background .18s;
+}
+.phase-mini:hover { transform: translateY(-2px); border-color: #c2b49d; background: var(--panel); }
+.pm-week { font-family: var(--mono); font-size: 10px; color: var(--accent-dark); letter-spacing: 0.04em; }
+.pm-title { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.25; }
+.pm-tag { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.pm-foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.pm-foot b { color: var(--ink); font-weight: 600; }
+@media (max-width: 980px) { .phase-rail { grid-template-columns: repeat(2, 1fr); } .phase-mini:last-child { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .phase-rail { grid-template-columns: 1fr; } .phase-mini:last-child { grid-column: auto; } }
+
+.rule-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.rule-card { background: rgba(251,248,241,.58); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; }
+.rule-card .rule-num { font-family: var(--serif); font-size: 30px; color: var(--accent); line-height: 1; }
+.rule-card h3 { font-family: var(--serif); font-size: 18px; margin: 8px 0 6px; }
+.rule-card p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) { .rule-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .rule-grid { grid-template-columns: 1fr; } }
+
+.project-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 1000px) { .project-strip { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .project-strip { grid-template-columns: 1fr; } }
+.project-mini { text-align: left; border: 1px solid var(--line); background: rgba(251,248,241,.7); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 7px; transition: transform .18s, box-shadow .18s; color: inherit; }
+.project-mini:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+.project-mini .pj-num { font-family: var(--mono); font-size: 10px; color: var(--accent-dark); letter-spacing: .08em; }
+.project-mini h3 { font-family: var(--serif); font-size: 19px; line-height: 1.3; }
+.project-mini p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.project-mini .pj-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+/* ===== Map view ===== */
+.map-grid { display: grid; grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr); gap: 20px; align-items: start; }
+@media (max-width: 980px) { .map-grid { grid-template-columns: 1fr; } }
+.radar-panel { border: 1px solid var(--line); border-radius: var(--radius-lg); background: rgba(251,248,241,.72); padding: 20px 20px 14px; position: sticky; top: 126px; }
+@media (max-width: 980px) { .radar-panel { position: static; } }
+.rp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rp-head h3 { font-family: var(--serif); font-size: 19px; }
+.rp-head span { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.radar-wrap { position: relative; width: 100%; height: 390px; margin-top: 4px; }
+.radar-wrap canvas { width: 100%; height: 100%; display: block; }
+.radar-legend { display: flex; justify-content: center; gap: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); padding: 4px 0 6px; flex-wrap: wrap; }
+.legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 5px; vertical-align: 0; }
+.legend-dot.full { background: transparent; border: 1.5px solid #b7ab97; }
+.map-side .domain-grid { margin-bottom: 14px; }
+.map-note { border: 1px dashed #cdbfa8; border-radius: var(--radius-md); padding: 14px 16px; font-size: 12.5px; color: var(--ink-2); background: rgba(251,248,241,.5); line-height: 1.7; }
+.map-note b { font-family: var(--mono); font-size: 11px; color: var(--accent-dark); display: block; margin-bottom: 3px; letter-spacing: .04em; }
+
+/* ===== Filters ===== */
+.filter-panel { border: 1px solid var(--line); background: rgba(251,248,241,.68); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 22px; display: flex; flex-direction: column; gap: 11px; }
+.filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filter-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; flex: 0 0 auto; margin-right: 2px; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--ink-2); border-radius: 999px; padding: 5px 11px; font-size: 12px; line-height: 1.3; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
+.chip:hover { border-color: #bcae97; background: rgba(255,255,255,.4); }
+.chip.active { background: var(--ink); border-color: var(--ink); color: #f8f2e6; }
+.chip .chip-count { font-family: var(--mono); font-size: 10px; opacity: .6; margin-left: 4px; }
+.search-box { position: relative; flex: 1 1 220px; min-width: 180px; }
+.search-box input { width: 100%; border: 1px solid var(--line); background: rgba(255,255,255,.52); border-radius: 999px; padding: 8px 14px 8px 34px; font-size: 13px; color: var(--ink); outline: none; }
+.search-box input:focus { border-color: #b3a48d; background: var(--panel); box-shadow: 0 0 0 3px rgba(182,78,42,.08); }
+.search-box::before { content: "⌕"; position: absolute; left: 13px; top: 50%; transform: translateY(-52%); font-size: 18px; color: var(--muted); line-height: 1; }
+select.control { border: 1px solid var(--line); background: rgba(255,255,255,.52); border-radius: 999px; padding: 7px 12px; font-size: 12px; color: var(--ink); }
+.result-line { font-family: var(--mono); font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.result-line b { color: var(--ink); font-weight: 600; }
+.empty-state { border: 1px dashed var(--line); border-radius: var(--radius-md); padding: 34px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* ===== Skill tree ===== */
+.skill-group { margin-bottom: 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: rgba(251,248,241,.5); overflow: hidden; }
+.sg-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line-2); background: linear-gradient(90deg, color-mix(in srgb, var(--dc) 7%, transparent), transparent 55%); }
+.sg-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.sg-num { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--dc); letter-spacing: .08em; }
+.sg-title h3 { font-family: var(--serif); font-size: 21px; line-height: 1.3; }
+.sg-title span { font-size: 12px; color: var(--muted); }
+.sg-progress { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; min-width: 170px; }
+.sg-progress .bar { flex: 1; width: 110px; height: 5px; background: var(--line-2); border-radius: 99px; overflow: hidden; }
+.sg-progress .bar i { display: block; height: 100%; width: 0; background: var(--dc); border-radius: inherit; transition: width .35s; }
+.sg-progress span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.sg-progress span b { color: var(--ink); font-weight: 600; }
+@media (max-width: 720px) { .sg-head { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; } .sg-progress { width: 100%; } .sg-progress .bar { width: auto; flex: 1; } .sg-title { flex-wrap: wrap; gap: 6px 10px; } .sg-title h3 { font-size: 19px; } }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px; align-items: start; }
+@media (max-width: 1040px) { .skills-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .skills-grid { padding: 12px; gap: 10px; } }
+
+.skill-card { border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(255, 253, 248, 0.74); padding: 15px 16px 12px; display: flex; flex-direction: column; gap: 7px; transition: box-shadow .2s, border-color .2s, background .2s; position: relative; }
+.skill-card:hover { border-color: #c8bba5; box-shadow: 0 10px 22px rgba(54,42,24,.06); }
+.skill-card.mastered { border-color: color-mix(in srgb, var(--dc) 50%, var(--line)); background: linear-gradient(160deg, rgba(255,253,248,.95), color-mix(in srgb, var(--dc) 6%, #fffdf8)); }
+.skill-card.mastered::after { content: "已掌握"; position: absolute; top: 13px; right: 14px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; color: color-mix(in srgb, var(--dc) 80%, #000); background: color-mix(in srgb, var(--dc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--dc) 32%, transparent); padding: 2px 7px; border-radius: 99px; }
+.skill-card.mastered .sc-top { padding-right: 64px; }
+.sc-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.kind-pill { font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; border-radius: 4px; padding: 2px 6px; border: 1px solid transparent; white-space: nowrap; }
+.kind-pill.theory { color: #1f5d63; background: rgba(31,93,99,.08); border-color: rgba(31,93,99,.2); }
+.kind-pill.engineering { color: #8a5a18; background: rgba(180,133,62,.10); border-color: rgba(180,133,62,.24); }
+.kind-pill.delivery { color: #8d371c; background: rgba(182,78,42,.08); border-color: rgba(182,78,42,.22); }
+.level-tag { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.sc-code { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-left: auto; }
+.skill-card.mastered .sc-code { display: none; }
+.sc-title { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -0.005em; margin-top: 1px; }
+.sc-summary { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+.sc-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.sc-tag { font-family: var(--mono); font-size: 9.5px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 5px; }
+
+.lights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 5px; }
+.light-btn { display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: rgba(246,241,230,.55); color: var(--muted); border-radius: 9px; padding: 6px 4px; font-size: 11.5px; font-weight: 500; transition: background .16s, border-color .16s, color .16s, transform .12s; line-height: 1.2; }
+.light-btn:hover { border-color: #bcae97; color: var(--ink-2); background: rgba(255,255,255,.7); }
+.light-btn:active { transform: scale(.97); }
+.light-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #b9ad99; background: transparent; flex: 0 0 auto; transition: background .16s, border-color .16s, box-shadow .16s; }
+.light-btn.on { border-color: color-mix(in srgb, var(--dc) 48%, var(--line)); color: color-mix(in srgb, var(--dc) 88%, #000); background: color-mix(in srgb, var(--dc) 9%, #fffdf8); font-weight: 600; }
+.light-btn.on .light-dot { background: var(--dc); border-color: var(--dc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dc) 16%, transparent); }
+@media (max-width: 360px) { .light-btn { font-size: 10.5px; gap: 4px; } .lights { gap: 4px; } }
+
+.skill-detail { border-top: 1px dashed var(--line-2); margin-top: 5px; padding-top: 8px; }
+.skill-detail summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .02em; user-select: none; }
+.skill-detail summary::-webkit-details-marker { display: none; }
+.skill-detail summary::after { content: "＋"; font-size: 13px; line-height: 1; color: var(--ink-2); }
+.skill-detail[open] summary::after { content: "－"; }
+.skill-detail summary:hover { color: var(--ink); }
+.sd-body { padding-top: 10px; display: flex; flex-direction: column; gap: 11px; }
+.sd-key { font-size: 12.5px; line-height: 1.7; color: var(--ink); background: color-mix(in srgb, var(--dc) 6%, #fffdf8); border-left: 2px solid var(--dc); padding: 7px 10px; border-radius: 0 6px 6px 0; }
+.sd-block h4 { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+.sd-block ol, .sd-block ul { padding-left: 17px; margin: 0; display: flex; flex-direction: column; gap: 3px; }
+.sd-block ol { list-style: decimal; }
+.sd-block ul { list-style: none; }
+.sd-block li { font-size: 12px; line-height: 1.65; color: var(--ink-2); }
+.sd-block ul li { position: relative; padding-left: 12px; }
+.sd-block ul li::before { content: "✓"; position: absolute; left: 0; top: 0; font-size: 10px; color: var(--dc); }
+.sd-prereq { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.sd-prereq span { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-right: 3px; }
+.sd-prereq button { border: 1px solid var(--line); background: transparent; border-radius: 999px; font-size: 10.5px; padding: 2px 8px; color: var(--ink-2); }
+.sd-prereq button:hover { background: var(--panel); border-color: #bfb39d; }
+.sd-res { display: flex; flex-wrap: wrap; gap: 5px; }
+.sd-res a { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; text-decoration: none; font-size: 10.5px; line-height: 1.35; color: var(--ink-2); border: 1px solid var(--line); background: rgba(255,255,255,.4); padding: 3px 8px; border-radius: 6px; transition: border-color .15s, background .15s; }
+.sd-res a:hover { border-color: #bcae97; background: var(--panel); }
+.sd-res .r-ico { font-family: var(--mono); font-size: 8.5px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 3px; padding: 0 3px; }
+.sd-res .r-ico.bili { color: #b0485a; border-color: rgba(176,72,90,.25); }
+.sd-res .r-ico.github { color: #1c2733; }
+.sd-res .r-ico.doc { color: #2f5d8a; border-color: rgba(47,93,138,.25); }
+
+/* ===== Roadmap ===== */
+.roadmap-top { display: grid; grid-template-columns: 1.4fr .6fr; gap: 16px; margin-bottom: 22px; }
+.rhythm-panel { border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(251,248,241,.7); padding: 18px 20px; }
+.rhythm-panel h3 { font-family: var(--serif); font-size: 19px; margin-bottom: 8px; }
+.rhythm-panel p { font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+.rhythm-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+.rhythm-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.rhythm-item b { font-family: var(--mono); font-size: 10px; color: var(--accent-dark); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; margin-top: 2px; flex: 0 0 auto; font-weight: 500; }
+.rhythm-total { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.rhythm-total b { font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--accent); }
+.rhythm-total span { font-size: 12px; color: var(--muted); }
+@media (max-width: 860px) { .roadmap-top { grid-template-columns: 1fr; } }
+
+.roadmap { position: relative; display: flex; flex-direction: column; gap: 16px; }
+.roadmap::before { content: ""; position: absolute; left: 31px; top: 28px; bottom: 28px; width: 1px; background: linear-gradient(180deg, var(--line), #c7b8a1, var(--line)); z-index: 0; }
+.phase-card { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; z-index: 1; }
+.phase-node { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 20px; }
+.phase-node .circle { width: 46px; height: 46px; border-radius: 50%; background: var(--panel); border: 1px solid #cbbca5; display: grid; place-items: center; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--accent-dark); box-shadow: 0 4px 12px rgba(54,42,24,.08); }
+.phase-node > span:not(.circle) { font-family: var(--mono); font-size: 9px; color: var(--muted); writing-mode: vertical-rl; letter-spacing: .06em; }
+.phase-node .circle { writing-mode: horizontal-tb; letter-spacing: 0; }
+.phase-body { border: 1px solid var(--line); border-radius: var(--radius-lg); background: rgba(251,248,241,.76); padding: 20px 22px 18px; }
+.pb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.pb-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--accent-dark); margin-bottom: 5px; }
+.pb-head h2 { font-family: var(--serif); font-size: 24px; line-height: 1.25; }
+.pb-head h2 small { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 10px; white-space: nowrap; }
+.pb-progress { min-width: 150px; flex: 0 0 auto; text-align: right; }
+.pb-progress b { font-family: var(--serif); font-size: 24px; color: var(--ink); line-height: 1; }
+.pb-progress span { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.pb-bar { height: 4px; background: var(--line-2); border-radius: 99px; overflow: hidden; margin: 5px 0 0; }
+.pb-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #d4955b); border-radius: inherit; transition: width .35s; }
+.pb-summary { font-size: 13.5px; color: var(--ink-2); line-height: 1.8; margin: 12px 0 14px; max-width: 900px; }
+.pb-block { margin-top: 12px; }
+.pb-block h4 { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+.pb-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pb-outcomes li { font-size: 12px; line-height: 1.6; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px 8px 25px; position: relative; background: rgba(255,255,255,.28); }
+.pb-outcomes li::before { content: "→"; position: absolute; left: 9px; top: 8px; font-family: var(--mono); font-size: 10px; color: var(--accent); }
+@media (max-width: 1000px) { .pb-outcomes { grid-template-columns: 1fr; } }
+.pb-gate { border-left: 2px solid var(--accent); padding: 2px 0 2px 12px; }
+.pb-gate li { font-size: 12px; color: var(--ink-2); line-height: 1.7; position: relative; padding-left: 12px; }
+.pb-gate li::before { content: "◇"; position: absolute; left: 0; top: 0; font-size: 9px; color: var(--accent); }
+.pb-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+.mini-skill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: rgba(255,255,255,.36); color: var(--ink-2); border-radius: 999px; padding: 4px 9px; font-size: 11px; line-height: 1.3; transition: border-color .15s, background .15s; }
+.mini-skill:hover { border-color: #c0b199; background: var(--panel); }
+.mini-skill .ms-dots { display: inline-flex; gap: 2px; }
+.mini-skill .ms-dots i { width: 5px; height: 5px; border-radius: 50%; border: 1px solid #c2b5a0; display: block; }
+.mini-skill .ms-dots i.on { background: var(--accent); border-color: var(--accent); }
+.mini-skill.full { border-color: rgba(182,78,42,.4); background: rgba(182,78,42,.06); color: var(--accent-dark); }
+.pb-projects { display: flex; flex-wrap: wrap; gap: 7px; }
+.pb-projects button { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 600; }
+.pb-projects button:hover { background: var(--ink); color: #f8f2e6; }
+@media (max-width: 640px) { .phase-card { grid-template-columns: 40px 1fr; gap: 10px; } .roadmap::before { left: 19px; } .phase-node .circle { width: 38px; height: 38px; font-size: 16px; } .phase-body { padding: 16px; } .pb-head h2 { font-size: 21px; } .pb-head h2 small { display: block; margin: 4px 0 0; } .phase-node > span:not(.circle) { display: none; } }
+
+/* ===== Lab ===== */
+.lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 1000px) { .lab-grid { grid-template-columns: 1fr; } }
+.project-card { border: 1px solid var(--line); border-radius: var(--radius-lg); background: rgba(251,248,241,.76); padding: 22px 22px 18px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 11px; }
+.project-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), #d6a064, transparent); }
+.pc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pc-num { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--accent); opacity: .85; }
+.pc-stage { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+.pc-title { font-family: var(--serif); font-size: 26px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.pc-tagline { font-size: 13px; color: var(--accent-dark); font-weight: 500; line-height: 1.5; margin-top: -4px; }
+.pc-summary { font-size: 13px; color: var(--ink-2); line-height: 1.8; }
+.pc-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.pc-meta b { color: var(--ink); font-weight: 600; }
+.pc-block h4 { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+.pc-skills { display: flex; flex-wrap: wrap; gap: 5px; }
+.pc-skills button { border: 1px solid var(--line); background: rgba(255,255,255,.36); color: var(--ink-2); border-radius: 999px; padding: 3px 8px; font-size: 10.5px; line-height: 1.3; }
+.pc-skills button:hover { border-color: #bfb29c; background: var(--panel); }
+.pc-tasks { display: flex; flex-direction: column; gap: 5px; }
+.pc-task { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); cursor: pointer; padding: 5px 8px; border-radius: 8px; transition: background .15s; }
+.pc-task:hover { background: rgba(255,255,255,.44); }
+.pc-task input { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; border: 1.5px solid #bcae97; border-radius: 5px; flex: 0 0 auto; margin: 2px 0 0; background: rgba(255,255,255,.4); display: grid; place-items: center; transition: background .15s, border-color .15s; cursor: pointer; }
+.pc-task input::after { content: "✓"; font-size: 10px; line-height: 1; color: #fff; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
+.pc-task input:checked { background: var(--accent); border-color: var(--accent); }
+.pc-task input:checked::after { opacity: 1; transform: scale(1); }
+.pc-task input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(123,117,105,.5); }
+.pc-progress { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.pc-progress .bar { flex: 1; height: 5px; border-radius: 99px; background: var(--line-2); overflow: hidden; }
+.pc-progress .bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width .35s; }
+.pc-progress span { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
+.pc-deliverables { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; }
+.pc-deliverables li { font-size: 11.5px; color: var(--ink-2); line-height: 1.6; padding-left: 12px; position: relative; }
+.pc-deliverables li::before { content: "▪"; position: absolute; left: 0; top: 0; color: var(--gold); font-size: 10px; }
+@media (max-width: 560px) { .pc-deliverables { grid-template-columns: 1fr; } .project-card { padding: 18px 16px; } .pc-title { font-size: 22px; } }
+.pc-res { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-res a { text-decoration: none; font-size: 10.5px; color: var(--ink-2); border: 1px solid var(--line); background: rgba(255,255,255,.36); border-radius: 6px; padding: 3px 8px; }
+.pc-res a:hover { border-color: #bcae97; background: var(--panel); }
+.pc-res a span { font-family: var(--mono); font-size: 8.5px; color: var(--muted); margin-left: 4px; }
+
+/* ===== Library ===== */
+.lib-toolbar { border: 1px solid var(--line); background: rgba(251,248,241,.68); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 11px; }
+.lib-stats { display: flex; flex-wrap: wrap; gap: 9px 18px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.lib-stats b { color: var(--ink); font-weight: 600; }
+.lib-section { margin-bottom: 28px; }
+.lib-section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.lib-section-head h2 { font-family: var(--serif); font-size: 24px; }
+.lib-section-head span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .res-grid { grid-template-columns: 1fr; } }
+.res-card { border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(251,248,241,.7); padding: 15px 15px 13px; display: flex; flex-direction: column; gap: 7px; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.res-card:hover { transform: translateY(-2px); border-color: #c5b7a0; box-shadow: var(--shadow-sm); }
+.res-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.platform { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .03em; border-radius: 4px; padding: 2px 7px; border: 1px solid transparent; }
+.platform.bilibili { color: #a33f53; background: rgba(163,63,83,.07); border-color: rgba(163,63,83,.2); }
+.platform.github { color: #1c2733; background: rgba(28,39,51,.06); border-color: rgba(28,39,51,.18); }
+.platform.doc { color: #2f5d8a; background: rgba(47,93,138,.07); border-color: rgba(47,93,138,.2); }
+.res-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.res-title { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--ink); word-break: break-word; }
+.res-desc { font-size: 12px; color: var(--ink-2); line-height: 1.68; flex: 1; }
+.res-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 3px; padding-top: 9px; border-top: 1px dashed var(--line-2); }
+.res-used { font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+.res-open { text-decoration: none; font-size: 11.5px; font-weight: 600; color: var(--accent-dark); white-space: nowrap; }
+.res-open:hover { color: var(--accent); }
+
+/* ===== Capability tree ===== */
+.cap-tree {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(720px 180px at 50% 0%, rgba(182, 78, 42, 0.07), transparent 70%),
+    rgba(251, 248, 241, 0.68);
+  padding: 20px 16px 12px;
+  margin-bottom: 18px;
+}
+#view-tree > .cap-tree { margin-bottom: 16px; }
+.ct-scroll { overflow-x: auto; overflow-y: hidden; padding: 2px 2px 8px; scrollbar-width: thin; scrollbar-color: #cfc2ac transparent; }
+.ct-scroll::-webkit-scrollbar { height: 8px; }
+.ct-scroll::-webkit-scrollbar-thumb { background: #d5c8b3; border-radius: 99px; }
+.ct-scroll::-webkit-scrollbar-track { background: transparent; }
+.ct-canvas { min-width: 1110px; padding-top: 2px; }
+.ct-root-wrap { display: flex; justify-content: center; }
+.ct-root {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: linear-gradient(155deg, #243240, var(--ink));
+  color: #f8f2e6; border-radius: 16px; padding: 11px 26px 10px; min-width: 272px;
+  box-shadow: 0 12px 26px rgba(28, 39, 51, 0.2); border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ct-root-kicker { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; color: #d8b7a4; text-transform: uppercase; }
+.ct-root-title { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.25; }
+.ct-root-meta { font-family: var(--mono); font-size: 10px; color: #bcc7cf; }
+.ct-root-meta b { color: #f6d7c2; font-weight: 600; }
+.ct-trunk { width: 1.5px; height: 20px; background: #c7b9a3; margin: 0 auto; }
+.ct-cols { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.ct-cols::before { content: ""; position: absolute; top: 0; left: 6.25%; right: 6.25%; height: 1.5px; background: #c7b9a3; }
+.ct-col { position: relative; padding: 22px 5px 0; }
+.ct-col::before { content: ""; position: absolute; top: 0; left: 50%; width: 1.5px; height: 22px; background: #c7b9a3; }
+.ct-domain {
+  position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 1px;
+  width: 100%; height: 86px; padding: 8px 10px 7px;
+  border: 1px solid color-mix(in srgb, var(--dc) 38%, var(--line)); border-radius: 12px;
+  background: linear-gradient(160deg, #fffdf8, color-mix(in srgb, var(--dc) 8%, #fffdf8));
+  color: inherit; text-align: left; transition: transform .16s, box-shadow .16s, border-color .16s;
+}
+.ct-domain:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--dc) 62%, var(--line)); box-shadow: 0 8px 18px rgba(54, 42, 24, .1); }
+.ct-dom-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.ct-dom-num { font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: .08em; color: var(--dc); }
+.ct-dom-count { font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+.ct-dom-title { font-family: var(--serif); font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-dom-sub { font-size: 10px; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-children { position: relative; display: flex; flex-direction: column; gap: 5px; margin-top: 8px; padding-left: 10px; }
+.ct-children::before { content: ""; position: absolute; left: 3px; top: -8px; bottom: 20px; width: 1.5px; background: #c7b9a3; }
+.ct-leaf {
+  position: relative; display: flex; align-items: center; gap: 5px; width: 100%; height: 40px; padding: 4px 6px;
+  border: 1px solid var(--line-2); border-radius: 9px; background: rgba(255, 253, 248, 0.72); color: var(--ink-2);
+  text-align: left; transition: border-color .16s, background .16s, transform .16s;
+}
+.ct-leaf::before { content: ""; position: absolute; left: -7px; top: 50%; width: 7px; height: 1.5px; background: #c7b9a3; transform: translateY(-50%); }
+.ct-leaf:hover { border-color: color-mix(in srgb, var(--dc) 46%, var(--line)); background: #fffdf8; transform: translateX(2px); }
+.ct-leaf.mastered { border-color: color-mix(in srgb, var(--dc) 56%, var(--line)); background: color-mix(in srgb, var(--dc) 7%, #fffdf8); }
+.ct-dots { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.ct-dots i { display: block; width: 5px; height: 5px; border-radius: 50%; border: 1px solid #c4b7a2; background: transparent; }
+.ct-dots i.on { background: var(--dc); border-color: var(--dc); }
+.ct-leaf-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 11px; line-height: 1.3; font-weight: 500; }
+.ct-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
+  padding: 11px 4px 0; border-top: 1px dashed var(--line-2); margin-top: 6px;
+  font-family: var(--mono); font-size: 10px; color: var(--muted);
+}
+.ct-legend-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-right: 5px; vertical-align: 1px; }
+.ct-hint { display: none; color: var(--accent-dark); }
+@media (max-width: 1160px) { .ct-hint { display: inline; } }
+@media (max-width: 560px) {
+  .cap-tree { padding: 16px 10px 10px; border-radius: var(--radius-md); }
+  .ct-foot { font-size: 9.5px; }
+  .ct-foot > span:last-child { display: none; }
+}
+
+/* ===== Domain color bindings ===== */
+.dc-m1, .sg-m1 { --dc: var(--d1); }
+.dc-m2, .sg-m2 { --dc: var(--d2); }
+.dc-m3, .sg-m3 { --dc: var(--d3); }
+.dc-m4, .sg-m4 { --dc: var(--d4); }
+.dc-m5, .sg-m5 { --dc: var(--d5); }
+.dc-m6, .sg-m6 { --dc: var(--d6); }
+.dc-m7, .sg-m7 { --dc: var(--d7); }
+.dc-m8, .sg-m8 { --dc: var(--d8); }
+.map-side .domain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.map-side .domain-card { padding: 16px 16px 13px; }
+.map-side .dc-sub { min-height: 0; }
+@media (max-width: 560px) { .map-side .domain-grid { grid-template-columns: 1fr; } }
+.phase-card, .skill-group, .skill-card, .project-card { scroll-margin-top: 124px; }
+
+/* ===== Footer ===== */
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0 36px; margin-top: 36px; }
+.footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.footer-inner b { color: var(--ink-2); font-weight: 600; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+.footer-links a:hover { border-color: var(--muted); color: var(--ink); }
+.linklike { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.linklike:hover { color: var(--accent-dark); }
+
+/* ===== Toast / misc ===== */
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); background: var(--ink); color: #f8f2e6; border-radius: 999px; padding: 9px 18px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; z-index: 100; box-shadow: 0 12px 30px rgba(28,39,51,.24); max-width: calc(100vw - 32px); text-align: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== Embedded preview notice & external-link modal ===== */
+.embed-banner { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; padding: 10px 14px; border: 1px solid rgba(182, 78, 42, 0.28); border-radius: 10px; background: rgba(182, 78, 42, 0.07); color: #7a3b23; font-size: 12.5px; line-height: 1.65; }
+.embed-banner[hidden] { display: none; }
+.embed-banner .embed-ico { font-family: var(--mono); font-size: 12px; color: var(--accent); flex: 0 0 auto; margin-top: 1px; }
+body.modal-open { overflow: hidden; }
+.link-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.link-modal[hidden] { display: none; }
+.lm-backdrop { position: absolute; inset: 0; background: rgba(21, 29, 36, 0.48); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.lm-card { position: relative; width: min(560px, 100%); background: #fbf8f1; border: 1px solid var(--line); border-radius: 18px; padding: 24px 24px 20px; box-shadow: 0 24px 70px rgba(20, 25, 30, 0.32); }
+.lm-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 8px; }
+.lm-card h3 { font-family: var(--serif); font-size: 22px; line-height: 1.35; color: var(--ink); margin: 0 0 10px; word-break: break-word; }
+.lm-desc { font-size: 12.5px; line-height: 1.7; color: var(--ink-2); margin: 0 0 14px; }
+.lm-url { width: 100%; font-family: var(--mono); font-size: 11.5px; color: var(--ink); border: 1px solid var(--line-2); border-radius: 8px; background: #fff; padding: 9px 10px; outline: none; user-select: all; }
+.lm-url:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(182, 78, 42, 0.14); }
+.lm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+@media (max-width: 560px) { .lm-card { padding: 20px 16px 16px; border-radius: 14px; } .lm-card h3 { font-size: 19px; } .embed-banner { font-size: 12px; padding: 9px 12px; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+::selection { background: rgba(182,78,42,.2); }
+* { scrollbar-width: thin; scrollbar-color: #c7b9a3 transparent; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: #c7b9a3; border-radius: 99px; border: 2px solid var(--bg); }
+
+/* ===== Output log ===== */
+.save-hint.kb-on { color: #2f6b4a; font-weight: 600; }
+.kb-on-text { color: #2f6b4a; }
+
+.output-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.oo-stat { background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius-md); padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; box-shadow: var(--shadow-sm); }
+.oo-stat b { font-family: var(--serif); font-size: 30px; line-height: 1.2; color: var(--accent-dark); }
+.oo-stat span { font-size: 12px; color: var(--muted); }
+.oo-recent { background: var(--panel-2); border: 1px dashed var(--line); border-radius: var(--radius-md); padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+.oo-recent p { color: var(--muted); font-size: 12.5px; }
+.oo-item { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; }
+.oo-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.oo-item small { margin-left: auto; flex: 0 0 auto; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+
+.out-type { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; min-width: 42px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .04em; border: 1px solid transparent; }
+.out-type.share { color: #7a3b23; background: rgba(182, 78, 42, .10); border-color: rgba(182, 78, 42, .24); }
+.out-type.video { color: #1f4f55; background: rgba(31, 93, 99, .10); border-color: rgba(31, 93, 99, .24); }
+.out-type.article { color: #2f4f78; background: rgba(47, 93, 138, .10); border-color: rgba(47, 93, 138, .24); }
+.out-type.project { color: #4f6438; background: rgba(79, 123, 69, .12); border-color: rgba(79, 123, 69, .26); }
+.out-type.other { color: #6a5e4d; background: rgba(120, 105, 82, .10); border-color: rgba(120, 105, 82, .22); }
+
+.output-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr); gap: 18px; margin-top: 26px; align-items: start; }
+.output-form-card { background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius-lg); padding: 24px 26px 22px; box-shadow: var(--shadow-sm); }
+.of-head { margin-bottom: 16px; }
+.of-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dark); }
+.of-head h2 { font-family: var(--serif); font-size: 24px; line-height: 1.35; margin-top: 2px; }
+.of-head p { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.output-form { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .7fr) minmax(130px, .5fr); gap: 12px 14px; }
+.of-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.of-field > span { font-size: 11.5px; font-weight: 600; color: var(--ink-2); letter-spacing: .02em; }
+.of-wide { grid-column: 1 / -1; }
+.of-field input, .of-field select { width: 100%; min-height: 40px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; background: #fffdf8; color: var(--ink); font-size: 13px; outline: none; transition: border-color .16s, box-shadow .16s; }
+.of-field input:focus, .of-field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(182, 78, 42, .13); }
+.of-field input::placeholder { color: #a39a8a; }
+.of-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 2px; }
+.of-hint { font-size: 12px; color: var(--muted); }
+.output-side { display: flex; flex-direction: column; gap: 12px; }
+.output-tip { background: var(--panel-2); border: 1px solid var(--line-2); border-radius: var(--radius-md); padding: 14px 16px; }
+.output-tip b { font-family: var(--serif); font-size: 14px; color: var(--ink); }
+.output-tip p { font-size: 12px; line-height: 1.7; color: var(--muted); margin-top: 4px; }
+.output-tip code { font-family: var(--mono); font-size: 11px; background: rgba(28, 39, 51, .06); padding: 1px 4px; border-radius: 4px; color: var(--ink-2); }
+
+.output-filter { margin-top: 22px; }
+.output-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.output-card { display: flex; align-items: flex-start; gap: 14px; background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm); transition: border-color .16s, transform .16s; }
+.output-card:hover { border-color: var(--line); transform: translateY(-1px); }
+.oc-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 1px; }
+.oc-date { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
+.oc-main { flex: 1 1 auto; min-width: 0; }
+.oc-title { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: break-word; }
+.oc-title a { text-decoration: none; border-bottom: 1px solid transparent; }
+.oc-title a:hover { color: var(--accent-dark); border-color: var(--accent); }
+.oc-meta { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-top: 5px; }
+.oc-skill { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 0; color: var(--teal); font-size: 12px; font-weight: 600; text-align: left; }
+.oc-skill:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.oc-skill span { font-family: var(--mono); font-size: 11px; }
+.oc-url { font-size: 12px; color: var(--accent-dark); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.oc-url:hover { text-decoration: underline; text-underline-offset: 3px; }
+.oc-url span { font-family: var(--mono); font-size: 11px; }
+.oc-no-url { color: var(--muted); font-weight: 400; }
+.oc-note { font-size: 12.5px; color: var(--ink-2); line-height: 1.65; margin-top: 5px; overflow-wrap: anywhere; }
+.oc-del { flex: 0 0 auto; border: 0; background: none; padding: 2px 4px; color: #a4957f; font-size: 11.5px; border-radius: 6px; }
+.oc-del:hover { color: #a33a2a; background: rgba(182, 78, 42, .08); }
+
+.sc-output-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 10px; }
+.output-add-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(31, 93, 99, .34); background: rgba(31, 93, 99, .07); color: #1f5d63; border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 600; transition: background .16s, border-color .16s; }
+.output-add-btn:hover { background: rgba(31, 93, 99, .14); border-color: rgba(31, 93, 99, .55); }
+.sc-output-count { font-size: 11px; color: var(--muted); }
+.sd-outputs { border-top: 1px dashed var(--line-2); padding-top: 10px; }
+.sd-output-list { display: flex; flex-direction: column; gap: 5px; }
+.sd-output-item { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
+.sd-output-item a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+.sd-output-item a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sd-output-date { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.sd-output-empty { font-size: 12px; color: var(--muted); }
+
+@media (max-width: 960px) {
+  .output-layout { grid-template-columns: 1fr; }
+  .output-side { flex-direction: row; flex-wrap: wrap; }
+  .output-tip { flex: 1 1 240px; }
+  .output-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oo-recent { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .output-form-card { padding: 18px 16px 16px; border-radius: var(--radius-md); }
+  .output-form { grid-template-columns: 1fr; }
+  .output-overview { grid-template-columns: 1fr; }
+  .output-card { flex-wrap: wrap; gap: 8px 12px; }
+  .oc-side { flex-direction: row; align-items: center; }
+  .oc-del { margin-left: auto; }
+  .output-tip { flex-basis: 100%; }
+}
+
+@media print {
+  .site-head, .site-footer .footer-links, .filter-panel, .top-actions, .output-form-card, .output-side { display: none !important; }
+  body { background: #fff; }
+  .view { animation: none; }
+  .skill-detail > .sd-body { display: block !important; }
+  .skill-card, .project-card, .phase-body { break-inside: avoid; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AB</div>
+          <div>
+            <div class="brand-name">Agent 技能书</div>
+            <div class="brand-sub">Personal Learning Atlas · 2027</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="save-hint">正在连接知识库…</span>
+          <button type="button" class="btn" data-action="export-json" title="把当前点亮进度导出为 JSON 备份">导出<span class="btn-long">进度</span></button>
+          <button type="button" class="btn" data-action="import" title="从 JSON 备份恢复进度">导入</button>
+          <button type="button" class="btn primary" data-action="export-md" title="导出带技能明细与项目任务的 Markdown 报告">导出<span class="btn-long">学习</span>报告</button>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="主导航">
+        <button type="button" class="tab" data-tab="overview"><span class="tab-num">01</span>总览</button>
+        <button type="button" class="tab" data-tab="map"><span class="tab-num">02</span>全景地图</button>
+        <button type="button" class="tab" data-tab="tree"><span class="tab-num">03</span>技能树 <span class="tab-count" id="tabCountTree">0/224</span></button>
+        <button type="button" class="tab" data-tab="path"><span class="tab-num">04</span>学习路线</button>
+        <button type="button" class="tab" data-tab="lab"><span class="tab-num">05</span>实战工坊</button>
+        <button type="button" class="tab" data-tab="library"><span class="tab-num">06</span>资源库</button>
+        <button type="button" class="tab" data-tab="outputs"><span class="tab-num">07</span>产出记录 <span class="tab-count" id="tabCountOutputs">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="embed-banner" id="embedBanner" hidden>
+        <span class="embed-ico" aria-hidden="true">◈</span>
+        <span data-embed-text>内置预览模式：外部链接无法直接跳转新窗口，点击资源会复制链接；正在连接知识库，点亮、实战任务与产出记录会自动保存到知识库。</span>
+      </div>
+      <div id="viewRoot"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><b>Agent 技能书</b> · v1.0 · 数据源核验 2026-12-28<br>56 个技能节点 · 224 盏灯 · 94 个已核验资源 · 进度与产出记录可同步到本地知识库</div>
+      <div class="footer-links">
+        <button type="button" class="linklike" data-tab="map">全景地图</button>
+        <button type="button" class="linklike" data-tab="tree">技能树</button>
+        <button type="button" class="linklike" data-tab="path">学习路线</button>
+        <button type="button" class="linklike" data-tab="library">资源库</button>
+        <button type="button" class="linklike" data-tab="outputs">产出记录</button>
+        <button type="button" class="linklike" data-action="reset">重置进度</button>
+      </div>
+    </div>
+  </footer>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="linkModal" class="link-modal" hidden>
+    <div class="lm-backdrop" data-link-close></div>
+    <div class="lm-card" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+      <div class="lm-kicker">外部学习资源</div>
+      <h3 id="lmTitle"></h3>
+      <p class="lm-desc">内置预览拦住了新窗口跳转。链接会自动复制到剪贴板，去浏览器地址栏粘贴打开即可；或者用系统浏览器打开本文件，以后资源就能直接点击跳转。</p>
+      <input id="lmUrl" class="lm-url" type="text" readonly aria-label="资源链接">
+      <div class="lm-actions">
+        <button type="button" class="btn primary" id="lmCopy">复制链接</button>
+        <button type="button" class="btn" id="lmClose" data-link-close>关闭</button>
+      </div>
+    </div>
+  </div>
+  <noscript><div style="padding:24px;text-align:center">本页面需要启用 JavaScript 才能显示交互式技能地图与进度记录。</div></noscript>
+
+  <script>
+window.__DATA__ = {"meta":{"title":"Agent 技能书","version":"1.0","verifiedAt":"2026-12-28","totalSkills":56,"totalLights":224,"totalResources":94},"domains":[{"id":"m1","num":"01","title":"模型底层与算法","short":"底层模型","subtitle":"看懂机器：从向量、梯度到 Transformer 与解码","question":"模型为什么能「涌现」？上下文为什么是成本？","desc":"这一层不要求手推所有公式，但要能解释清楚模型在做什么、为什么有这些能力和限制。它是你以后选型、调参、排障和写评测的底气。","hours":"约 18 小时"},{"id":"m2","num":"02","title":"LLM 应用与上下文工程","short":"上下文工程","subtitle":"把模型变成可用系统：角色、结构、上下文与边界","question":"怎样让模型稳定地按你的要求输出，而不是碰运气？","desc":"从一条 API 调用到稳定的应用接口：消息协议、提示词结构、结构化输出、上下文预算、流式体验、提示注入与模型路由。","hours":"约 14 小时"},{"id":"m3","num":"03","title":"知识增强与 RAG","short":"知识增强","subtitle":"让模型基于你的资料回答：解析、检索、重排、引用、评估","question":"怎样让答案有出处、可追溯、能说「不知道」？","desc":"RAG 拼的不是一个向量库，而是数据入口、切分、检索、重排、生成、引用、评估的整条流水线。","hours":"约 18 小时"},{"id":"m4","num":"04","title":"Agent 认知与规划","short":"认知规划","subtitle":"从会聊天到会做事：循环、推理、分解、反思与编排","question":"模型如何把一个大目标拆成步骤并持续推进？","desc":"理解 Agent 的核心抽象，手写最小循环，再学会用状态图和反思机制把不确定的推理装进可控的流程。","hours":"约 18 小时"},{"id":"m5","num":"05","title":"工具、行动与 MCP","short":"工具协议","subtitle":"让模型安全地操作世界：工具设计、协议、沙箱与权限","question":"怎样让 Agent 调用工具可靠、可审计、不越权？","desc":"从工具 schema 到 MCP 协议、浏览器/终端自动化与沙箱权限。工具层是 Agent 从「说」到「做」的关键跃迁。","hours":"约 18 小时"},{"id":"m6","num":"06","title":"记忆、状态与多 Agent","short":"记忆协作","subtitle":"跨轮、跨会话、跨角色：让 Agent 记得住、协同好","question":"何时该让 Agent 记住？何时该多分几个 Agent？","desc":"区分短期状态与长期记忆，掌握记忆抽取/更新/遗忘，以及多 Agent 的拓扑、通信协议、编排与评测。","hours":"约 15 小时"},{"id":"m7","num":"07","title":"评估、安全与部署","short":"评测安全","subtitle":"能上线、可观测、可回滚：把 Demo 变成可靠系统","question":"怎么知道它变好了？出问题怎么定位？怎么安全上线？","desc":"评测集、指标、Trace、安全护栏、成本延迟、部署与合规——这些决定你的 Agent 是玩具还是生产系统。","hours":"约 17 小时"},{"id":"m8","num":"08","title":"工程实战与交付","short":"交付实战","subtitle":"把能力变成结果：场景选择、原型、工程化与 FDE 交付","question":"怎样从真实问题出发，交付一个有人用、能复用的作品？","desc":"最后一层把前七层串起来：选场景、建本体、做 PoC、工程化、完成端到端项目，并用 FDE 方式交付与复盘。","hours":"约 10 小时"}],"skills":[{"id":"m1-1","domain":"m1","title":"线性代数与概率直觉","kind":"theory","level":"基础","tags":["向量","矩阵","Softmax","交叉熵"],"summary":"用向量/矩阵、内积、概率分布与交叉熵理解 embedding、注意力打分和 loss 的来源。","key":"先建立几何直觉：模型做的绝大多数事情，是在高维空间里做加权、相似度与概率选择。","steps":["看 3Blue1Brown《线性代数的本质》前几章，手算一次向量投影与矩阵乘法","用 Python/NumPy 实现 softmax 与交叉熵，观察概率与 loss 的变化","用自己的话写一段解释：embedding 为什么可以用余弦相似度"],"pass":["能解释 QKᵀ 为什么可以理解为相似度矩阵","能写出 softmax 公式并说明温度的作用","能解释交叉熵为什么适合下一 token 预测"],"resources":["w-3b1b-la","b1","g-tiny-universe"],"prereq":[]},{"id":"m1-2","domain":"m1","title":"神经网络与反向传播","kind":"theory","level":"基础","tags":["MLP","梯度下降","Autograd"],"summary":"理解神经元、多层网络、损失函数与梯度下降；能手写一个小型 autograd 或训练一个 MLP。","key":"反向传播不是新模型，只是链式法则在计算图上的高效复用。","steps":["看 Karpathy Zero to Hero 的前两讲思路（从 micrograd 到神经网络）","运行 karpathy/micrograd，给一个 2 层 MLP 手工算一轮梯度","用 PyTorch 在玩具数据上训练 MLP，观察 loss、学习率与过拟合"],"pass":["能画出一次前向与反向传播的计算图","能解释学习率过大 / 过小的现象","能在不看答案时写出最小训练循环"],"resources":["b3","w-3b1b-nn","g-micrograd","g-d2l"],"prereq":["m1-1"]},{"id":"m1-3","domain":"m1","title":"Transformer 与自注意力","kind":"theory","level":"核心","tags":["Attention","QKV","位置编码","残差"],"summary":"拆解 token→embedding→QKV 注意力→前馈网络→残差/归一化；理解上下文长度和位置编码。","key":"自注意力让序列里任意两个位置直接交换信息；并行化是 Transformer 取代 RNN 的关键之一。","steps":["先读 The Illustrated Transformer，再读原论文到多头注意力公式","用 NumPy/PyTorch 手写单头 scaled dot-product attention（约 20 行）","在 nanoGPT 中定位 attention mask、causal mask 与位置编码"],"pass":["能手推 QKᵀ / √d_k 后接 softmax 再乘 V","能解释 causal mask 为什么保证自回归","能说明多头注意力与位置编码各自的作用"],"resources":["w-illustrated-transformer","w-attention-paper","b4","g-nanogpt","g-llms-from-scratch"],"prereq":["m1-1","m1-2"]},{"id":"m1-4","domain":"m1","title":"Tokenization 与嵌入","kind":"theory","level":"基础","tags":["BPE","Tokenizer","Embedding"],"summary":"理解 BPE / WordPiece、词表、token 计费与 embedding 空间；知道中文与代码的 token 数为什么差很多。","key":"上下文窗口、成本与延迟都以 token 计；分词器不同，token 数不能直接比较。","steps":["读 minbpe 实现，理解 BPE 的合并规则与 vocabulary 增长","用 tiktoken 对中英文、代码各 3 段文本计数并比较","用同一批词查看 embedding 最近邻，感受语义相似"],"pass":["能解释 BPE 如何学习合并高频字节对","能估计一段中文的 token 数并解释与字数的差异","能说明上下文窗口到底包含哪些 token"],"resources":["g-minbpe","g-tiktoken","b2"],"prereq":["m1-1"]},{"id":"m1-5","domain":"m1","title":"预训练、SFT 与对齐","kind":"theory","level":"进阶","tags":["SFT","LoRA","RLHF","DPO"],"summary":"串起预训练→指令微调→偏好对齐（RLHF / DPO）→推理模型；理解 LoRA / QLoRA 与后训练的数据和算力成本。","key":"预训练教模型「预测下一个 token」，SFT 教它「听指令」，偏好对齐教它「更像人想听的回答」。","steps":["看李宏毅 / 吴恩达后训练或 DPO 讲解，画出三阶段数据流","用 LLaMA-Factory 或 peft 在小模型上跑一次 LoRA SFT（哪怕只有 50 条样本）","对比 base / SFT 对同一问题的输出，记录差异与局限"],"pass":["能区分 pretraining / SFT / RLHF / DPO 的目标与数据","能解释 LoRA 为什么省显存","能说出至少 2 个微调失败原因（数据脏、过拟合、缺评测）"],"resources":["b1","b5","b6","w-dpo-paper","g-peft","g-trl","g-llamafactory","g-transformers"],"prereq":["m1-2","m1-3"]},{"id":"m1-6","domain":"m1","title":"推理与解码机制","kind":"theory","level":"进阶","tags":["KV Cache","采样","量化","Batching"],"summary":"理解 logits、温度、top-k / top-p、KV Cache、批处理与量化；知道延迟和成本主要花在哪里。","key":"自回归生成是逐 token 采样；KV Cache 用显存换时间，量化用精度换显存和速度。","steps":["用同一 prompt 在 API 或本地调 temperature=0 / 0.7 / 1.2，对比输出稳定性","阅读 vLLM 的 PagedAttention 文档或 README，用自己的话解释 KV Cache 内存管理","用 llama.cpp 跑一个量化模型，对比不同量化档的速度与质量"],"pass":["能解释 top-p 与 temperature 的区别","能画出 prefill 与 decode 两阶段 KV Cache 的变化","能区分首 token 延迟与生成速度"],"resources":["g-vllm","g-llamacpp","b2"],"prereq":["m1-3"]},{"id":"m1-7","domain":"m1","title":"模型选型与能力边界","kind":"theory","level":"基础","tags":["选型","成本","Benchmark","边界"],"summary":"用任务准确率、延迟、成本、上下文和工具调用能力筛选模型；知道何时不该用大模型。","key":"不要从「最强模型」开始，从「任务容错率 + 成本上限」反推模型档位。","steps":["列一张 3 列对照表：任务、可接受错误率、预算 / 时延","用同一组 10 条真实样例测试 2–3 个模型（强 / 中 / 本地），记录质量与成本","写一页选型结论：首选、兜底、不适用场景"],"pass":["能用数据（不是感觉）说明模型选择","能说出至少 1 个该用规则 / 检索 / 工作流而非 Agent 的场景","能粗算每千次调用的成本"],"resources":["g-lm-eval","g-litellm","g-nanochat"],"prereq":["m1-6"]},{"id":"m2-1","domain":"m2","title":"API 与消息协议","kind":"engineering","level":"基础","tags":["Messages","Streaming","重试","超时"],"summary":"掌握 system / user / assistant / tool 消息角色、流式输出、重试、超时与模型参数；写出稳定的最小调用封装。","key":"把每次调用当成一个可能超时、限流或截断的外部依赖，而不是普通函数调用。","steps":["用官方 SDK 或兼容接口跑通一次流式对话，打印每个 delta","封装超时、指数退避重试与错误分类","记录每次调用的 token 用量、延迟与模型名"],"pass":["能解释 system / user / assistant 的职责边界","能处理 429、超时、空响应三类异常","能输出带 token 与耗时的调用日志"],"resources":["g-openai-cookbook","g-claude-cookbooks","g-litellm"],"prereq":[]},{"id":"m2-2","domain":"m2","title":"Prompt 结构设计","kind":"engineering","level":"基础","tags":["Prompt","Few-shot","输出格式"],"summary":"用角色、目标、约束、上下文、示例与输出格式搭 prompt；能通过 few-shot 和反例迭代，而不是堆形容词。","key":"Prompt 是接口设计：你越明确输入、输出和失败处理，模型越稳定。","steps":["看吴恩达提示词工程，写一版「六要素」prompt","用 5 条真实输入测试，记录失败案例，逐条补约束 / 示例","把最终 prompt 版本化，保留 v1 → v3 的 diff"],"pass":["能为同一任务写出可复用的 prompt 模板","至少有 3 轮基于失败样例的迭代记录","能说明哪些约束应该写进代码而不是 prompt"],"resources":["b7","g-prompt-guide","g-llm-cookbook"],"prereq":["m2-1"]},{"id":"m2-3","domain":"m2","title":"结构化输出与校验","kind":"engineering","level":"核心","tags":["JSON Schema","Pydantic","Function Calling"],"summary":"用 JSON Schema / 工具调用 + Pydantic 校验约束输出；掌握解析失败时的修复与兜底策略。","key":"模型只负责生成候选数据；真正保证正确性的是 schema 校验、业务校验和修复循环。","steps":["为一个实际业务定义 Pydantic / JSON Schema 输出","用 instructor 或 function calling 让模型填 schema","构造 3 条坏输出（缺字段、类型错、越界），实现校验与一次修复"],"pass":["下游只收到通过 schema 校验的对象","能处理 JSON 解析失败与字段越界","能说清 enum、必填、嵌套数组的建模方式"],"resources":["g-instructor","g-openai-cookbook"],"prereq":["m2-1"]},{"id":"m2-4","domain":"m2","title":"上下文工程","kind":"engineering","level":"核心","tags":["Context","压缩","子代理","按需加载"],"summary":"管理有限的上下文窗口：信息取舍、压缩、分层记忆、子代理隔离与动态加载；知道「塞得越多」为什么不等于更好。","key":"上下文是稀缺资源；关键不是放多少，而是每一步放什么、丢什么、何时再取回。","steps":["把 Agent 上下文分成 system / 任务 / 检索 / 历史 / 工具结果五块，标注 token 预算","实现一个历史压缩或摘要触发器，同时保留最近 N 轮原文","用同一任务对比「全量塞入」与「分层 + 按需加载」的效果和成本"],"pass":["能画出你的上下文预算表","能解释 lost-in-the-middle 与上下文污染的风险","能说明何时用 RAG、何时用摘要、何时派子代理"],"resources":["b8","w-anthropic-context","g-prompt-guide","g-claude-cookbooks"],"prereq":["m1-4","m2-2"]},{"id":"m2-5","domain":"m2","title":"流式输出与交互体验","kind":"engineering","level":"基础","tags":["SSE","TTFT","取消","状态反馈"],"summary":"理解流式增量、首 token 时间、取消 / 中断与过程状态反馈；设计不「假装完成」的交互。","key":"流式不只是性能优化，而是体验的一部分：让用户看到进展、可取消、可恢复。","steps":["实现一个流式响应和停止按钮","在 UI 中显示「思考 / 调用工具 / 等待结果」三类状态","测量 TTFT（首 token 时间）与总耗时并记录"],"pass":["能取消进行中的请求并释放资源","流式中断时能给出可恢复提示","能区分流式输出与后台长任务"],"resources":["g-openai-cookbook","g-claude-cookbooks"],"prereq":["m2-1"]},{"id":"m2-6","domain":"m2","title":"提示注入与输入边界","kind":"engineering","level":"核心","tags":["Prompt Injection","间接注入","最小权限"],"summary":"识别直接 / 间接提示注入：网页、文档、工具返回都可能携带攻击指令；学会分隔、最小权限、确认与输出过滤。","key":"只要内容来自外部，就默认它可能是指令注入；不要把「模型不会听它的」当安全边界。","steps":["看提示词注入讲解，为你的 RAG / 工具 Agent 列攻击面","构造 3 个攻击：文档内隐藏指令、工具返回伪造系统消息、越权请求","加入来源标记、权限控制、敏感动作二次确认，再复测"],"pass":["能区分直接注入与间接注入","能说明最小权限如何降低风险","能写出至少 3 条红队测试用例"],"resources":["b21","g-owasp-llm","g-llm-guard"],"prereq":["m2-2"]},{"id":"m2-7","domain":"m2","title":"模型路由、缓存与降级","kind":"engineering","level":"进阶","tags":["Routing","Cache","Fallback","预算"],"summary":"按任务难度 / 成本路由模型，做响应缓存、失败降级与多模型兜底；能解释什么该缓存、什么绝不能缓存。","key":"工程上的稳定性来自冗余与降级，不是祈祷 API 永远不挂。","steps":["用 LiteLLM 或自写路由实现「先小模型，置信度不足升级大模型」","加精确 / 语义缓存并设置 TTL，避开敏感数据","模拟主模型超时或限流，验证降级到备用模型或本地模型"],"pass":["能画出路由 / 降级决策树","能说明缓存键设计与失效策略","能测出降级后的成功率与成本变化"],"resources":["g-litellm","g-vllm","g-nanochat"],"prereq":["m2-1","m1-7"]},{"id":"m3-1","domain":"m3","title":"RAG 全链路与适用边界","kind":"engineering","level":"基础","tags":["Pipeline","引用","选型"],"summary":"走通 ingest→parse→chunk→embed→index→retrieve→rerank→generate→cite 九步；知道 RAG 能解决什么、不能解决什么。","key":"RAG 是信息获取问题，不是「让模型更聪明」；检索不到，生成再强也没用。","steps":["看 RAG 机制讲解，画出九步 pipeline，标出每一步的输入输出","选 10 篇自己的文档做一个最小 RAG（先不用框架也可以）","记录 10 个问题里哪些答错：是没检索到，还是生成错"],"pass":["能区分召回失败与生成失败","能解释 RAG、微调、长上下文的取舍","能画出带引用返回的请求流"],"resources":["b9","w-rag-paper","b10","g-all-in-rag","g-llama-index"],"prereq":["m2-3","m1-4"]},{"id":"m3-2","domain":"m3","title":"文档解析与切分","kind":"engineering","level":"核心","tags":["PDF","Chunking","元数据"],"summary":"处理 PDF / HTML / Office / Markdown 的标题、表格、页眉页脚；用语义切分、父子块与重叠控制信息完整性。","key":"垃圾进垃圾出：解析与切分质量常常决定 RAG 上限的 70%。","steps":["用 markitdown / unstructured 解析 3 类文档，保留标题层级","对比固定长度、递归字符、按标题 / 语义三种切分策略","为含表格或图的文档设计特殊处理（保留上下文 / 摘要）"],"pass":["能说明 chunk size / overlap 对召回和噪声的影响","能处理至少 1 个复杂版式（表格或双栏）","能展示 chunk 元数据（来源、页码、标题）"],"resources":["g-markitdown","g-unstructured","g-all-in-rag"],"prereq":["m3-1"]},{"id":"m3-3","domain":"m3","title":"Embedding 与向量检索","kind":"engineering","level":"核心","tags":["Embedding","HNSW","Qdrant","pgvector"],"summary":"理解 bi-encoder、余弦 / 内积距离、HNSW / IVF 与元数据过滤；能选 embedding 模型并搭一个向量索引。","key":"向量检索只解决「语义相近」；精确 ID、日期、权限过滤必须靠结构化字段。","steps":["选一个中文友好的 embedding 模型，批量向量化并用余弦相似度检索","在 Qdrant 或 pgvector 中建索引，加 metadata filter","对比不同 chunk 数与 embedding 模型下的 Recall@5"],"pass":["能解释 HNSW 近似最近邻的取舍","能说明 cosine 与 dot product 的适用差异","能在查询里组合向量 + 元数据过滤"],"resources":["g-qdrant","g-pgvector","g-bge","g-all-in-rag"],"prereq":["m3-2"]},{"id":"m3-4","domain":"m3","title":"混合检索与重排","kind":"engineering","level":"进阶","tags":["BM25","Hybrid","RRF","Rerank"],"summary":"组合 BM25 稀疏检索 + 稠密向量 + RRF 融合 + cross-encoder 重排；掌握 query rewrite 与多路召回。","key":"BM25 擅长关键词和专有名词，向量擅长同义改写；混合通常比单一检索稳。","steps":["对同一知识库分别跑 BM25、dense、hybrid 三种检索，记录命中","加 cross-encoder 或 BGE reranker，比较前 5 名质量","加 query rewrite / 同义词扩展，记录收益与延迟代价"],"pass":["能解释 RRF 如何融合不同分数尺度","能说明 reranker 为什么更贵但更准","能给出候选数 / 权重选择的依据"],"resources":["g-bge","g-qdrant","g-all-in-rag"],"prereq":["m3-3"]},{"id":"m3-5","domain":"m3","title":"GraphRAG 与知识本体","kind":"engineering","level":"进阶","tags":["知识图谱","GraphRAG","本体","实体消歧"],"summary":"把实体、关系、时间、来源建成知识图谱；理解 GraphRAG 的社区摘要、Global / Local Search，以及本体对企业与多 Agent 复用的意义。","key":"图谱的价值不是画关系图，而是让实体消歧、关系约束和路径遍历可被检索与审计。","steps":["看 GraphRAG 实操，用 20–50 篇文档跑一个最小图谱","给实体和关系定义 schema（含来源 / 时间 / 置信度），处理重名与多义","对比向量 RAG 与 GraphRAG 在跨文档关系问题上的表现"],"pass":["能画出你的本体：实体类型、关系类型、约束","能说明 Global 与 Local Search 各适合什么问题","能指出图谱构建中最容易脏的环节"],"resources":["b11","g-graphrag","g-graphiti"],"prereq":["m3-4"]},{"id":"m3-6","domain":"m3","title":"Agentic RAG 与引用溯源","kind":"engineering","level":"进阶","tags":["Agentic RAG","Citations","拒答"],"summary":"让检索成为 Agent 的工具：多轮检索、查询改写、检索决策、引用回原文；处理表格 / 结构化数据与无答案场景。","key":"Agentic RAG 的收益来自「知道自己缺什么」，成本是更多轮次和不可控；先设停止条件。","steps":["把检索器封装为工具，让 Agent 判断何时检索、何时停止","给每个答案附 chunk id + 原文片段，不允许无来源结论","构造「答案不存在」的问题，验证拒答与澄清行为"],"pass":["能展示从答案到原文 chunk 的完整引用链","能处理检索为空或来源冲突","能对文本与表格数据走不同工具路径"],"resources":["b10","g-all-in-rag","g-llama-index"],"prereq":["m3-4","m4-1"]},{"id":"m3-7","domain":"m3","title":"RAG 评估与优化","kind":"engineering","level":"核心","tags":["Recall@k","MRR","Faithfulness","黄金集"],"summary":"建立黄金问答集，使用 recall@k、MRR、faithfulness、answer relevance、context precision 等指标定位问题。","key":"没有标注集的 RAG 优化是玄学；先做 30 条真实问题的小评测，再谈模型和参数。","steps":["从真实使用日志或业务文档写 30 条问题 + 期望答案 / 来源","用 Ragas 或自写评测跑检索与生成两层指标","按失败案例改解析 / 切分 / 检索 / 提示词，每次只改一个变量"],"pass":["能报告 Recall@5、MRR、faithfulness 三项以上指标","能用错误分析区分检索问题与生成问题","能给出一次改动前后的量化对比"],"resources":["g-ragas","g-all-in-rag","g-lm-eval"],"prereq":["m3-6","m2-3"]},{"id":"m4-1","domain":"m4","title":"Agent 定义与运行循环","kind":"theory","level":"基础","tags":["Agent Loop","Workflow","终止条件"],"summary":"理解 Agent = LLM + 工具 + 循环 + 状态 + 目标；区分 workflow 与 autonomous agent，知道何时不该用 Agent。","key":"Agent 不是「更聪明的聊天」；它是让模型在观察—决策—行动的循环里推进一个可验收的目标。","steps":["看 Microsoft AI Agents 入门或吴恩达 Agentic AI，写出 5 个组件","不用框架写一个 30–50 行的循环：LLM→工具→结果→再进入 LLM","设最大步数、超时、停止条件和失败返回"],"pass":["能解释 workflow 与 agent 的边界和成本差异","能手写无框架的最小 Agent 循环","能列出至少 3 个循环失控的防护"],"resources":["b12","g-ai-agents","g-hello-agents"],"prereq":["m2-3"]},{"id":"m4-2","domain":"m4","title":"ReAct 与工具调用","kind":"theory","level":"核心","tags":["ReAct","Thought-Action-Observation","Trace"],"summary":"理解 Thought→Action→Observation 交替；能设计工具选择提示、解析动作并处理观察结果与终止条件。","key":"ReAct 的力量来自「边想边做」，但每一步都是一次可能出错的 LLM 调用；日志与上限是必需品。","steps":["读 ReAct 论文或原始代码，记录一条完整轨迹","让模型输出结构化 {thought, action, action_input}，解析并调用 2 个本地工具","保存每次迭代的完整 trace，对比有无显式 Thought 的成功率"],"pass":["能处理未知工具名、非法参数与工具报错","能设置 max_steps 并解释为什么不是无限循环","能展示一条可复盘的 ReAct 轨迹"],"resources":["w-react-paper","g-react","b12","g-ai-agents"],"prereq":["m4-1","m2-3"]},{"id":"m4-3","domain":"m4","title":"任务分解与计划","kind":"engineering","level":"核心","tags":["Plan-and-Execute","TODO","依赖","重规划"],"summary":"把模糊目标拆成可执行子任务：CoT、Plan-and-Execute、todo 列表与层次分解；会写可检查的计划而不是空话。","key":"好计划的每个节点都有输入、输出、依赖和完成标准；不能验收的计划只是愿望。","steps":["选一个真实任务，写 5–8 个带验收标准的子任务","实现 plan → 逐步执行 → 更新计划 的循环（可用 LangGraph 或手写）","在计划偏离时触发重规划，记录触发条件"],"pass":["能区分计划任务与工具动作","能处理依赖、并行与失败重试","能在计划中设置人工确认点"],"resources":["g-hello-agents","b12","g-langgraph"],"prereq":["m4-2"]},{"id":"m4-4","domain":"m4","title":"推理增强与搜索","kind":"theory","level":"进阶","tags":["Self-Consistency","Tree of Thoughts","MCTS","算力换准确率"],"summary":"了解 Self-Consistency、Tree of Thoughts、MCTS / beam search 等推理时搜索；理解它们为什么贵、何时值得。","key":"让模型多想几遍、多走几条路径，是用算力换准确率；在低容错、可验证的任务上才划算。","steps":["读 Tree of Thoughts 论文或代码，画出分支 / 评估 / 回溯流程","在数独、规划或数学题上实现 self-consistency 多次采样投票","记录 token 成本与准确率，找到收益拐点"],"pass":["能解释 ToT 与简单 CoT 的差异","能量化多采样的收益与成本","能说出哪些任务适合搜索式推理"],"resources":["w-tot-paper","g-tot","g-hello-agents","b1"],"prereq":["m4-3"]},{"id":"m4-5","domain":"m4","title":"反思与自我修正","kind":"engineering","level":"核心","tags":["Reflexion","Verifier","Critic","回滚"],"summary":"用 critic / verifier、执行反馈与 Reflexion 式经验改进结果；避免「自我感觉良好」的伪修正和无限重试。","key":"反思必须接在可验证的反馈上（测试、检索证据、工具错误），否则只是让模型再夸自己一遍。","steps":["实现 generator → verifier → revise 循环，verifier 用测试 / 规则 / LLM-as-judge","记录每次修订理由与是否真的变好","设置最大修订次数，并保留回滚到最佳版本的能力"],"pass":["能展示修订前后的 diff 与评测变化","能区分有意义反思与无效循环","能对失败样例写出改进项"],"resources":["w-reflexion-paper","g-reflexion","g-hello-agents"],"prereq":["m4-3"]},{"id":"m4-6","domain":"m4","title":"单 Agent 工作流编排","kind":"engineering","level":"核心","tags":["LangGraph","StateGraph","Checkpoint","HITL"],"summary":"用状态图、节点、条件边、检查点表达工作流；掌握 human-in-the-loop、中断恢复与状态持久化。","key":"当流程可枚举时，用状态机比让 LLM 自由发挥更可靠、更便宜、更可测。","steps":["用 LangGraph 写一个带分支、循环、人工审批节点的小流程","加 checkpointer，杀掉进程后从断点继续","对同一输入跑 5 次，验证状态一致性与异常分支"],"pass":["能画出一个状态图（状态、边、条件）","能实现中断 / 恢复与人工审批","能说明哪些节点该用 LLM、哪些用确定性代码"],"resources":["g-langgraph","b13","g-hello-agents"],"prereq":["m4-3"]},{"id":"m4-7","domain":"m4","title":"框架选型与最小实现","kind":"engineering","level":"进阶","tags":["LangGraph","OpenAI Agents SDK","AutoGen","CrewAI","选型"],"summary":"对比 vanilla loop、LangGraph、OpenAI Agents SDK、AutoGen、CrewAI 的抽象与适用场景；能先手写再选框架。","key":"框架解决的是编排、持久化和可观测性；不理解手写循环，框架只会把 bug 藏得更深。","steps":["用同一小任务分别写 vanilla 与任一框架版本","对比代码量、可控性、调试难度、状态持久化与生态","写一页选型建议（含不选某框架的理由）"],"pass":["能解释至少 3 个框架的核心抽象","能说出何时「不用框架」更好","能把一个手写 Agent 迁移到框架并保留 trace"],"resources":["g-openai-agents","g-langgraph","g-autogen","g-crewai","g-hf-agents"],"prereq":["m4-1","m4-6"]},{"id":"m5-1","domain":"m5","title":"工具设计与 schema","kind":"engineering","level":"核心","tags":["Tool Design","JSON Schema","幂等","错误返回"],"summary":"设计 Agent 能选对的工具：短小、单一职责、清晰命名与文档、严格输入 schema、明确错误返回与幂等性。","key":"工具是 Agent 的 API：描述写给模型看，校验写给系统看，错误信息写给下一次重试看。","steps":["把一个复杂功能拆成 3–5 个原子工具，写清 input schema","用 Pydantic / JSON Schema 校验输入，返回结构化错误","用 10 个用户请求测试工具选择准确率与参数正确率"],"pass":["工具描述能让另一个工程师 / 模型在无上下文时选对","非法输入不会让服务崩溃","能说明幂等与副作用控制"],"resources":["g-claude-cookbooks","g-openai-cookbook","b12"],"prereq":["m2-3","m4-2"]},{"id":"m5-2","domain":"m5","title":"工具执行与沙箱权限","kind":"engineering","level":"核心","tags":["最小权限","沙箱","人工审批","审计"],"summary":"给工具执行加权限边界：目录 / 网络白名单、超时、输出截断、人工审批、审计日志；区分只读与破坏性操作。","key":"模型可以建议动作，但不能拥有超出业务的权限；高风险动作必须由代码或人来兜底。","steps":["列出所有工具的读写、外发、删除能力，做最小权限矩阵","给文件、命令、网络加沙箱或白名单与超时","对删除、外发、支付类动作加二次确认与审计日志"],"pass":["每个工具都有明确的权限与失败边界","高风险动作无法绕过确认","能拿出一次被拦截 / 审计的记录"],"resources":["g-ai-agents","g-owasp-llm","g-nemo-guardrails"],"prereq":["m5-1","m2-6"]},{"id":"m5-3","domain":"m5","title":"MCP 协议与架构","kind":"theory","level":"核心","tags":["MCP","Host-Client-Server","Transport","能力协商"],"summary":"理解 MCP 的 host / client / server、tools / resources / prompts、stdio 与 Streamable HTTP、能力协商与生命周期。","key":"MCP 把工具、资源、提示词变成可复用的协议接口，解决了 Agent 与外部系统之间的 M×N 集成问题。","steps":["看 MCP 基础讲解，画出 host→client→server 调用链","读规范中的 tools / resources / prompts 与 transport 章节","用官方 Inspector 连接一个现成 server，观察握手与调用日志"],"pass":["能区分 tools / resources / prompts 的语义","能解释 stdio 与 HTTP transport 的适用差异","能读懂一次 initialize / capability 协商"],"resources":["b14","g-mcp-spec","g-mcp-servers"],"prereq":["m4-2","m5-1"]},{"id":"m5-4","domain":"m5","title":"MCP Server 开发","kind":"engineering","level":"核心","tags":["FastMCP","Python SDK","Inspector","测试"],"summary":"用 Python SDK / FastMCP 写一个有 2–3 个工具的 MCP server，支持参数校验、错误处理、日志与测试。","key":"先让工具独立可测，再暴露给 Agent；不要把业务 bug 归咎于模型。","steps":["用 FastMCP 写 2 个只读工具和 1 个有副作用工具","加输入校验、结构化错误、调用日志与单元测试","用 MCP Inspector 和一个 Agent 客户端分别接入验证"],"pass":["Inspector 能看到工具列表并成功调用","非法参数 / 下游异常返回可理解错误","能展示服务端日志与客户端 trace 的对应关系"],"resources":["b15","g-mcp-python","g-fastmcp","b16"],"prereq":["m5-3"]},{"id":"m5-5","domain":"m5","title":"MCP 安全与权限","kind":"engineering","level":"进阶","tags":["供应链","工具投毒","Allowlist","OAuth","审计"],"summary":"识别 MCP 的供应链与提示注入风险：恶意 server、工具投毒、权限过大、token 泄露；掌握 allowlist、OAuth、审计与最小权限。","key":"接入第三方 MCP server 等于允许外部代码进入你的 Agent 工作流；先审查，再授权。","steps":["列出你接入的每个 server 的权限与来源，标注风险","只允许白名单工具，限制文件、网络与凭据访问","构造恶意工具返回 / 越权调用测试，并复测防护"],"pass":["能说明 MCP 场景下的主要攻击面","高权限 server 有隔离与审计","能给出接入审查清单"],"resources":["g-mcp-spec","g-mcp-servers","b21"],"prereq":["m5-4","m2-6"]},{"id":"m5-6","domain":"m5","title":"浏览器与计算机使用","kind":"engineering","level":"进阶","tags":["Playwright","Computer Use","可访问性树","等待与校验"],"summary":"让 Agent 操作浏览器 / 桌面：Playwright MCP、截图 / 可访问性树、点击输入、等待与校验；处理不确定的 UI 和登录态。","key":"UI 自动化 Agent 的难点不是点击，而是定位、等待、验证和恢复；每一步都要有可观测结果。","steps":["用 Playwright MCP 或直接 Playwright 写一个搜索并提取结果的流程","加显式等待、失败截图、重试与结果校验","对需要登录或支付的步骤设置人工接管"],"pass":["页面轻微变动时能给出明确失败信息","不把密码、验证码交给模型","能展示操作前后的可验证状态"],"resources":["g-playwright-mcp","g-claude-quickstarts","g-openhands"],"prereq":["m5-2"]},{"id":"m5-7","domain":"m5","title":"代码执行与终端 Agent","kind":"engineering","level":"进阶","tags":["Code Agent","Test-driven","Git","沙箱"],"summary":"用代码 / 终端 Agent 完成任务：工具循环、测试驱动、git worktree 隔离、diff 审查与沙箱执行；了解 Aider / OpenHands 的设计。","key":"代码 Agent 的可靠来自「改—跑—看结果」闭环和可回滚，而不是一次生成大段代码。","steps":["用 Aider / OpenHands 或自写循环完成一个小需求（含测试）","在 git worktree 或临时目录中运行，保留 diff 与测试日志","让 Agent 根据失败测试修复，直到通过"],"pass":["所有改动可审阅、可回滚","自动测试通过才标记完成","能说明命令执行沙箱的边界"],"resources":["g-aider","g-openhands","b13"],"prereq":["m5-2","m4-6"]},{"id":"m6-1","domain":"m6","title":"短期状态与对话记忆","kind":"engineering","level":"核心","tags":["State","摘要压缩","Checkpoint"],"summary":"管理对话 buffer、摘要压缩、状态对象与 checkpoint；区分「会话历史」与「任务状态」。","key":"任务状态应该显式结构化（计划、已完成、待办、工具结果），不要全塞进自然语言聊天记录。","steps":["定义一个任务状态 schema（目标 / 计划 / 进度 / 约束 / 结果）","实现滑动窗口 + 摘要压缩，并保留关键事实","用 LangGraph checkpointer 或自写快照恢复中断会话"],"pass":["能展示压缩前后 token 数与关键信息保留","状态可序列化 / 恢复","能区分哪些信息必须长期保留"],"resources":["g-langgraph","g-hello-agents","g-letta"],"prereq":["m4-6"]},{"id":"m6-2","domain":"m6","title":"长期记忆架构","kind":"engineering","level":"进阶","tags":["Mem0","Letta","抽取","遗忘","隔离"],"summary":"理解语义 / 情节 / 程序性记忆；记忆抽取、去重、合并、检索、遗忘与权限；会选 Mem0 / Letta 等方案。","key":"记忆不是把所有对话存数据库；要决定记什么、何时记、怎么忘、谁有权读。","steps":["用 Mem0 或自写实现接入一个对话 Agent，保存用户偏好与事实","设计抽取与冲突更新规则（新偏好覆盖旧偏好）","做检索准确率与「记错 / 串号」测试"],"pass":["能展示写入 / 读取 / 更新 / 删除全过程","能处理矛盾偏好与过期信息","能说明不同用户记忆隔离方式"],"resources":["b17","b18","g-mem0","g-letta"],"prereq":["m6-1"]},{"id":"m6-3","domain":"m6","title":"知识图谱记忆与本体","kind":"engineering","level":"进阶","tags":["Graphiti","时序图谱","实体关系","可追溯"],"summary":"用时序知识图谱存实体、关系、事件与有效期；结合本体约束做多跳检索与审计。","key":"用户记忆和业务知识分开建模：前者重偏好与事件，后者重实体、关系与规则；都能用时序图谱表达。","steps":["看 Graphiti 文档，用自己的 2 个场景建实体、关系与时间","实现「某事实在何时有效」的查询与更新","对比向量记忆与图谱记忆在多跳问题上的差异"],"pass":["能表示事实的生效 / 失效时间","能追溯一条记忆的来源对话","能解释本体约束如何减少歧义"],"resources":["g-graphiti","g-graphrag","b18"],"prereq":["m6-2","m3-5"]},{"id":"m6-4","domain":"m6","title":"多 Agent 拓扑与模式","kind":"theory","level":"核心","tags":["Supervisor","Swarm","Hierarchy","Debate"],"summary":"比较 supervisor、层级、swarm / handoff、debate、blackboard 等拓扑；理解各自成本、延迟与失败模式。","key":"多 Agent 不是免费并行：通信开销、重复工作和责任不清，常常让它比单 Agent 更差。","steps":["看 Microsoft Agents 多 Agent 章节或 Hello-Agents 相关章节","画 3 种拓扑的调用 / 状态图，标注适合的任务","对同一任务做单 Agent vs 双 Agent 对比实验"],"pass":["能解释 supervisor 与 swarm 的决策差异","能给出「为何拆成多 Agent」的具体理由","能量化通信与成本代价"],"resources":["g-ai-agents","g-hello-agents","g-hf-agents"],"prereq":["m4-6"]},{"id":"m6-5","domain":"m6","title":"角色分工与通信协议","kind":"engineering","level":"进阶","tags":["Handoff","A2A","契约","共享状态"],"summary":"定义角色、职责、输入输出契约与共享状态；了解 handoff 与 A2A 等 Agent 互操作协议，知道 MCP 管工具、A2A 管 Agent 协作。","key":"多 Agent 的接口比角色人设重要：每个 Agent 的输出要能被下一个 Agent 和评测器消费。","steps":["给 3 个角色写清职责、禁止事项、输入输出 schema","用 handoff 或共享状态实现一次任务流转","尝试接入 A2A 示例或阅读其任务 / 消息模型"],"pass":["角色之间不靠「猜」传递关键信息","能处理 handoff 失败与超时","能区分 MCP 与 A2A 的职责"],"resources":["g-a2a","g-autogen","g-langgraph"],"prereq":["m6-4"]},{"id":"m6-6","domain":"m6","title":"多 Agent 编排与容错","kind":"engineering","level":"进阶","tags":["Fan-out/Fan-in","预算","重试","升级"],"summary":"实现并行 fan-out / fan-in、任务队列、预算 / 步数、失败重试、冲突裁决与人工升级；了解 AutoGen / CrewAI 等编排方式。","key":"多 Agent 系统首先是一个分布式系统：要有超时、幂等、预算和隔离，别让一个 Agent 拖垮全局。","steps":["用 AutoGen 或 CrewAI 搭一个 3 Agent 工作流（研究员 / 撰写者 / 审阅者）","加全局预算、单 Agent 超时、重试与人工升级","注入一个 Agent 失败，验证其余流程可恢复"],"pass":["能展示并行任务的 trace 与耗时","任一 Agent 失败不会静默产出假结果","有全局 token / 费用上限"],"resources":["b19","g-autogen","g-crewai","g-metagpt"],"prereq":["m6-5"]},{"id":"m6-7","domain":"m6","title":"记忆与多 Agent 评测","kind":"engineering","level":"进阶","tags":["回归测试","Trace","隔离","成功率"],"summary":"评测记忆一致性、跨用户隔离、多 Agent 协作成功率、消息丢失 / 串话与成本；建立可重复的回归用例。","key":"多 Agent 的 bug 往往在「边界」：消息格式、状态覆盖、重复执行；必须用 trace 和回归测试抓。","steps":["写 10 条记忆用例（新增 / 更新 / 遗忘 / 隔离）并自动断言","写 5 条多 Agent 协作用例（正常 / 超时 / 冲突 / 人工升级）","用可观测性工具查看 trace 并定位失败 Agent"],"pass":["回归套件可重复运行","能定位到具体 Agent / 步骤的失败","能报告成功率、成本与延迟"],"resources":["g-mem0","g-langfuse","g-phoenix"],"prereq":["m6-2","m6-6"]},{"id":"m7-1","domain":"m7","title":"评估体系与数据集","kind":"engineering","level":"核心","tags":["Evals","Golden Set","LLM-as-judge","回归"],"summary":"建能力评测 + 回归评测两套集；掌握黄金集、rubric、LLM-as-judge、人工抽检与版本对比。","key":"没有评测集的 Agent 只算 Demo；先定「什么叫做对」，再优化提示词和模型。","steps":["为你的 Agent 写 20–50 条带期望结果或判据的用例","实现规则断言 + LLM judge + 人工抽检的组合评分","建立基线并接入每次改动后的回归运行"],"pass":["能用同一评测集比较两个版本","评测覆盖正常、边界与失败场景","能报告通过率与失败样例"],"resources":["g-evals","g-promptfoo","g-lm-eval","b20"],"prereq":["m4-1"]},{"id":"m7-2","domain":"m7","title":"RAG 与 Agent 指标","kind":"engineering","level":"核心","tags":["Recall@k","Faithfulness","任务成功率","轨迹效率"],"summary":"区分检索指标（Recall@k、MRR、Context Precision）与生成 / Agent 指标（Faithfulness、任务成功率、工具调用准确率、轨迹效率）。","key":"Agent 评测要看「轨迹」不只「最终答案」；错误工具调用即使最后答对也是隐患。","steps":["给 RAG 与 Agent 分别定义指标与计算公式","用 Ragas 或自写评测计算至少 3 个指标","按失败类型标注 20 条错误并给出改进优先级"],"pass":["能区分检索、生成、工具、规划四类失败","能展示一次优化前后的指标变化","能解释 LLM-as-judge 的偏差与校准"],"resources":["g-ragas","g-evals","g-hello-agents"],"prereq":["m3-7","m7-1"]},{"id":"m7-3","domain":"m7","title":"可观测性与 Trace","kind":"engineering","level":"核心","tags":["Tracing","Span","成本","回放"],"summary":"对每次 LLM / 工具 / 检索调用记录 span、token、成本、延迟、输入输出与错误；能回放一次失败任务。","key":"Agent 的调试单位是「轨迹」而非单条日志；没有 trace 就无法定位是模型、工具还是编排的错。","steps":["接入 Langfuse / Phoenix 或自建 trace，给每个步骤命名","记录 token、成本、延迟、工具参数与结果及重试","回放一条失败轨迹，定位根因"],"pass":["能从一次 session 看到完整调用树","能按错误类型 / 耗时筛选","能保护敏感信息不进入 trace"],"resources":["g-phoenix","g-langfuse","g-litellm"],"prereq":["m7-1"]},{"id":"m7-4","domain":"m7","title":"安全、护栏与红队","kind":"engineering","level":"核心","tags":["OWASP LLM Top 10","Guardrails","红队","纵深防御"],"summary":"覆盖 OWASP LLM Top 10：提示注入、敏感信息泄露、供应链、数据 / 模型投毒、越权、过度代理；会做红队与护栏。","key":"安全不能靠「在 system prompt 里骂模型」；要靠输入过滤、权限、沙箱、输出审查与人工审批叠加。","steps":["用 OWASP 清单对照你的系统逐项打勾","写至少 10 条红队用例（含间接注入、越权、敏感信息）","加输入输出护栏、工具权限与审批，复测并记录残余风险"],"pass":["有一份带风险等级和处置的红队报告","护栏不会误伤常见正常请求（有评测）","能解释纵深防御的每一层"],"resources":["g-owasp-llm","g-llm-guard","g-nemo-guardrails","b21"],"prereq":["m2-6","m5-2"]},{"id":"m7-5","domain":"m7","title":"成本、延迟与可靠性","kind":"engineering","level":"核心","tags":["P95","预算","限流","熔断","Fallback"],"summary":"用批量、缓存、流式、路由、降级控制成本与延迟；设置预算、限流、重试、幂等与超时；能用数据画出成本账。","key":"上线后最先遇到的两个问题通常是账单和超时；给每个任务设预算和 SLA。","steps":["给一个任务压测 20 次，记录 P50 / P95 延迟、token 与费用","加缓存、流式、模型降级并复测","设置单请求与单用户预算、限流与熔断"],"pass":["能算出每次任务的平均 / 最坏成本","有预算与超时保护","能说明降级后的质量损失"],"resources":["g-litellm","g-vllm","g-nanochat"],"prereq":["m2-7","m7-3"]},{"id":"m7-6","domain":"m7","title":"部署、CI 与运维","kind":"engineering","level":"进阶","tags":["CI","灰度","回滚","告警","Runbook"],"summary":"把 Agent 部署成服务：环境变量 / 密钥、容器或无服务器、CI 中跑离线评测、灰度 / 回滚、告警与值班手册。","key":"能上线不是终点，能安全回滚和持续评测才是；模型和提示词变更也要走发布流程。","steps":["写 Dockerfile 或部署配置，密钥只走环境变量 / 密钥管理","在 CI 中跑评测集与冒烟测试，设通过阈值","做一次灰度 / 回滚演练并记录 runbook"],"pass":["能一键回滚到上一版本","评测不通过时阻止发布","有告警阈值与处理步骤"],"resources":["g-langfuse","g-promptfoo","g-ai-agents"],"prereq":["m7-1","m7-3"]},{"id":"m7-7","domain":"m7","title":"合规、隐私与来源治理","kind":"theory","level":"进阶","tags":["PII","数据留存","版权","审计","人工监督"],"summary":"处理 PII、数据留存、跨境、版权与许可、引用溯源、审计与人工监督；理解行业合规不能只靠模型。","key":"AI 合规不是法务最后补文档；数据最小化、可追溯和人工复核要写进架构。","steps":["列出系统接触的个人 / 敏感数据及流向","做数据最小化、脱敏、保留期限与访问审计","为生成内容加来源标注与人工复核点"],"pass":["有一张数据流与 PII 清单","能回答「这条内容来源是什么、谁批准的」","知道高风险场景必须人工兜底"],"resources":["g-owasp-llm","g-claude-cookbooks","b21"],"prereq":["m7-4"]},{"id":"m8-1","domain":"m8","title":"需求发现与场景选择","kind":"delivery","level":"基础","tags":["场景","ROI","价值","可行性","边界"],"summary":"从流程、角色、痛点识别高价值场景；用价值、可行性、数据可得性、错误代价四维打分，敢于放弃伪需求。","key":"先找「高频、耗时、可验收、错了代价可控」的窄场景，而不是做一个万能助手。","steps":["访谈或观察一个真实流程，列出 5 个候选场景","用价值 × 可行性 × 数据 × 风险四维打分","选 1 个，写清用户、触发、输入输出、成功指标与不做清单"],"pass":["能说出为什么选它、为什么不选其他","有可量化的业务指标（时长、准确率、吞吐）","定义清楚人工兜底与边界"],"resources":["g-ai-agents","g-hello-agents","b22"],"prereq":["m4-1"]},{"id":"m8-2","domain":"m8","title":"流程与本体建模","kind":"delivery","level":"核心","tags":["As-Is / To-Be","本体","实体关系","术语表"],"summary":"把业务流程画成角色、步骤、状态、数据流；定义实体、关系、术语与规则，让 Agent、RAG 和评测共享同一张语义地图。","key":"本体不是学术装饰：它统一了「系统里有哪些东西、它们怎么关联、什么算对」，直接决定工具和检索的设计。","steps":["画 As-Is / To-Be 流程图，标出 Agent 介入点与人审点","定义领域词汇表、实体 / 关系与约束","把本体映射到工具 schema、RAG 元数据与评测用例"],"pass":["业务方与工程师对术语理解一致","每个实体有关系、来源与权限约束","能展示本体如何落地到至少 2 个技术组件"],"resources":["g-graphiti","g-graphrag","g-ai-agents"],"prereq":["m3-5","m8-1"]},{"id":"m8-3","domain":"m8","title":"PoC 到 MVP 的迭代","kind":"delivery","level":"核心","tags":["PoC","MVP","纵向切片","反馈循环"],"summary":"用纵向切片先打通一条真实链路，再逐步加能力；管理范围、风险与反馈循环，避免「先搭大平台」。","key":"第一个版本要能在 1–2 周内被真实用户用起来；能跑通一条窄链路，比十页架构图更有说服力。","steps":["写一页 PoC 定义：一条用户路径、一个输入、一个输出","用最笨的技术在 3–5 天内做出可演示切片","找 3 个真实用户试用，收集失败与改进步"],"pass":["有可点或可跑的最小切片","有真实用户反馈记录","能说明下一步加什么、不加什么"],"resources":["g-hello-agents","g-ai-agents","g-llm-cookbook"],"prereq":["m8-1"]},{"id":"m8-4","domain":"m8","title":"工程化与代码质量","kind":"engineering","level":"核心","tags":["类型","单元测试","配置分层","CI"],"summary":"用类型与接口、单元测试、日志、配置管理、依赖锁定与 CI 把 Agent 代码变成可维护的工程。","key":"Agent 系统也要按软件工程做：确定性的部分用测试锁住，非确定性的部分用评测兜住。","steps":["把工具、解析、状态转换拆成可单测的函数","加类型注解、日志与配置分层（dev / staging / prod）","在 CI 中跑单测与一条端到端冒烟"],"pass":["核心确定性逻辑有单测","配置不硬编码，密钥不进仓","CI 失败能阻止合并"],"resources":["g-openai-agents","g-langgraph","g-openhands"],"prereq":["m2-1","m4-7"]},{"id":"m8-5","domain":"m8","title":"端到端 Agent 项目","kind":"delivery","level":"进阶","tags":["项目","作品","README","Demo","公开仓库"],"summary":"独立完成一个可演示的 Agent：至少含工具、RAG 或记忆、评测、可观测性、UI 或接口与错误处理。","key":"一个完整作品胜过五个半途而废的 Demo；把「怎么做、怎么测、怎么失效」都讲清楚。","steps":["选一个自己有真实数据的场景，画架构与数据流","实现 Agent + 工具 + 检索 + 评测 + 前端或接口","写 README、录 3 分钟 demo，公开仓库"],"pass":["读者能在 10 分钟内按 README 跑起来","有评测结果与已知限制","有至少 1 个真实用户或同学试用反馈"],"resources":["g-hello-agents","g-langgraph","g-ai-agents","g-openai-agents"],"prereq":["m4-6","m5-4","m7-1"]},{"id":"m8-6","domain":"m8","title":"FDE 交付与变更管理","kind":"delivery","level":"进阶","tags":["FDE","交付","采用率","培训","SLA"],"summary":"以 FDE 视角做交付：利益相关者对齐、范围与期望管理、培训与推广、文档交接、SLA 与持续迭代。","key":"企业 AI 落地的失败常不是模型，而是流程不匹配、没人用、没人维护；交付的是结果与可运营系统。","steps":["看 Datawhale FDE 公开课，写一份交付计划（里程碑 / 角色 / 验收）","做一次用户培训或操作手册，收集使用阻力","上线后 2 周跟踪采用率、错误与反馈，安排迭代"],"pass":["有双方确认的验收标准与里程碑","有运维 / 交接文档与负责人","能展示上线后的使用数据"],"resources":["b22","b23","b24"],"prereq":["m8-3"]},{"id":"m8-7","domain":"m8","title":"作品、写作与复盘","kind":"delivery","level":"核心","tags":["写作","分享","复盘","可复用资产"],"summary":"把项目写成可传播的技术作品：问题、方案、架构、评测、踩坑与复盘；沉淀为文章、分享或可复用模板。","key":"能讲清楚并让别人复用，才是真的掌握；作品是最好的能力证明。","steps":["用「背景—问题—方案—证据—局限—下一步」写一篇复盘","整理可复用资产（模板、代码、评测集、检查清单）","发到公开平台或内部分享，收集 3 条反馈并修订"],"pass":["文章包含可复现的代码、数据或指标","至少 1 位读者能据此复现或复用","复盘写清做错的地方与下次改进"],"resources":["g-hello-agents","b23","g-ai-agents"],"prereq":["m8-5"]}],"dims":[{"key":"concept","label":"概念","desc":"能脱稿讲清「为什么 / 是什么」，画出原理图或用自己的话复述"},{"key":"practice","label":"实操","desc":"不看教程也能跑通最小例子，会改参数、会排错、能解释结果"},{"key":"work","label":"作品","desc":"在真实小项目中用过它，做过权衡，能交给别人使用或评审"},{"key":"teach","label":"传授","desc":"写成文章或讲给别人听，收到反馈并修订，别人能据此复用"}],"kinds":{"theory":{"label":"算法 · 理论","short":"理论","cls":"theory"},"engineering":{"label":"工程实践","short":"工程","cls":"engineering"},"delivery":{"label":"项目交付","short":"交付","cls":"delivery"}},"phases":[{"id":"p1","num":"01","weeks":"第 1–3 周","hours":24,"title":"地基与接口","tagline":"看懂模型，稳住调用","summary":"把模型这台机器拆开看：注意力、token、推理与微调；同时把 API 封装、结构化输出、上下文预算、流式与注入边界做扎实。","outcomes":["能手写单头 attention 与最小 MLP 训练循环","能封装一个带重试、日志、结构化输出与预算的调用层","能解释一次 Agent 请求里的 token 成本与风险边界"],"gate":["不看教程写出 20 行 scaled dot-product attention","10 条提示词测试集通过 schema 校验并记录失败案例","能说出至少 3 类提示注入及对应防线"],"skills":["m1-1","m1-2","m1-3","m1-4","m1-5","m1-6","m1-7","m2-1","m2-2","m2-3","m2-4","m2-5","m2-6","m2-7"],"projects":[]},{"id":"p2","num":"02","weeks":"第 4–5 周","hours":16,"title":"知识与检索","tagline":"让答案有出处","summary":"围绕真实资料搭一条 RAG 流水线，补齐解析、切分、embedding、混合检索、重排、GraphRAG 与评估。","outcomes":["能独立搭一个带引用的最小 RAG","能用混合检索与 rerank 明显改善召回","能建 30 条黄金问答并报告指标"],"gate":["完成 30 条黄金问答与一次 baseline / hybrid 对比","每个答案可追溯到 chunk 原文","能解释何时该用 GraphRAG 而非向量 RAG"],"skills":["m3-1","m3-2","m3-3","m3-4","m3-5","m3-6","m3-7"],"projects":[]},{"id":"p3","num":"03","weeks":"第 6–9 周","hours":28,"title":"Agent 与工具","tagline":"从会聊到会做","summary":"手写 ReAct、计划与反思，再学状态图编排；工具层从设计走到 MCP Server、浏览器/终端自动化与权限沙箱。","outcomes":["能不用框架写一个带 trace 的最小 Agent","能用 LangGraph 搭带分支、审批与恢复的流程","能开发并调试一个 MCP Server"],"gate":["完成一个 6 步以内、有终止条件的 ReAct Agent","MCP Inspector 与 Agent 客户端都能调用你的 server","能展示工具权限矩阵与一次被拦截的高风险动作"],"skills":["m4-1","m4-2","m4-3","m4-4","m4-5","m4-6","m4-7","m5-1","m5-2","m5-3","m5-4","m5-5","m5-6","m5-7"],"projects":["proj-1"]},{"id":"p4","num":"04","weeks":"第 10–12 周","hours":26,"title":"记忆、协作与评测","tagline":"从能用到可靠","summary":"补上短期状态、长期记忆、图谱记忆与多 Agent 协作，再用评测集、trace、安全护栏、成本与 CI 把它变成可靠系统。","outcomes":["能设计并评测一套记忆写入 / 更新 / 遗忘机制","能解释多 Agent 拓扑的取舍并实现一个协作流程","能建立评测集 + trace + 红队的最小上线体系"],"gate":["记忆用例回归通过，能演示冲突更新与隔离","多 Agent 超时 / 失败 / 人工升级路径可复现","有红队报告、成本账本与回滚演练记录"],"skills":["m6-1","m6-2","m6-3","m6-4","m6-5","m6-6","m6-7","m7-1","m7-2","m7-3","m7-4","m7-5","m7-6","m7-7"],"projects":["proj-2","proj-3"]},{"id":"p5","num":"05","weeks":"第 13–14 周","hours":20,"title":"交付与作品","tagline":"把能力变成结果","summary":"回到真实场景：从需求发现、流程与本体建模到 PoC、工程化、FDE 交付与公开复盘，完成毕业作品。","outcomes":["能把一个模糊业务问题收敛成可验收的窄场景","能交付一个可演示、可评测、可回滚的完整 Agent 项目","能写出让别人复用的复盘文章与资产"],"gate":["毕业作品上线或有可复现的本地演示","有 30 条评测集、trace 截图、runbook 与已知限制","公开一篇含证据与踩坑的复盘，收集 3 条反馈"],"skills":["m8-1","m8-2","m8-3","m8-4","m8-5","m8-6","m8-7"],"projects":["proj-4"]}],"projects":[{"id":"proj-1","num":"01","title":"最小可用 Agent","tagline":"不靠框架，手写一个能完成任务的循环","stage":"阶段三 · 配套实战","hours":"约 4–6 小时","summary":"不用 LangChain / LangGraph，写一个最多 6 步的 ReAct Agent：接 2 个工具（只读 + 有副作用），限制步数与超时，保存完整 trace，并在 5 个任务上测试。","skills":["m4-1","m4-2","m2-3","m5-1","m5-2"],"deliverables":["可运行的代码（Python 单文件或 notebook）","5 个任务的测试记录与通过率","一次成功轨迹 + 一次失败轨迹的 trace","README：如何运行、已知限制"],"tasks":["定义 2 个工具与 JSON Schema，非法输入有明确错误","实现最多 6 步循环，含 max_steps、超时与停止条件","保存每一步 thought / action / observation，可回放","用 5 个任务测试，记录失败原因与改进","写 README，说明如何安全地加第 3 个工具"],"resources":["g-react","g-ai-agents","g-openai-cookbook"]},{"id":"proj-2","num":"02","title":"领域知识库 RAG","tagline":"让每个答案都有出处，并且可以度量","stage":"阶段四 · 配套实战","hours":"约 6–8 小时","summary":"选 20–50 篇自己领域的文档，搭一个带引用溯源的 RAG；建立 30 条黄金问答；对比 baseline 与 hybrid + rerank 两版检索，写出评测报告。","skills":["m3-1","m3-2","m3-3","m3-4","m3-6","m3-7","m7-2"],"deliverables":["RAG 代码与运行说明","30 条黄金问答（含 5 条无答案）","两版检索的 Recall@5、MRR 对比","faithfulness 评估与 10 条失败案例分析"],"tasks":["选 30 篇领域文档，记录来源与许可","建立 30 条问答（含 5 条「答案不存在」）","实现 baseline 与 hybrid + rerank 两版检索","答案带 chunk 引用；无来源时拒答或澄清","报告 Recall@5、MRR、faithfulness 及优化对比"],"resources":["g-all-in-rag","g-ragas","g-qdrant","b10"]},{"id":"proj-3","num":"03","title":"带权限的 MCP 工具 Agent","tagline":"从会调用工具，到能安全接入真实系统","stage":"阶段四 · 配套实战","hours":"约 5–7 小时","summary":"用 FastMCP 写一个 MCP Server（2 个只读工具 + 1 个写入工具），接入 Agent；实现目录白名单、超时、写操作审批与审计日志，并做 5 条红队测试。","skills":["m5-1","m5-2","m5-3","m5-4","m5-5","m4-6","m7-4"],"deliverables":["MCP Server 与客户端代码","权限矩阵与 threat model","审计日志样例与审批截图","红队报告（5 条用例 + 处置）"],"tasks":["实现 MCP Server（2 只读 + 1 写入），Inspector 验证通过","客户端接入并完成一次端到端任务","加白名单、超时、写操作人工确认与审计日志","5 条红队测试（含间接注入 / 越权）并记录结果","写威胁模型与第三方 MCP 接入审查清单"],"resources":["g-fastmcp","g-mcp-python","g-mcp-spec","b15","b21"]},{"id":"proj-4","num":"04","title":"生产级多 Agent 系统","tagline":"毕业作品：可上线、可评测、可回滚","stage":"阶段五 · 毕业作品","hours":"约 15–20 小时","summary":"选一个真实企业流程（需求拆解、合同审查、经营分析或内容生产），做 planner → executor → reviewer → 人工审批的协作系统；完成部署、评测、trace、预算、降级与一篇公开复盘。","skills":["m4-6","m6-6","m7-1","m7-3","m7-6","m8-1","m8-5","m8-7"],"deliverables":["线上可访问或本地可复现的 Demo","架构图、流程图、本体与数据流","30 条评测集 + CI 回归结果","trace、成本 / 延迟报告与 runbook","公开复盘文章与 3 分钟 demo"],"tasks":["写需求一页纸与本体 / 流程图，选定 1 个窄场景","实现 supervisor + 2–3 个角色 Agent + 共享状态","接入 RAG / 工具 / 记忆 + 人工审批节点","建 30 条评测集，CI 冒烟 + 回归通过","接 trace 并产出成本 / 延迟报告与安全红队记录","部署上线，完成灰度 / 回滚演练与公开复盘"],"resources":["g-langgraph","g-hello-agents","g-langfuse","b22","b23"]}],"resources":[{"id":"b1","platform":"bilibili","title":"【已授权】李宏毅2025《机器学习》","url":"https://www.bilibili.com/video/BV1aiADewEBC","author":"啥都会一点的研究生","meta":"啥都会一点的研究生 · 22h0m","bvid":"BV1aiADewEBC","desc":"李宏毅 2025《机器学习》：偏大模型应用的体系课，讲清 Transformer、自监督、生成模型与评估。"},{"id":"b2","platform":"bilibili","title":"李宏毅2024春《生成式人工智能导论》","url":"https://www.bilibili.com/video/BV1BJ4m1e7g8","author":"啥都会一点的研究生","meta":"啥都会一点的研究生 · 26h28m","bvid":"BV1BJ4m1e7g8","desc":"李宏毅 2024 春《生成式人工智能导论》：建立生成式 AI 全景，涵盖 Transformer、Diffusion、LLM 训练与评估。"},{"id":"b3","platform":"bilibili","title":"Andrej Karpathy【中英⚡从零构建 GPT（重制版）|Neural Networks: Zero to Hero】","url":"https://www.bilibili.com/video/BV1mqrTBvEaf","author":"常青藤中英字幕课程","meta":"常青藤中英字幕课程 · 19h21m","bvid":"BV1mqrTBvEaf","desc":"Karpathy《从零构建 GPT》中英字幕重制：从 micrograd 手写反向传播一路到 GPT，建立底层直觉。"},{"id":"b4","platform":"bilibili","title":"《Attention is all you need》论文解读及Transformer架构详细介绍","url":"https://www.bilibili.com/video/BV1xoJwzDESD","author":"堂吉诃德拉曼查的英豪","meta":"堂吉诃德拉曼查的英豪 · 52m","bvid":"BV1xoJwzDESD","desc":"《Attention is all you need》论文解读：52 分钟串讲 Transformer 架构，适合读原论文前当导读。"},{"id":"b5","platform":"bilibili","title":"DPO (Direct Preference Optimization) 算法讲解","url":"https://www.bilibili.com/video/BV1GF4m1L7Nt","author":"RethinkFun","meta":"RethinkFun · 14m","bvid":"BV1GF4m1L7Nt","desc":"DPO 算法讲解：14 分钟讲清 Direct Preference Optimization 如何绕过复杂的 RLHF 流程。"},{"id":"b6","platform":"bilibili","title":"吴恩达《大型语言模型的后训练|Post-training of LLMs》中英字幕","url":"https://www.bilibili.com/video/BV1aPuLzMER1","author":"GPT中英字幕课程资源","meta":"GPT中英字幕课程资源 · 1h16m","bvid":"BV1aPuLzMER1","desc":"吴恩达《大型语言模型的后训练》中英字幕：SFT、奖励模型、RLHF 等后训练阶段概览。"},{"id":"b7","platform":"bilibili","title":"【吴恩达】2025年公认最好的【提示词工程】教程！大模型入门到进阶，一套全解决！Prompt Engineering-附带课件代码","url":"https://www.bilibili.com/video/BV1173jzNELG","author":"吴恩达深度学习","meta":"吴恩达深度学习 · 1h33m","bvid":"BV1173jzNELG","desc":"吴恩达提示词工程：Prompt 原则、迭代与常见模式，适合作为 M2 的入门课。"},{"id":"b8","platform":"bilibili","title":"【吴恩达】2026年公认最好的【上下文工程】教程！大模型入门到进阶，一套全解决！Context Engineering—附带课件","url":"https://www.bilibili.com/video/BV1q8x56uESZ","author":"吴恩达深度学习","meta":"吴恩达深度学习 · 3h29m","bvid":"BV1q8x56uESZ","desc":"吴恩达上下文工程：把 Prompt 扩展为上下文预算、信息组织与状态管理。"},{"id":"b9","platform":"bilibili","title":"RAG 工作机制详解——一个高质量知识库背后的技术全流程","url":"https://www.bilibili.com/video/BV1JLN2z4EZQ","author":"马克的技术工作坊","meta":"马克的技术工作坊 · 17m","bvid":"BV1JLN2z4EZQ","desc":"RAG 工作机制详解：17 分钟讲清高质量知识库背后的全流程与关键决策。"},{"id":"b10","platform":"bilibili","title":"从零RAG入门与大模型知识库问答系统开发实战！LangChain RAG API全体系教学，手撕工业级Agentic RAG系统开发！","url":"https://www.bilibili.com/video/BV1m682ziE9b","author":"九天Hector","meta":"九天Hector · 4h26m","bvid":"BV1m682ziE9b","desc":"从零 RAG 到 Agentic RAG：4.5 小时 LangChain 实战，覆盖知识库问答与 Agentic RAG。"},{"id":"b11","platform":"bilibili","title":"【RAG】15分钟跑通GraphRAG完整流程：从知识图谱构建到Global和Local Search问答GraphRAG实战","url":"https://www.bilibili.com/video/BV1fYZaBAEKZ","author":"认真工作的JIA","meta":"认真工作的JIA · 15m","bvid":"BV1fYZaBAEKZ","desc":"15 分钟跑通 GraphRAG：从知识图谱构建到 Global / Local Search 问答演示。"},{"id":"b12","platform":"bilibili","title":"（中英双语!）吴恩达最新《Agentic AI》大佬亲授智能体教程，附示例代码！_deeplearning.ai","url":"https://www.bilibili.com/video/BV1aaxyz8ELY","author":"吴恩达机器学习","meta":"吴恩达机器学习 · 3h4m","bvid":"BV1aaxyz8ELY","desc":"吴恩达《Agentic AI》中英双语：3 小时建立智能体工作流、工具使用与评估的整体图景。"},{"id":"b13","platform":"bilibili","title":"尚硅谷LangGraph教程，langgraph入门，langgraph智能体项目实战","url":"https://www.bilibili.com/video/BV1z3NY66EY1","author":"尚硅谷","meta":"尚硅谷 · 21h16m","bvid":"BV1z3NY66EY1","desc":"尚硅谷 LangGraph 教程：21 小时系统课，覆盖入门到项目实战；可按目录选看，不必全刷。"},{"id":"b14","platform":"bilibili","title":"MCP终极指南 - 从原理到实战，带你深入掌握MCP（基础篇）","url":"https://www.bilibili.com/video/BV1uronYREWR","author":"马克的技术工作坊","meta":"马克的技术工作坊 · 27m","bvid":"BV1uronYREWR","desc":"MCP 终极指南基础篇：27 分钟讲清 MCP 的原理、角色与实战入口。"},{"id":"b15","platform":"bilibili","title":"从零编写MCP并发布上线，超简单！手把手教程","url":"https://www.bilibili.com/video/BV1RNTtzMENj","author":"技术爬爬虾","meta":"技术爬爬虾 · 16m","bvid":"BV1RNTtzMENj","desc":"从零编写 MCP 并发布上线：16 分钟手把手写一个 MCP Server 并跑通。"},{"id":"b16","platform":"bilibili","title":"MCP实战指南，mcp视频教程，2小时学透mcp","url":"https://www.bilibili.com/video/BV1eK5DzHEWu","author":"尚硅谷","meta":"尚硅谷 · 2h3m","bvid":"BV1eK5DzHEWu","desc":"尚硅谷 MCP 实战指南：2 小时 MCP 实战，适合作为进阶查阅资料。"},{"id":"b17","platform":"bilibili","title":"GitHub 4.9万星 | mem0 开源框架架构解析与实战","url":"https://www.bilibili.com/video/BV1F7P9zLErb","author":"加菲大杂烩","meta":"加菲大杂烩 · 40m","bvid":"BV1F7P9zLErb","desc":"mem0 架构解析与实战：40 分钟拆解记忆抽取、存储与检索架构。"},{"id":"b18","platform":"bilibili","title":"Agent记忆框架怎么选？5大Agent Memory项目工程级横向对比，哪一种才是未来Agent记忆的标准答案","url":"https://www.bilibili.com/video/BV1p2DyB4Ee3","author":"唐国梁Tommy","meta":"唐国梁Tommy · 15m","bvid":"BV1p2DyB4Ee3","desc":"5 大 Agent Memory 项目工程级横向对比：Mem0、Graphiti 等记忆框架的选型参考。"},{"id":"b19","platform":"bilibili","title":"【2025版】这绝对是B站讲的最好的AutoGen实战教程！手把手带你使用AutoGen Studio调用本地大模型实现多Agent应用，全程干货无废话！","url":"https://www.bilibili.com/video/BV1ovKBzeEcz","author":"AI智能体笔记","meta":"AI智能体笔记 · 2h54m","bvid":"BV1ovKBzeEcz","desc":"AutoGen 多智能体实战：用 AutoGen Studio 搭多 Agent 应用，了解角色分工与编排。"},{"id":"b20","platform":"bilibili","title":"【大模型教程】如何“考评”大模型？手把手教你评估微调后的大模型，人工+自动化评估，企业级评估方案！","url":"https://www.bilibili.com/video/BV1xEpuzrEJ4","author":"讲AI的小坛","meta":"讲AI的小坛 · 20m","bvid":"BV1xEpuzrEJ4","desc":"如何考评大模型：人工 + 自动化评估微调模型的方案与流程。"},{"id":"b21","platform":"bilibili","title":"AI安全之大模型提示词注入","url":"https://www.bilibili.com/video/BV1yFv1BXESr","author":"SecureNexusLab","meta":"SecureNexusLab · 47m","bvid":"BV1yFv1BXESr","desc":"AI 安全之大模型提示词注入：47 分钟系统讲攻击面与防御思路。"},{"id":"b22","platform":"bilibili","title":"【FDE100公开课 第一期】FDE的段位与方法论","url":"https://www.bilibili.com/video/BV1Gc17zvEfs","author":"二次元的Datawhale","meta":"二次元的Datawhale · 1h29m","bvid":"BV1Gc17zvEfs","desc":"Datawhale FDE100 公开课第一期：FDE 的段位与方法论，理解企业交付视角。"},{"id":"b23","platform":"bilibili","title":"【特辑】真正在交付的FDE到底是怎么做的？从工作实践到系统产品化，FDE的全维度经验分享","url":"https://www.bilibili.com/video/BV1iebY6FE26","author":"二次元的Datawhale","meta":"二次元的Datawhale · 2h2m","bvid":"BV1iebY6FE26","desc":"真正在交付的 FDE 到底怎么做：2 小时分享，从工作实践到系统产品化。"},{"id":"b24","platform":"bilibili","title":"黑马程序员零基础玩转Dify，5小时极速入门Agent开发，从Prompt到企业级项目实战，涵盖RAG+Text2SQL、电商客服+LOL助手全实战","url":"https://www.bilibili.com/video/BV116w5zuEbo","author":"黑马程序员","meta":"黑马程序员 · 4h23m","bvid":"BV116w5zuEbo","desc":"黑马程序员 Dify 5 小时入门：低代码搭建 Agent 工作流，可作为快速原型工具备选。"},{"id":"g-micrograd","platform":"github","title":"karpathy/micrograd","url":"https://github.com/karpathy/micrograd","author":"GitHub","meta":"★ 19.6k","stars":19585,"desc":"手写标量 autograd 引擎，用最小代码理解反向传播与计算图。"},{"id":"g-nanogpt","platform":"github","title":"karpathy/nanoGPT","url":"https://github.com/karpathy/nanoGPT","author":"GitHub","meta":"★ 66k","stars":65996,"desc":"极简、可读的 GPT 训练与微调实现，适合对照手写 attention。"},{"id":"g-minbpe","platform":"github","title":"karpathy/minbpe","url":"https://github.com/karpathy/minbpe","author":"GitHub","meta":"★ 11.2k","stars":11165,"desc":"最小 BPE 分词器实现，理解 tokenizer 如何学习合并规则。"},{"id":"g-nanochat","platform":"github","title":"karpathy/nanochat","url":"https://github.com/karpathy/nanochat","author":"GitHub","meta":"★ 61.6k","stars":61617,"desc":"「100 美元级别」的端到端 ChatGPT 项目，从数据、训练到推理全链路参考。"},{"id":"g-d2l","platform":"github","title":"d2l-ai/d2l-zh","url":"https://github.com/d2l-ai/d2l-zh","author":"GitHub","meta":"★ 83.1k","stars":83132,"desc":"《动手学深度学习》中文可运行教材，补数学、MLP、注意力与训练基础。"},{"id":"g-llms-from-scratch","platform":"github","title":"rasbt/LLMs-from-scratch","url":"https://github.com/rasbt/LLMs-from-scratch","author":"GitHub","meta":"★ 110.6k","stars":110646,"desc":"从零用 PyTorch 构建 ChatGPT-like LLM 的书与代码，步骤拆得很细。"},{"id":"g-tiny-universe","platform":"github","title":"datawhalechina/tiny-universe","url":"https://github.com/datawhalechina/tiny-universe","author":"GitHub","meta":"★ 5.2k","stars":5199,"desc":"《大模型白盒子构建指南》：手搓 RAG、Agent 与训练组件，适合建立系统直觉。"},{"id":"g-transformers","platform":"github","title":"huggingface/transformers","url":"https://github.com/huggingface/transformers","author":"GitHub","meta":"★ 170.5k","stars":170457,"desc":"模型定义、加载与训练的通用框架；看源码理解注意力和模型结构。"},{"id":"g-peft","platform":"github","title":"huggingface/peft","url":"https://github.com/huggingface/peft","author":"GitHub","meta":"★ 22.1k","stars":22082,"desc":"LoRA 等参数高效微调库；拿小模型跑一次即可理解省显存原理。"},{"id":"g-trl","platform":"github","title":"huggingface/trl","url":"https://github.com/huggingface/trl","author":"GitHub","meta":"★ 20.1k","stars":20111,"desc":"SFT、RLHF、DPO 等后训练方法库，对照论文看实现最直接。"},{"id":"g-llamafactory","platform":"github","title":"hiyouga/LlamaFactory","url":"https://github.com/hiyouga/LlamaFactory","author":"GitHub","meta":"★ 76.7k","stars":76737,"desc":"统一高效微调 100+ LLM/VLM，适合动手跑 LoRA SFT 全流程。"},{"id":"g-tiktoken","platform":"github","title":"openai/tiktoken","url":"https://github.com/openai/tiktoken","author":"GitHub","meta":"★ 19.9k","stars":19939,"desc":"快速 BPE 分词器；用它测中英文与代码的真实 token 数。"},{"id":"g-vllm","platform":"github","title":"vllm-project/vllm","url":"https://github.com/vllm-project/vllm","author":"GitHub","meta":"★ 99.8k","stars":99761,"desc":"高吞吐 LLM 推理与服务引擎，学习 KV Cache、PagedAttention 与 batching 的工程实现。"},{"id":"g-llamacpp","platform":"github","title":"ggml-org/llama.cpp","url":"https://github.com/ggml-org/llama.cpp","author":"GitHub","meta":"★ 141k","stars":141047,"desc":"C/C++ 推理与量化实践；在自己的机器上感受量化、显存与速度取舍。"},{"id":"g-lm-eval","platform":"github","title":"EleutherAI/lm-evaluation-harness","url":"https://github.com/EleutherAI/lm-evaluation-harness","author":"GitHub","meta":"★ 14.8k","stars":14769,"desc":"少样本模型评测框架，理解 benchmark 如何跑、结果如何对比。"},{"id":"g-openai-cookbook","platform":"github","title":"openai/openai-cookbook","url":"https://github.com/openai/openai-cookbook","author":"GitHub","meta":"★ 78.8k","stars":78798,"desc":"OpenAI API 官方示例，覆盖 tool calling、结构化输出、流式与 Agent 模式。"},{"id":"g-prompt-guide","platform":"github","title":"dair-ai/Prompt-Engineering-Guide","url":"https://github.com/dair-ai/Prompt-Engineering-Guide","author":"GitHub","meta":"★ 81.1k","stars":81058,"desc":"Prompt / Context Engineering、RAG 与 Agents 指南；当作查阅手册。"},{"id":"g-claude-cookbooks","platform":"github","title":"anthropics/claude-cookbooks","url":"https://github.com/anthropics/claude-cookbooks","author":"GitHub","meta":"★ 56.9k","stars":56929,"desc":"Claude 官方 Cookbook，含工具使用、RAG、上下文工程与 Agent 模式。"},{"id":"g-instructor","platform":"github","title":"567-labs/instructor","url":"https://github.com/567-labs/instructor","author":"GitHub","meta":"★ 14.2k","stars":14230,"desc":"用 Pydantic 约束结构化输出，自带校验与重试范式。"},{"id":"g-litellm","platform":"github","title":"BerriAI/litellm","url":"https://github.com/BerriAI/litellm","author":"GitHub","meta":"★ 66.3k","stars":66284,"desc":"统一 100+ LLM API 的网关，覆盖路由、降级、预算、成本追踪与调用日志。"},{"id":"g-llama-index","platform":"github","title":"run-llama/llama_index","url":"https://github.com/run-llama/llama_index","author":"GitHub","meta":"★ 53.4k","stars":53416,"desc":"文档处理、索引与 RAG/Agent 平台；适合对照自己手写的最小实现。"},{"id":"g-all-in-rag","platform":"github","title":"datawhalechina/all-in-rag","url":"https://github.com/datawhalechina/all-in-rag","author":"GitHub","meta":"★ 13.9k","stars":13858,"desc":"RAG 全栈中文教程，从切分、召回、重排到评估与优化。"},{"id":"g-llm-cookbook","platform":"github","title":"datawhalechina/llm-cookbook","url":"https://github.com/datawhalechina/llm-cookbook","author":"GitHub","meta":"★ 25.1k","stars":25089,"desc":"吴恩达大模型系列课程中文版，适合边看边敲。"},{"id":"g-qdrant","platform":"github","title":"qdrant/qdrant","url":"https://github.com/qdrant/qdrant","author":"GitHub","meta":"★ 36.2k","stars":36209,"desc":"高性能向量数据库，动手体验向量检索、过滤与索引参数。"},{"id":"g-pgvector","platform":"github","title":"pgvector/pgvector","url":"https://github.com/pgvector/pgvector","author":"GitHub","meta":"★ 24.1k","stars":24139,"desc":"Postgres 向量检索扩展；在已有关系库里顺手做语义检索。"},{"id":"g-bge","platform":"github","title":"FlagOpen/FlagEmbedding","url":"https://github.com/FlagOpen/FlagEmbedding","author":"GitHub","meta":"★ 12.4k","stars":12450,"desc":"BGE 系列 embedding、reranker 与检索模型，中文检索实践友好。"},{"id":"g-graphrag","platform":"github","title":"microsoft/graphrag","url":"https://github.com/microsoft/graphrag","author":"GitHub","meta":"★ 37.6k","stars":37552,"desc":"模块化 GraphRAG 实现；理解实体图谱、社区摘要与全局/局部检索。"},{"id":"g-ragas","platform":"github","title":"vibrantlabsai/ragas","url":"https://github.com/vibrantlabsai/ragas","author":"GitHub","meta":"★ 16.7k","stars":16712,"desc":"RAG / LLM 评测指标与合成数据工具，做 RAG 评测的常用起点。"},{"id":"g-unstructured","platform":"github","title":"Unstructured-IO/unstructured","url":"https://github.com/Unstructured-IO/unstructured","author":"GitHub","meta":"★ 16k","stars":16045,"desc":"复杂文档 ETL：从 PDF、HTML、Office 中提取结构化元素与元数据。"},{"id":"g-markitdown","platform":"github","title":"microsoft/markitdown","url":"https://github.com/microsoft/markitdown","author":"GitHub","meta":"★ 205k","stars":205021,"desc":"把 PDF、Office、图片等转成 Markdown，给 RAG 提供干净的文本入口。"},{"id":"g-ai-agents","platform":"github","title":"microsoft/ai-agents-for-beginners","url":"https://github.com/microsoft/ai-agents-for-beginners","author":"GitHub","meta":"★ 84.3k","stars":84263,"desc":"微软 18 课 AI Agents 入门：工具、RAG、规划、多 Agent、评估与生产。"},{"id":"g-hello-agents","platform":"github","title":"datawhalechina/hello-agents","url":"https://github.com/datawhalechina/hello-agents","author":"GitHub","meta":"★ 91.2k","stars":91248,"desc":"《从零开始构建智能体》中文教程：原理、代码与项目并重。"},{"id":"g-hf-agents","platform":"github","title":"huggingface/agents-course","url":"https://github.com/huggingface/agents-course","author":"GitHub","meta":"★ 37.3k","stars":37304,"desc":"Hugging Face Agents 课程，覆盖 Agent 基础、框架与最终项目。"},{"id":"g-langgraph","platform":"github","title":"langchain-ai/langgraph","url":"https://github.com/langchain-ai/langgraph","author":"GitHub","meta":"★ 46.9k","stars":46909,"desc":"有状态、可恢复的 Agent 编排框架；学状态图、检查点、HITL 与多 Agent。"},{"id":"g-openai-agents","platform":"github","title":"openai/openai-agents-python","url":"https://github.com/openai/openai-agents-python","author":"GitHub","meta":"★ 31.6k","stars":31626,"desc":"OpenAI Agents SDK：handoff、guardrails、会话与 tracing。"},{"id":"g-autogen","platform":"github","title":"microsoft/autogen","url":"https://github.com/microsoft/autogen","author":"GitHub","meta":"★ 62k","stars":62049,"desc":"微软多 Agent 编程框架，探索对话式协作与工具调用。"},{"id":"g-crewai","platform":"github","title":"crewAIInc/crewAI","url":"https://github.com/crewAIInc/crewAI","author":"GitHub","meta":"★ 62.3k","stars":62336,"desc":"角色扮演式多 Agent 编排框架，适合快速搭协作流程。"},{"id":"g-react","platform":"github","title":"ysymyth/ReAct","url":"https://github.com/ysymyth/ReAct","author":"GitHub","meta":"★ 4.3k","stars":4337,"desc":"ReAct 论文原始代码：推理与行动交替的经典起点。"},{"id":"g-tot","platform":"github","title":"princeton-nlp/tree-of-thought-llm","url":"https://github.com/princeton-nlp/tree-of-thought-llm","author":"GitHub","meta":"★ 6.1k","stars":6107,"desc":"Tree of Thoughts 原始实现：分支、评估、回溯的推理搜索。"},{"id":"g-reflexion","platform":"github","title":"noahshinn/reflexion","url":"https://github.com/noahshinn/reflexion","author":"GitHub","meta":"★ 3.5k","stars":3475,"desc":"Reflexion 原始代码：用语言化反馈进行自我修正。"},{"id":"g-metagpt","platform":"github","title":"FoundationAgents/MetaGPT","url":"https://github.com/FoundationAgents/MetaGPT","author":"GitHub","meta":"★ 71.9k","stars":71884,"desc":"多 Agent 软件公司范式，观察角色与流程如何组织。"},{"id":"g-mcp-spec","platform":"github","title":"modelcontextprotocol/modelcontextprotocol","url":"https://github.com/modelcontextprotocol/modelcontextprotocol","author":"GitHub","meta":"★ 10k","stars":10030,"desc":"MCP 协议规范与文档：tools / resources / prompts、生命周期与 transport。"},{"id":"g-mcp-servers","platform":"github","title":"modelcontextprotocol/servers","url":"https://github.com/modelcontextprotocol/servers","author":"GitHub","meta":"★ 93.3k","stars":93267,"desc":"MCP 官方参考服务器集合，读现成实现比只看协议更快。"},{"id":"g-mcp-python","platform":"github","title":"modelcontextprotocol/python-sdk","url":"https://github.com/modelcontextprotocol/python-sdk","author":"GitHub","meta":"★ 25.3k","stars":25298,"desc":"MCP 官方 Python SDK，实现 server/client 的权威参考。"},{"id":"g-fastmcp","platform":"github","title":"PrefectHQ/fastmcp","url":"https://github.com/PrefectHQ/fastmcp","author":"GitHub","meta":"★ 29.2k","stars":29158,"desc":"Pythonic 的 MCP Server/Client 快速开发框架，文档与示例友好。"},{"id":"g-playwright-mcp","platform":"github","title":"microsoft/playwright-mcp","url":"https://github.com/microsoft/playwright-mcp","author":"GitHub","meta":"★ 41.6k","stars":41590,"desc":"Playwright MCP Server：把浏览器操作以可访问性树暴露给 Agent。"},{"id":"g-openhands","platform":"github","title":"OpenHands/OpenHands","url":"https://github.com/OpenHands/OpenHands","author":"GitHub","meta":"★ 96.6k","stars":96577,"desc":"开源 AI 驱动开发 Agent，观察代码/终端/浏览器的完整闭环。"},{"id":"g-aider","platform":"github","title":"Aider-AI/aider","url":"https://github.com/Aider-AI/aider","author":"GitHub","meta":"★ 50.6k","stars":50638,"desc":"终端 AI 结对编程，体验代码 Agent 的改-跑-看闭环与 git 集成。"},{"id":"g-claude-quickstarts","platform":"github","title":"anthropics/claude-quickstarts","url":"https://github.com/anthropics/claude-quickstarts","author":"GitHub","meta":"★ 22.9k","stars":22871,"desc":"Claude 官方 quickstart，含 computer-use 等可运行示例。"},{"id":"g-mem0","platform":"github","title":"mem0ai/mem0","url":"https://github.com/mem0ai/mem0","author":"GitHub","meta":"★ 71.1k","stars":71080,"desc":"Agent 记忆层：长期记忆抽取、存储与检索的工程化实现。"},{"id":"g-letta","platform":"github","title":"letta-ai/letta","url":"https://github.com/letta-ai/letta","author":"GitHub","meta":"★ 25.9k","stars":25850,"desc":"有状态 Agent 平台，沿 MemGPT 脉络探索记忆管理与自我改进。"},{"id":"g-graphiti","platform":"github","title":"getzep/graphiti","url":"https://github.com/getzep/graphiti","author":"GitHub","meta":"★ 34k","stars":33990,"desc":"为 Agent 构建实时时序知识图谱记忆。"},{"id":"g-a2a","platform":"github","title":"a2aproject/A2A","url":"https://github.com/a2aproject/A2A","author":"GitHub","meta":"","stars":null,"desc":"Agent2Agent 协议：Agent 间任务与消息协作的互操作规范。"},{"id":"g-evals","platform":"github","title":"openai/evals","url":"https://github.com/openai/evals","author":"GitHub","meta":"","stars":null,"desc":"OpenAI 评测框架与 benchmark，理解 evals 的数据与判分方式。"},{"id":"g-promptfoo","platform":"github","title":"promptfoo/promptfoo","url":"https://github.com/promptfoo/promptfoo","author":"GitHub","meta":"","stars":null,"desc":"LLM 评测、对抗测试与版本对比工具，适合接入 CI。"},{"id":"g-phoenix","platform":"github","title":"Arize-ai/phoenix","url":"https://github.com/Arize-ai/phoenix","author":"GitHub","meta":"","stars":null,"desc":"LLM / Agent 可观测性与评测平台，支持 trace 查看与实验对比。"},{"id":"g-langfuse","platform":"github","title":"langfuse/langfuse","url":"https://github.com/langfuse/langfuse","author":"GitHub","meta":"","stars":null,"desc":"LLM 可观测性平台：trace、session、成本、评测与数据留存。"},{"id":"g-owasp-llm","platform":"github","title":"OWASP/www-project-top-10-for-large-language-model-applications","url":"https://github.com/OWASP/www-project-top-10-for-large-language-model-applications","author":"GitHub","meta":"","stars":null,"desc":"OWASP LLM 应用风险 Top 10：提示注入、敏感信息泄露、过度代理等。"},{"id":"g-llm-guard","platform":"github","title":"protectai/llm-guard","url":"https://github.com/protectai/llm-guard","author":"GitHub","meta":"","stars":null,"desc":"LLM 输入/输出安全工具集，覆盖敏感信息、注入与内容风险扫描。"},{"id":"g-nemo-guardrails","platform":"github","title":"NVIDIA/NeMo-Guardrails","url":"https://github.com/NVIDIA/NeMo-Guardrails","author":"GitHub","meta":"","stars":null,"desc":"可编程对话护栏，给 Agent 加安全策略、工具限制与输出约束。"},{"id":"w-3b1b-la","platform":"doc","title":"3Blue1Brown · 线性代数的本质","url":"https://www.3blue1brown.com/topics/linear-algebra","author":"官方文档 / 论文","meta":"延伸阅读","desc":"用动画建立向量、矩阵与线性变换的几何直觉，先看再学公式。"},{"id":"w-3b1b-nn","platform":"doc","title":"3Blue1Brown · 神经网络系列","url":"https://www.3blue1brown.com/topics/neural-networks","author":"官方文档 / 论文","meta":"延伸阅读","desc":"从神经元、梯度下降到注意力与 Transformer 的视觉解释。"},{"id":"w-illustrated-transformer","platform":"doc","title":"Jay Alammar · The Illustrated Transformer","url":"https://jalammar.github.io/illustrated-transformer/","author":"官方文档 / 论文","meta":"延伸阅读","desc":"图解 Transformer 的经典长文：QKV、多头、位置编码一次讲清。"},{"id":"w-attention-paper","platform":"doc","title":"论文 · Attention Is All You Need","url":"https://arxiv.org/abs/1706.03762","author":"官方文档 / 论文","meta":"延伸阅读","desc":"Transformer 原始论文；至少读摘要、模型结构与多头注意力公式。"},{"id":"w-dpo-paper","platform":"doc","title":"论文 · Direct Preference Optimization","url":"https://arxiv.org/abs/2305.18290","author":"官方文档 / 论文","meta":"延伸阅读","desc":"DPO 原始论文：理解如何用偏好对直接优化策略，而不显式训练奖励模型。"},{"id":"w-react-paper","platform":"doc","title":"论文 · ReAct","url":"https://arxiv.org/abs/2210.03629","author":"官方文档 / 论文","meta":"延伸阅读","desc":"Reasoning + Acting 的开创性工作；对照轨迹理解 Thought / Action / Observation。"},{"id":"w-tot-paper","platform":"doc","title":"论文 · Tree of Thoughts","url":"https://arxiv.org/abs/2305.10601","author":"官方文档 / 论文","meta":"延伸阅读","desc":"把推理展开为树并做搜索与评估；理解推理时算力换准确率。"},{"id":"w-reflexion-paper","platform":"doc","title":"论文 · Reflexion","url":"https://arxiv.org/abs/2303.11366","author":"官方文档 / 论文","meta":"延伸阅读","desc":"语言 Agent 用反馈反思并改进行为；注意反思必须接可验证信号。"},{"id":"w-rag-paper","platform":"doc","title":"论文 · Retrieval-Augmented Generation","url":"https://arxiv.org/abs/2005.11401","author":"官方文档 / 论文","meta":"延伸阅读","desc":"RAG 原始论文：理解外部检索如何降低知识陈旧与幻觉。"},{"id":"w-anthropic-context","platform":"doc","title":"Anthropic · Effective Context Engineering for AI Agents","url":"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents","author":"官方文档 / 论文","meta":"延伸阅读","desc":"把上下文当作稀缺资源来设计的工程视角，适合配合 M2 阅读。"}]};
+  </script>
+  <script>
+(function () {
+  'use strict';
+
+  const D = window.__DATA__;
+  const { domains, skills, dims, kinds, phases, projects, resources, meta } = D;
+  const byId = Object.fromEntries(skills.map(s => [s.id, s]));
+  const resById = Object.fromEntries(resources.map(r => [r.id, r]));
+  const domainById = Object.fromEntries(domains.map(d => [d.id, d]));
+  const projectById = Object.fromEntries(projects.map(p => [p.id, p]));
+  const phaseById = Object.fromEntries(phases.map(p => [p.id, p]));
+  const STORAGE_KEY = 'agent-skillbook-v1';
+  const TABS = ['overview', 'map', 'tree', 'path', 'lab', 'library', 'outputs'];
+  const OUTPUT_TYPES = ['分享', '视频', '文章', '项目', '其他'];
+  const OUTPUT_CLASS = { '分享': 'share', '视频': 'video', '文章': 'article', '项目': 'project', '其他': 'other' };
+  const KB_API = (() => {
+    try {
+      const q = new URLSearchParams(location.search).get('kb');
+      if (q && /^https?:\/\//i.test(q)) return q.replace(/\/+$/, '') + '/api/records';
+    } catch (e) { /* ignore */ }
+    if (location.protocol === 'http:' && location.port === '8799') return '/api/records';
+    return 'http://127.0.0.1:8799/api/records';
+  })();
+  let kbOnline = false;
+  let kbBusy = false, kbDirty = false, kbRetryTimer = null, kbRetryDelay = 3000, kbEpoch = '', kbForceServer = false;
+  const STATE_NAMES = { all: '全部', todo: '未开始', doing: '进行中', done: '已掌握' };
+  const PLATFORM_NAMES = { all: '全部', bilibili: 'B 站课程', github: 'GitHub 开源', doc: '文档 / 论文' };
+  const openDetails = new Set();
+  const EMBEDDED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  let storageOK = false;
+  try { localStorage.setItem('__agentbook_probe__', '1'); localStorage.removeItem('__agentbook_probe__'); storageOK = true; } catch (e) { storageOK = false; }
+
+  skills.forEach(s => {
+    s._text = [s.title, s.summary, s.key, s.tags.join(' '), s.steps.join(' '), s.id].join(' ').toLowerCase();
+  });
+  const resourceUsage = {};
+  skills.forEach(s => s.resources.forEach(id => { resourceUsage[id] = (resourceUsage[id] || 0) + 1; }));
+  projects.forEach(p => p.resources.forEach(id => { resourceUsage[id] = (resourceUsage[id] || 0) + 1; }));
+
+  const state = {
+    tab: 'overview',
+    lights: {},
+    projectTasks: {},
+    outputs: [],
+    filters: { domain: 'all', kind: 'all', status: 'all', q: '' },
+    lib: { platform: 'all', q: '' },
+    outputsFilter: { type: 'all', q: '' },
+    outputSkillDraft: '',
+    updatedAt: '',
+  };
+
+  // ---------- helpers ----------
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function popcount(n) {
+    let c = 0;
+    n = n | 0;
+    while (n) { c += n & 1; n >>= 1; }
+    return c;
+  }
+  function lightsOf(id) { return state.lights[id] | 0; }
+  function bitOn(id, i) { return ((lightsOf(id) >> i) & 1) === 1; }
+  function isMastered(id) { return lightsOf(id) === 15; }
+  function domainStats(id) {
+    const list = skills.filter(s => s.domain === id);
+    let lit = 0, mastered = 0;
+    list.forEach(s => { lit += popcount(lightsOf(s.id)); if (isMastered(s.id)) mastered += 1; });
+    return { count: list.length, max: list.length * 4, lit, mastered };
+  }
+  function phaseStats(p) {
+    let lit = 0, mastered = 0;
+    p.skills.forEach(id => { lit += popcount(lightsOf(id)); if (isMastered(id)) mastered += 1; });
+    return { lit, max: p.skills.length * 4, mastered, count: p.skills.length };
+  }
+  function projectStats(p) {
+    const arr = state.projectTasks[p.id] || [];
+    const done = arr.filter(Boolean).length;
+    return { done, total: p.tasks.length };
+  }
+  function globalStats() {
+    let lit = 0, mastered = 0;
+    skills.forEach(s => { lit += popcount(lightsOf(s.id)); if (isMastered(s.id)) mastered += 1; });
+    let pDone = 0, pTotal = 0;
+    projects.forEach(p => { const st = projectStats(p); pDone += st.done; pTotal += st.total; });
+    return { lit, max: skills.length * 4, mastered, skills: skills.length, pDone, pTotal };
+  }
+  function normalizeTasks(obj) {
+    const out = {};
+    projects.forEach(p => {
+      const arr = obj && Array.isArray(obj[p.id]) ? obj[p.id] : [];
+      out[p.id] = p.tasks.map((_, i) => Boolean(arr[i]));
+    });
+    return out;
+  }
+  function todayStr() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+  function normalizeUrl(raw) {
+    let u = String(raw || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return null;
+      u = 'https://' + u;
+    }
+    try {
+      const x = new URL(u);
+      if (x.protocol !== 'http:' && x.protocol !== 'https:') return null;
+      return x.href;
+    } catch (e) { return null; }
+  }
+  function normalizeOutputs(arr) {
+    if (!Array.isArray(arr)) return [];
+    const out = [];
+    arr.forEach((o, i) => {
+      if (!o || typeof o !== 'object') return;
+      const skillId = String(o.skillId || '');
+      if (!byId[skillId]) return;
+      const title = String(o.title || '').trim().slice(0, 140);
+      if (!title) return;
+      const type = OUTPUT_TYPES.includes(o.type) ? o.type : '其他';
+      const rawUrl = String(o.url || '').trim().slice(0, 500);
+      const url = rawUrl ? (normalizeUrl(rawUrl) || '') : '';
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(o.date || '') ? o.date : todayStr();
+      const note = String(o.note || '').trim().slice(0, 300);
+      const id = /^[a-zA-Z0-9_-]{4,40}$/.test(o.id || '') ? o.id : `out-${Date.now().toString(36)}-${i}-${Math.random().toString(36).slice(2, 6)}`;
+      out.push({ id, skillId, type, title, url, date, note, createdAt: o.createdAt || new Date().toISOString() });
+    });
+    return out;
+  }
+  function normalizeLights(obj) {
+    const out = {};
+    if (obj && typeof obj === 'object') {
+      Object.keys(obj).forEach(k => {
+        const v = obj[k];
+        if (byId[k] && Number.isInteger(v) && v >= 0 && v <= 15) out[k] = v;
+      });
+    }
+    return out;
+  }
+  function applyState(data) {
+    state.lights = normalizeLights(data && data.lights);
+    state.projectTasks = normalizeTasks(data && data.projectTasks);
+    state.outputs = normalizeOutputs(data && data.outputs);
+    state.updatedAt = data && typeof data.updatedAt === 'string' ? data.updatedAt : '';
+    if (data && typeof data.epoch === 'string') kbEpoch = data.epoch;
+  }
+  function load() {
+    if (!storageOK) return;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      applyState(JSON.parse(raw));
+    } catch (e) { /* ignore corrupted local state; export can still work */ }
+  }
+  function persistLocal() {
+    if (!storageOK) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 2, epoch: kbEpoch, lights: state.lights, projectTasks: state.projectTasks, outputs: state.outputs, updatedAt: state.updatedAt,
+      }));
+    } catch (e) {
+      storageOK = false;
+    }
+  }
+  function save() {
+    state.updatedAt = new Date().toISOString();
+    persistLocal();
+    kbDirty = true;
+    if (!kbBusy) flushKB();
+    updateRuntimeNotices();
+  }
+  function hasLocalProgress() {
+    return Object.keys(state.lights).length > 0 || state.outputs.length > 0 || Object.values(state.projectTasks).some(arr => arr && arr.some(Boolean));
+  }
+  function hasProgress(s) {
+    return !!s && ((s.lights && Object.keys(s.lights).length > 0) || (Array.isArray(s.outputs) && s.outputs.length > 0) || Object.values(s.projectTasks || {}).some(arr => Array.isArray(arr) && arr.some(Boolean)));
+  }
+  function kbPayload() {
+    return { epoch: kbEpoch, lights: state.lights, projectTasks: state.projectTasks, outputs: state.outputs, updatedAt: state.updatedAt || new Date().toISOString() };
+  }
+  function scheduleKBRetry() {
+    if (kbRetryTimer) return;
+    kbRetryTimer = setTimeout(() => {
+      kbRetryTimer = null;
+      kbRetryDelay = Math.min(15000, kbRetryDelay + 3000);
+      if (!kbOnline && !kbBusy) initKB();
+    }, kbRetryDelay);
+  }
+  async function flushKB() {
+    if (kbBusy) return;
+    kbBusy = true;
+    try {
+      while (kbDirty) {
+        kbDirty = false;
+        const r = await fetch(KB_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(kbPayload()) });
+        if (!r.ok) {
+          if (r.status === 409) {
+            const j = await r.json().catch(() => null);
+            if (j && j.state) {
+              kbEpoch = typeof j.state.epoch === 'string' ? j.state.epoch : '';
+              const err = new Error('epoch changed'); err.code = 'epoch'; throw err;
+            }
+          }
+          throw new Error('kb ' + r.status);
+        }
+        const wasOffline = !kbOnline;
+        kbOnline = true;
+        kbRetryDelay = 3000;
+        if (kbRetryTimer) { clearTimeout(kbRetryTimer); kbRetryTimer = null; }
+        updateRuntimeNotices();
+        if (wasOffline) toast('已连接知识库，记录已全部自动保存');
+      }
+    } catch (e) {
+      kbOnline = false;
+      if (e && e.code === 'epoch') {
+        // 服务端数据被重置或换了一代：丢弃旧请求，下一次 initKB 以服务端较新的状态为准。
+        kbDirty = false;
+        kbForceServer = true;
+        if (kbRetryTimer) { clearTimeout(kbRetryTimer); kbRetryTimer = null; }
+        setTimeout(() => { if (!kbBusy) initKB(); }, 0);
+      } else {
+        kbDirty = true;
+        scheduleKBRetry();
+      }
+      updateRuntimeNotices();
+    } finally {
+      kbBusy = false;
+      if (kbDirty && kbOnline) flushKB();
+    }
+  }
+  function initKB() {
+    fetch(KB_API, { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('kb ' + r.status); return r.json(); })
+      .then(j => {
+        if (!j || !j.state) throw new Error('bad kb response');
+        kbOnline = true;
+        kbRetryDelay = 3000;
+        kbEpoch = typeof j.state.epoch === 'string' ? j.state.epoch : '';
+        if (kbRetryTimer) { clearTimeout(kbRetryTimer); kbRetryTimer = null; }
+        const localTime = state.updatedAt ? Date.parse(state.updatedAt) : 0;
+        const serverTime = j.state.updatedAt ? Date.parse(j.state.updatedAt) : 0;
+        if (kbForceServer) {
+          // 本页原先连接的是旧 epoch（服务端已重置）。此时以服务端为准，绝不把旧页面的整包进度写回。
+          kbForceServer = false;
+          kbDirty = false;
+          applyState(j.state);
+          persistLocal();
+          updateRuntimeNotices();
+          renderCurrent();
+          return;
+        }
+        // 服务端有进度时按时间新者胜；服务端为空（例如刚被重置）时，只有本地保存时间不早于服务端
+        // 才允许把本地进度补写回去，避免旧页面把重置前的过期状态重新写回知识库。
+        const preferLocal = hasLocalProgress() && (hasProgress(j.state) ? localTime > serverTime : (serverTime === 0 || localTime >= serverTime));
+        if (preferLocal) {
+          kbDirty = true;
+          updateRuntimeNotices();
+          if (!kbBusy) flushKB();
+          return;
+        }
+        if (kbDirty) {
+          updateRuntimeNotices();
+          if (!kbBusy) flushKB();
+          return;
+        }
+        applyState(j.state);
+        persistLocal();
+        updateRuntimeNotices();
+        renderCurrent();
+      })
+      .catch(() => { kbOnline = false; scheduleKBRetry(); updateRuntimeNotices(); });
+  }
+  function updateRuntimeNotices() {
+    document.body.classList.toggle('is-embed', EMBEDDED);
+    const banner = document.getElementById('embedBanner');
+    if (banner) {
+      banner.hidden = !EMBEDDED;
+      const txt = banner.querySelector('[data-embed-text]');
+      if (txt) {
+        if (kbOnline) txt.textContent = '内置预览模式：外部链接无法直接跳转新窗口，点击资源会复制链接；已连接知识库，所有学习记录会自动保存。';
+        else if (storageOK) txt.textContent = '内置预览模式：外部链接无法直接跳转新窗口，点击资源会复制链接；知识库未连接，记录先暂存在本机浏览器，恢复连接后自动写入知识库。';
+        else txt.textContent = '内置预览模式：外部链接无法直接跳转新窗口，点击资源会复制链接；知识库未连接，请启动「启动Agent技能书.cmd」，本页会自动重试同步。';
+      }
+    }
+    const hint = document.querySelector('.save-hint');
+    if (hint) {
+      hint.textContent = kbOnline ? '已连接知识库 · 自动保存' : (kbDirty ? '知识库未连接 · 已暂存，恢复后自动写入' : '知识库未连接 · 记录会先暂存');
+      hint.classList.toggle('kb-on', kbOnline);
+    }
+  }
+  let lastLinkFocus = null;
+  function copyToClipboard(text, input) {
+    return new Promise(resolve => {
+      const fallback = () => {
+        try {
+          const el = input || document.getElementById('lmUrl');
+          if (!el) { resolve(false); return; }
+          el.focus();
+          el.select();
+          if (el.setSelectionRange) el.setSelectionRange(0, el.value.length);
+          resolve(!!document.execCommand('copy'));
+        } catch (e) { resolve(false); }
+      };
+      if (!EMBEDDED && navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => resolve(true), fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+  function openLinkModal(anchor) {
+    const modal = document.getElementById('linkModal');
+    if (!modal) return;
+    lastLinkFocus = document.activeElement;
+    const url = anchor.href;
+    const title = anchor.getAttribute('data-res-title') || anchor.textContent.replace(/^[▶◈▤\s]+/, '').trim();
+    document.getElementById('lmTitle').textContent = title || '学习资源';
+    const input = document.getElementById('lmUrl');
+    input.value = url;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    input.focus();
+    input.select();
+    const copyBtn = document.getElementById('lmCopy');
+    if (copyBtn) copyBtn.textContent = '复制链接';
+    copyToClipboard(url, input).then(ok => {
+      if (ok) {
+        if (copyBtn) copyBtn.textContent = '已复制 ✓';
+        toast('链接已复制，去浏览器粘贴打开');
+      } else {
+        if (copyBtn) copyBtn.textContent = '再试一次复制';
+        toast('请按 Ctrl+C 复制链接');
+      }
+    });
+  }
+  function closeLinkModal() {
+    const modal = document.getElementById('linkModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastLinkFocus && typeof lastLinkFocus.focus === 'function') lastLinkFocus.focus();
+  }
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function platformLabel(p) { return p === 'bilibili' ? '▶ B 站视频' : p === 'github' ? '◈ GitHub' : '▤ 文档 / 论文'; }
+  function domainCardHTML(d) {
+    const st = domainStats(d.id);
+    const pct = st.max ? Math.round(st.lit / st.max * 100) : 0;
+    return `<button type="button" class="domain-card dc-${d.id}" data-domain-jump="${d.id}" aria-label="查看 ${esc(d.title)} 技能">
+      <div class="dc-top"><span class="dc-num">M${d.num}</span><span class="dc-tag">${esc(d.hours)}</span></div>
+      <div class="dc-title">${esc(d.title)}</div>
+      <div class="dc-sub">${esc(d.subtitle)}</div>
+      <div class="dc-question">${esc(d.question)}</div>
+      <div class="dc-foot">
+        <div class="dc-progress"><i style="width:${pct}%"></i></div>
+        <div class="dc-counts"><span><b>${st.lit}</b> / ${st.max} 灯</span><span class="${st.mastered ? 'dc-mastered' : ''}"><b>${st.mastered}</b> / ${st.count} 掌握</span></div>
+      </div>
+    </button>`;
+  }
+  function phaseMiniHTML(p) {
+    const st = phaseStats(p);
+    const pct = st.max ? Math.round(st.lit / st.max * 100) : 0;
+    return `<button type="button" class="phase-mini" data-phase-jump="${p.id}">
+      <span class="pm-week">${esc(p.weeks)} · ${p.hours}h</span>
+      <span class="pm-title">${esc(p.title)}</span>
+      <span class="pm-tag">${esc(p.tagline)}</span>
+      <div class="dc-progress" style="margin:4px 0 0"><i style="width:${pct}%;background:var(--accent)"></i></div>
+      <span class="pm-foot"><span><b>${st.lit}</b> / ${st.max} 灯</span><span>${esc(p.num)} →</span></span>
+    </button>`;
+  }
+  function projectMiniHTML(p) {
+    const st = projectStats(p);
+    return `<button type="button" class="project-mini" data-project-jump="${p.id}">
+      <span class="pj-num">PROJECT ${esc(p.num)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.tagline)}</p>
+      <span class="pj-meta">${esc(p.stage)} · 任务 ${st.done}/${st.total}</span>
+    </button>`;
+  }
+  function capTreeHTML() {
+    const g = globalStats();
+    const cols = domains.map(d => {
+      const st = domainStats(d.id);
+      const leaves = skills.filter(s => s.domain === d.id).map(s => {
+        const l = lightsOf(s.id);
+        const dots = dims.map((_, i) => `<i class="${(l >> i) & 1 ? 'on' : ''}"></i>`).join('');
+        return `<button type="button" class="ct-leaf ${l === 15 ? 'mastered' : ''}" data-skill-jump="${s.id}" data-cap-leaf="${s.id}" title="${esc(s.title)} · ${l} / 4 灯 · 点击定位学习卡">
+          <span class="ct-dots" aria-hidden="true">${dots}</span><span class="ct-leaf-title">${esc(s.title)}</span>
+        </button>`;
+      }).join('');
+      return `<div class="ct-col dc-${d.id}">
+        <button type="button" class="ct-domain" data-domain-jump="${d.id}" title="${esc(d.title)} · ${esc(d.subtitle)}">
+          <span class="ct-dom-top"><span class="ct-dom-num">M${d.num}</span><span class="ct-dom-count" data-cap-domain-count="${d.id}">${st.lit}/${st.max}</span></span>
+          <span class="ct-dom-title">${esc(d.short)}</span>
+          <span class="ct-dom-sub">${esc(d.title)}</span>
+        </button>
+        <div class="ct-children">${leaves}</div>
+      </div>`;
+    }).join('');
+    return `<div class="cap-tree" data-cap-tree>
+      <div class="ct-scroll" tabindex="0" aria-label="Agent 能力树，可横向滚动">
+        <div class="ct-canvas">
+          <div class="ct-root-wrap">
+            <div class="ct-root">
+              <span class="ct-root-kicker">Root · Agent 能力树</span>
+              <span class="ct-root-title">Agent 工程能力</span>
+              <span class="ct-root-meta" data-cap-root-meta><b>${g.lit}</b> / ${g.max} 灯 · ${g.mastered} / ${g.skills} 掌握</span>
+            </div>
+          </div>
+          <div class="ct-trunk" aria-hidden="true"></div>
+          <div class="ct-cols">${cols}</div>
+        </div>
+      </div>
+      <div class="ct-foot">
+        <span><i class="ct-legend-dot"></i>四颗小灯 = 概念 · 实操 · 作品 · 传授</span>
+        <span class="ct-hint">← 左右滑动查看完整能力树 →</span>
+        <span>点击领域 / 叶片 → 定位技能卡</span>
+      </div>
+    </div>`;
+  }
+
+  // ---------- outputs ----------
+  function outputsOf(skillId) {
+    return state.outputs.filter(o => o.skillId === skillId)
+      .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
+  }
+  function allOutputsSorted() {
+    return [...state.outputs].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
+  }
+  function outputTypeClass(type) { return OUTPUT_CLASS[type] || 'other'; }
+  function outputLinkHTML(o) {
+    const title = esc(o.title);
+    if (!o.url) return `<span>${title}</span>`;
+    return `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" data-res-title="${title}">${title}</a>`;
+  }
+  function outputsOfSkillHTML(s) {
+    const outs = outputsOf(s.id);
+    return outs.map(o => `<div class="sd-output-item"><span class="out-type ${outputTypeClass(o.type)}">${esc(o.type)}</span>${outputLinkHTML(o)}<span class="sd-output-date">${esc(o.date)}</span></div>`).join('');
+  }
+  function filteredOutputs() {
+    const f = state.outputsFilter;
+    const q = f.q.trim().toLowerCase();
+    return allOutputsSorted().filter(o => {
+      if (f.type !== 'all' && o.type !== f.type) return false;
+      if (!q) return true;
+      const s = byId[o.skillId];
+      const d = s ? domainById[s.domain] : null;
+      return [o.title, o.note, o.type, o.date, s ? s.title : '', d ? d.title : ''].join(' ').toLowerCase().includes(q);
+    });
+  }
+  function outputCardHTML(o) {
+    const s = byId[o.skillId];
+    const d = domainById[s.domain];
+    const cls = outputTypeClass(o.type);
+    const title = esc(o.title);
+    const href = o.url ? `<a class="oc-url" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" data-res-title="${title}">打开链接 <span>↗</span></a>` : '<span class="oc-url oc-no-url">未附链接</span>';
+    return `<article class="output-card" data-output-id="${esc(o.id)}">
+      <div class="oc-side"><span class="out-type ${cls}">${esc(o.type)}</span><span class="oc-date">${esc(o.date)}</span></div>
+      <div class="oc-main">
+        <h3 class="oc-title">${outputLinkHTML(o)}</h3>
+        <div class="oc-meta"><button type="button" class="oc-skill" data-output-skill="${s.id}" title="查看这个技能的卡片">${esc(`M${d.num} · ${d.title} / ${s.title}`)} <span>→</span></button>${href}</div>
+        ${o.note ? `<p class="oc-note">${esc(o.note)}</p>` : ''}
+      </div>
+      <button type="button" class="oc-del" data-output-del="${esc(o.id)}" aria-label="删除产出：${title}" title="删除这条记录">删除</button>
+    </article>`;
+  }
+  function renderOutputsList() {
+    const box = document.getElementById('outputList');
+    if (box) {
+      const list = filteredOutputs();
+      if (!list.length) {
+        box.innerHTML = state.outputs.length
+          ? '<div class="empty-state">没有匹配的产出记录。<br>试试切换类型，或者清空搜索。</div>'
+          : '<div class="empty-state">还没有产出记录。<br>第一篇分享、第一条视频或第一篇文章，都从上面开始。</div>';
+      } else {
+        box.innerHTML = `<div class="output-list">${list.map(outputCardHTML).join('')}</div>`;
+      }
+    }
+    const count = document.getElementById('outputResultCount');
+    if (count) count.innerHTML = `找到 <b>${filteredOutputs().length}</b> 条 / 共 ${state.outputs.length} 条`;
+  }
+  function renderOutputs() {
+    const g = globalStats();
+    const covered = new Set(state.outputs.map(o => o.skillId)).size;
+    const typeCounts = { all: state.outputs.length };
+    OUTPUT_TYPES.forEach(t => { typeCounts[t] = state.outputs.filter(o => o.type === t).length; });
+    const skillOptions = domains.map(d => {
+      const items = skills.filter(s => s.domain === d.id).map(s => `<option value="${s.id}" ${state.outputSkillDraft === s.id ? 'selected' : ''}>${esc(s.id.toUpperCase() + ' · ' + s.title)}</option>`).join('');
+      return `<optgroup label="${esc('M' + d.num + ' ' + d.title)}">${items}</optgroup>`;
+    }).join('');
+    const kbText = kbOnline ? '已连接 · 自动保存' : (storageOK ? '未连接 · 本机存储' : '未连接 · 预览不保存');
+    const typeChips = ['all', ...OUTPUT_TYPES].map(t => `<button type="button" class="chip ${state.outputsFilter.type === t ? 'active' : ''}" data-output-type="${t}">${t === 'all' ? '全部' : esc(t)}<span class="chip-count">${typeCounts[t] || 0}</span></button>`).join('');
+    return `<section class="view" id="view-outputs">
+      <div class="page-head">
+        <span class="kicker">Output Log · 2027</span>
+        <h1>产出记录</h1>
+        <p>把学到的讲出去、做出来。每一篇<strong>文章</strong>、每一条<strong>视频</strong>、每一次<strong>分享</strong>、每一个<strong>项目</strong>，都记到对应的技能节点上，成为点亮「作品」和「传授」两盏灯的证据。<strong>2027 年，点亮全部 56 个节点、224 盏灯。</strong></p>
+        <div class="page-meta"><span>已记录产出 <b>${state.outputs.length}</b> 条</span><span>覆盖技能 <b>${covered}</b> / ${skills.length}</span><span>已点亮 <b>${g.lit}</b> / ${g.max} 灯</span><span>知识库同步 <b class="${kbOnline ? 'kb-on-text' : ''}">${kbText}</b></span></div>
+      </div>
+      <div class="output-layout">
+        <section class="output-form-card" id="outputFormCard">
+          <div class="of-head"><span class="of-kicker">New Output</span><h2>记一条新产出</h2><p>记录挂在具体技能上；点亮哪一盏灯，仍由你亲手确认。</p></div>
+          <form id="outputForm" class="output-form" novalidate>
+            <label class="of-field of-wide" for="outSkill"><span>关联技能</span><select id="outSkill" name="skillId" required>${skillOptions}</select></label>
+            <label class="of-field" for="outType"><span>类型</span><select id="outType" name="type">${OUTPUT_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')}</select></label>
+            <label class="of-field" for="outDate"><span>日期</span><input id="outDate" name="date" type="date" value="${todayStr()}"></label>
+            <label class="of-field of-wide" for="outTitle"><span>标题</span><input id="outTitle" name="title" type="text" maxlength="140" placeholder="例如：把 Agent 循环讲清楚：从 ReAct 到最小可用实现" autocomplete="off" required></label>
+            <label class="of-field of-wide" for="outUrl"><span>链接（可选）</span><input id="outUrl" name="url" type="url" maxlength="500" placeholder="https://…（公众号、B 站、GitHub、飞书文档）" autocomplete="off"></label>
+            <label class="of-field of-wide" for="outNote"><span>备注 / 反馈（可选）</span><input id="outNote" name="note" type="text" maxlength="300" placeholder="平台、收获、反馈或复盘一句话" autocomplete="off"></label>
+            <div class="of-actions"><button type="button" class="btn accent" id="outSubmit" data-output-submit>记到技能树上 <span class="btn-arrow">→</span></button><span class="of-hint">${kbOnline ? '保存后会自动写入知识库，并同步到技能卡。' : '当前未连接知识库：先保存在本机浏览器，可导出备份。'}</span></div>
+          </form>
+        </section>
+        <div class="output-side">
+          <div class="output-tip"><b>怎么用</b><p>也可以直接在技能树里点某个技能卡上的「＋ 记录产出」，会自动选中对应技能。产出发布后，回到技能卡亲手点亮「作品」或「传授」。</p></div>
+          <div class="output-tip"><b>同步到知识库</b><p>启动 <code>启动Agent技能书.cmd</code> 后，记录会自动保存到知识库的《Agent 技能书-产出与点亮记录》。离线时请用顶部「导出学习报告」备份。</p></div>
+        </div>
+      </div>
+      <div class="filter-panel output-filter">
+        <div class="filter-row"><span class="filter-label">类型</span>${typeChips}</div>
+        <div class="filter-row"><div class="search-box"><input id="outputSearch" type="search" placeholder="搜索标题、技能、备注或日期…" value="${esc(state.outputsFilter.q)}" aria-label="搜索产出记录" autocomplete="off"></div><span class="result-line" id="outputResultCount"></span></div>
+      </div>
+      <div id="outputList"></div>
+    </section>`;
+  }
+  function addOutput(form) {
+    const els = form.elements;
+    const skillId = els.skillId ? els.skillId.value : '';
+    const type = els.type && OUTPUT_TYPES.includes(els.type.value) ? els.type.value : '其他';
+    const title = String(els.title.value || '').trim();
+    const rawUrl = String(els.url.value || '').trim();
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(els.date.value || '') ? els.date.value : todayStr();
+    const note = String(els.note.value || '').trim();
+    if (!byId[skillId]) { toast('请选择要关联的技能'); return; }
+    if (!title) { toast('请填写产出标题'); if (els.title.focus) els.title.focus(); return; }
+    let url = '';
+    if (rawUrl) {
+      const nu = normalizeUrl(rawUrl);
+      if (!nu) { toast('链接格式不正确，请填写 http(s) 地址'); if (els.url.focus) els.url.focus(); return; }
+      url = nu;
+    }
+    state.outputs.push({
+      id: 'out-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+      skillId, type, title: title.slice(0, 140), url, date: date, note: note.slice(0, 300), createdAt: new Date().toISOString(),
+    });
+    state.outputSkillDraft = skillId;
+    save();
+    renderCurrent();
+    toast(kbOnline ? '已记录到技能树，并保存到知识库' : '已记录到技能树（保存在本机）');
+  }
+  function deleteOutput(id) {
+    const o = state.outputs.find(x => x.id === id);
+    if (!o) return;
+    state.outputs = state.outputs.filter(x => x.id !== id);
+    save();
+    renderCurrent();
+    toast('已删除产出记录');
+  }
+  function openOutputForm(skillId) {
+    if (!byId[skillId]) return;
+    state.outputSkillDraft = skillId;
+    state.tab = 'outputs';
+    try { history.replaceState(null, '', '#outputs'); } catch (e) { /* ignore */ }
+    renderCurrent();
+    requestAnimationFrame(() => {
+      const form = document.getElementById('outputFormCard');
+      const sel = document.getElementById('outSkill');
+      if (sel) sel.value = skillId;
+      const title = document.getElementById('outTitle');
+      if (title) title.focus({ preventScroll: true });
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // ---------- overview ----------
+  function renderOverview() {
+    const g = globalStats();
+    const pct = Math.round(g.lit / g.max * 100);
+    return `<section class="view" id="view-overview">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">2027 · Personal Learning Atlas</span>
+          <h1>把 Agent 学成<br><em>一套可交付的能力</em></h1>
+          <p class="hero-lead">这不是一份收藏夹，而是一张能<strong>点亮</strong>的能力地图。从 Transformer 到 MCP、RAG、记忆与多 Agent，<strong>56 个技能节点</strong>用「概念 / 实操 / 作品 / 传授」四维验证——边学边做，把知识走成作品。</p>
+          <div class="hero-cta">
+            <button type="button" class="btn accent lg" data-tab="map">打开全景地图 <span class="btn-arrow">→</span></button>
+            <button type="button" class="btn lg" data-tab="tree">开始点亮技能</button>
+            <span class="hero-note">56 技能 · 224 灯 · 14 周</span>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="学习进度">
+          <div class="hp-top"><span class="hp-dot">Learning Progress</span><span>${esc(meta.version)}</span></div>
+          <div class="hp-number"><b>${g.lit}</b><span>/ ${g.max} 盏灯</span></div>
+          <div class="hp-label">已掌握 <b>${g.mastered}</b> / ${g.skills} 项技能 · 已记录产出 <b>${state.outputs.length}</b> 条 · ${kbOnline ? '已连接知识库，自动保存' : '进度保存在本机'}</div>
+          <div class="hp-bar"><i style="width:${pct}%"></i></div>
+          <div class="hp-dims">${dims.map(d => `<div class="hp-dim"><i></i><div><b>${esc(d.label)}</b>${esc(d.desc)}</div></div>`).join('')}</div>
+        </aside>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><b>8</b><div><span>领域模块</span><small>从模型底层到企业交付</small></div></div>
+        <div class="stat-card"><b>56</b><div><span>技能节点</span><small>每个都有四维验收标准</small></div></div>
+        <div class="stat-card"><b>224</b><div><span>掌握之灯</span><small>四灯全亮才算「掌握」</small></div></div>
+        <div class="stat-card"><b>14<span style="font-size:14px;font-family:var(--sans);color:var(--muted)"> 周</span></b><div><span>建议路线</span><small>约 114 小时 · 4 个实战作品</small></div></div>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><div><span class="kicker">The Skill Tree</span><h2>一棵能力树，八个分支</h2><p>从根节点向下，8 个领域分支托起 56 个技能叶片。叶片上的四颗小灯，就是「概念 / 实操 / 作品 / 传授」四维掌握度；点任意领域或叶片，直达对应的技能卡。</p></div><div class="head-actions"><button type="button" class="btn" data-tab="tree">打开技能卡列表 <span class="btn-arrow">→</span></button></div></div>
+        ${capTreeHTML()}
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><span class="kicker">How it works</span><h2>四维掌握法</h2><p>不用「看完了」骗自己。每一项技能，都在这四个维度上逐一点亮；四盏全亮，才算真正掌握。</p></div></div>
+        <div class="rule-grid">${dims.map((d, i) => `<div class="rule-card"><div class="rule-num">0${i + 1}</div><h3>${esc(d.label)}</h3><p>${esc(d.desc)}</p></div>`).join('')}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><span class="kicker">The Map</span><h2>八大领域，一张全景</h2><p>从「模型为什么能」到「系统怎么上线」，每一层都承接上一层，又回到真实交付。</p></div><div class="head-actions"><button type="button" class="btn" data-tab="map">雷达复盘 <span class="btn-arrow">→</span></button></div></div>
+        <div class="domain-grid">${domains.map(domainCardHTML).join('')}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><span class="kicker">The Path</span><h2>五阶段，14 周</h2><p>每个阶段都有可验收的输出（Gate），通过再往前走。需要纵览时看路线，遇到问题回到技能树补灯。</p></div><div class="head-actions"><button type="button" class="btn" data-tab="path">查看完整路线 <span class="btn-arrow">→</span></button></div></div>
+        <div class="phase-rail">${phases.map(phaseMiniHTML).join('')}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><span class="kicker">Proof of Work</span><h2>用四个作品证明</h2><p>作品是能力的证据。每个作品都配有交付物与验收任务，完成一项勾一项。</p></div><div class="head-actions"><button type="button" class="btn" data-tab="lab">进入实战工坊 <span class="btn-arrow">→</span></button></div></div>
+        <div class="project-strip">${projects.map(projectMiniHTML).join('')}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><span class="kicker">Output Log · 2027</span><h2>把每一次分享，都记在树上</h2><p>文章、视频、分享、项目都挂在具体技能下，是点亮「作品」和「传授」两盏灯的证据。2027 年，点亮全部 224 盏灯。</p></div><div class="head-actions"><button type="button" class="btn" data-tab="outputs">打开产出记录 <span class="btn-arrow">→</span></button></div></div>
+        <div class="output-overview">
+          <div class="oo-stat"><b>${state.outputs.length}</b><span>已记录产出</span></div>
+          <div class="oo-stat"><b>${new Set(state.outputs.map(o => o.skillId)).size}</b><span>覆盖技能 / ${skills.length}</span></div>
+          <div class="oo-stat"><b>${g.lit}</b><span>已点亮 / ${g.max} 灯</span></div>
+          <div class="oo-recent">${state.outputs.length
+            ? allOutputsSorted().slice(0, 2).map(o => `<div class="oo-item"><span class="out-type ${outputTypeClass(o.type)}">${esc(o.type)}</span><span class="oo-title">${esc(o.title)}</span><small>${esc(o.date)}</small></div>`).join('')
+            : '<p>还没有产出记录。从一篇文章、一次分享开始。</p>'}</div>
+        </div>
+      </section>
+    </section>`;
+  }
+
+  // ---------- map ----------
+  function renderMap() {
+    const g = globalStats();
+    return `<section class="view" id="view-map">
+      <div class="page-head">
+        <span class="kicker">Panorama Map</span>
+        <h1>全景地图</h1>
+        <p>雷达越满，说明这条能力线越扎实。八个领域相互关联：<strong>底层模型</strong>给你判断力，<strong>上下文、RAG、Agent、工具、记忆</strong>给你构造力，<strong>评测与交付</strong>让能力真正可上线。</p>
+        <div class="page-meta"><span>已点亮 <b>${g.lit}</b> / ${g.max} 灯</span><span>已掌握 <b>${g.mastered}</b> / ${g.skills} 项</span><span>点击领域卡片 → 进入技能树</span></div>
+      </div>
+      <div class="map-grid">
+        <div class="radar-panel">
+          <div class="rp-head"><h3>能力雷达</h3><span>8 AXES · 0—100%</span></div>
+          <div class="radar-wrap"><canvas id="radarCanvas" aria-label="八大领域掌握度雷达图"></canvas></div>
+          <div class="radar-legend"><span><i class="legend-dot"></i>当前点亮</span><span><i class="legend-dot full"></i>满分边界</span></div>
+        </div>
+        <div class="map-side">
+          <div class="domain-grid">${domains.map(domainCardHTML).join('')}</div>
+          <div class="map-note"><b>如何读这张图</b>每个轴代表一个领域，刻度为该领域 7 个技能、共 28 盏灯的点亮比例。不要追「形状好看」：先补最影响你当前作品的短板，再回来复测。</div>
+        </div>
+      </div>
+    </section>`;
+  }
+  function drawRadar() {
+    const canvas = document.getElementById('radarCanvas');
+    if (!canvas) return;
+    const wrap = canvas.parentElement;
+    const rect = wrap.getBoundingClientRect();
+    const w = Math.max(280, Math.round(rect.width));
+    const h = Math.max(320, Math.round(rect.height || 390));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2;
+    const R = Math.max(70, Math.min(w * 0.32, h * 0.30));
+    const N = domains.length;
+    const angle = i => -Math.PI / 2 + i * 2 * Math.PI / N;
+    const pt = (i, r) => [cx + Math.cos(angle(i)) * r, cy + Math.sin(angle(i)) * r];
+    // rings
+    [0.25, 0.5, 0.75, 1].forEach((k, idx) => {
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const [x, y] = pt(i, R * k);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = idx === 3 ? 'rgba(60, 48, 32, 0.24)' : 'rgba(60, 48, 32, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+    // axes
+    for (let i = 0; i < N; i++) {
+      const [x, y] = pt(i, R);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y);
+      ctx.strokeStyle = 'rgba(60, 48, 32, 0.10)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+    // values
+    const vals = domains.map(d => {
+      const st = domainStats(d.id);
+      return st.max ? st.lit / st.max : 0;
+    });
+    ctx.beginPath();
+    vals.forEach((v, i) => {
+      const [x, y] = pt(i, R * Math.max(0.015, v));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(182, 78, 42, 0.17)';
+    ctx.fill();
+    ctx.strokeStyle = '#b64e2a'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+    // points
+    vals.forEach((v, i) => {
+      const [x, y] = pt(i, R * Math.max(0.015, v));
+      ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#fbf8f1'; ctx.fill();
+      ctx.strokeStyle = '#b64e2a'; ctx.lineWidth = 2; ctx.stroke();
+    });
+    // labels
+    vals.forEach((v, i) => {
+      const a = angle(i);
+      const lr = R + 20;
+      const x = cx + Math.cos(a) * lr;
+      const y = cy + Math.sin(a) * lr;
+      const st = domainStats(domains[i].id);
+      const cos = Math.cos(a), sin = Math.sin(a);
+      ctx.textAlign = Math.abs(cos) < 0.25 ? 'center' : (cos > 0 ? 'left' : 'right');
+      ctx.textBaseline = 'middle';
+      const shift = Math.abs(cos) < 0.25 ? (sin > 0 ? 8 : -8) : 0;
+      ctx.font = '600 12px "Noto Sans SC", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = '#1c2733';
+      ctx.fillText(domains[i].short, x, y + shift - 7);
+      ctx.font = '10px "JetBrains Mono", Consolas, monospace';
+      ctx.fillStyle = '#8a7f6d';
+      ctx.fillText(`${st.lit}/${st.max}`, x, y + shift + 8);
+    });
+  }
+
+  // ---------- tree ----------
+  function filterChip(attr, value, label, active, count) {
+    return `<button type="button" class="chip ${active ? 'active' : ''}" data-${attr}="${value}">${esc(label)}${count != null ? `<span class="chip-count">${count}</span>` : ''}</button>`;
+  }
+  function treeChipsHTML() {
+    const f = state.filters;
+    const domChips = filterChip('filter-domain', 'all', '全部', f.domain === 'all', skills.length) +
+      domains.map(d => filterChip('filter-domain', d.id, `${d.num} ${d.short}`, f.domain === d.id, skills.filter(s => s.domain === d.id).length)).join('');
+    const kindChips = filterChip('filter-kind', 'all', '全部', f.kind === 'all', skills.length) +
+      Object.keys(kinds).map(k => filterChip('filter-kind', k, kinds[k].short, f.kind === k, skills.filter(s => s.kind === k).length)).join('');
+    const statusChips = Object.keys(STATE_NAMES).map(st => {
+      const count = skills.filter(s => {
+        const l = lightsOf(s.id);
+        return st === 'all' || (st === 'todo' && l === 0) || (st === 'doing' && l > 0 && l < 15) || (st === 'done' && l === 15);
+      }).length;
+      return filterChip('filter-status', st, STATE_NAMES[st], f.status === st, count);
+    }).join('');
+    return { domChips, kindChips, statusChips };
+  }
+  function matchesFilters(s) {
+    const f = state.filters;
+    if (f.domain !== 'all' && s.domain !== f.domain) return false;
+    if (f.kind !== 'all' && s.kind !== f.kind) return false;
+    const l = lightsOf(s.id);
+    if (f.status === 'todo' && l !== 0) return false;
+    if (f.status === 'doing' && !(l > 0 && l < 15)) return false;
+    if (f.status === 'done' && l !== 15) return false;
+    const q = f.q.trim().toLowerCase();
+    if (q && !s._text.includes(q)) return false;
+    return true;
+  }
+  function filteredSkills() { return skills.filter(matchesFilters); }
+  function skillCardHTML(s) {
+    const d = domainById[s.domain];
+    const l = lightsOf(s.id);
+    const mastered = l === 15;
+    const outs = outputsOf(s.id);
+    const lightButtons = dims.map((dim, i) => {
+      const on = (l >> i) & 1;
+      return `<button type="button" class="light-btn ${on ? 'on' : ''}" data-skill="${s.id}" data-dim="${i}" aria-pressed="${on ? 'true' : 'false'}" title="${esc(dim.label)}：${esc(dim.desc)}"><span class="light-dot"></span><span>${esc(dim.label)}</span></button>`;
+    }).join('');
+    const prereqHTML = s.prereq.length ? `<div class="sd-prereq"><span>前置</span>${s.prereq.map(id => `<button type="button" data-skill-jump="${id}">${esc(byId[id].title)} ↗</button>`).join('')}</div>` : '';
+    const resHTML = s.resources.map(id => {
+      const r = resById[id];
+      const ico = r.platform === 'bilibili' ? '▶' : r.platform === 'github' ? '◈' : '▤';
+      return `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" data-res-title="${esc(r.title)}"><span class="r-ico ${r.platform}">${ico}</span>${esc(r.title)}</a>`;
+    }).join('');
+    return `<article class="skill-card ${mastered ? 'mastered' : ''}" id="skill-${s.id}" data-skill-card="${s.id}">
+      <div class="sc-top"><span class="kind-pill ${s.kind}">${esc(kinds[s.kind].label)}</span><span class="level-tag">${esc(s.level)}</span><span class="sc-code">${s.id.toUpperCase()}</span></div>
+      <h3 class="sc-title">${esc(s.title)}</h3>
+      <p class="sc-summary">${esc(s.summary)}</p>
+      <div class="sc-tags">${s.tags.map(t => `<span class="sc-tag">${esc(t)}</span>`).join('')}</div>
+      <div class="lights" role="group" aria-label="${esc(s.title)} 的四个掌握维度">${lightButtons}</div>
+      <div class="sc-output-row"><button type="button" class="output-add-btn" data-output-add="${s.id}">＋ 记录产出</button><span class="sc-output-count">${outs.length ? `已记录 ${outs.length} 条产出` : '分享 · 视频 · 文章 · 项目'}</span></div>
+      <details class="skill-detail" data-detail="${s.id}" ${openDetails.has(s.id) ? 'open' : ''}>
+        <summary>学习卡 · 关键句 / 三步实操 / 验收标准</summary>
+        <div class="sd-body">
+          <div class="sd-key">${esc(s.key)}</div>
+          <div class="sd-block"><h4>三步实操</h4><ol>${s.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+          <div class="sd-block"><h4>过关标准</h4><ul>${s.pass.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div class="sd-block"><h4>学习资源 <span style="font-weight:400;text-transform:none;letter-spacing:0">（${s.resources.length}）</span></h4><div class="sd-res">${resHTML}</div></div>
+          <div class="sd-block sd-outputs"><h4>我的产出（${outs.length}）</h4>${outs.length ? `<div class="sd-output-list">${outputsOfSkillHTML(s)}</div>` : '<p class="sd-output-empty">还没有记录。分享、视频、文章、项目都可以记在这里。</p>'}</div>
+          ${prereqHTML}
+        </div>
+      </details>
+    </article>`;
+  }
+  function treeListHTML() {
+    const list = filteredSkills();
+    if (!list.length) {
+      return `<div class="empty-state">没有匹配的技能。<br>试试清空搜索，或者 <button type="button" class="linklike" data-action="clear-tree-filters">清空全部筛选</button>。</div>`;
+    }
+    return domains.map(d => {
+      const items = list.filter(s => s.domain === d.id);
+      if (!items.length) return '';
+      const st = domainStats(d.id);
+      const pct = st.max ? Math.round(st.lit / st.max * 100) : 0;
+      return `<section class="skill-group sg-${d.id} dc-${d.id}" data-domain-group="${d.id}">
+        <header class="sg-head">
+          <div class="sg-title"><span class="sg-num">M${d.num}</span><h3>${esc(d.title)}</h3><span>${esc(d.subtitle)}</span></div>
+          <div class="sg-progress"><div class="bar"><i data-group-bar="${d.id}" style="width:${pct}%"></i></div><span data-group-count="${d.id}"><b>${st.lit}</b> / ${st.max} 灯 · <b>${st.mastered}</b> 掌握 / ${st.count}</span></div>
+        </header>
+        <div class="skills-grid">${items.map(skillCardHTML).join('')}</div>
+      </section>`;
+    }).join('');
+  }
+  function renderTree() {
+    const g = globalStats();
+    const chips = treeChipsHTML();
+    return `<section class="view" id="view-tree">
+      <div class="page-head">
+        <span class="kicker">Skill Tree</span>
+        <h1>技能树 <span style="font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0">56 NODES · 224 LIGHTS</span></h1>
+        <p>每个技能都有四个可验收的维度。<strong>概念 → 实操 → 作品 → 传授</strong>，点一盏记一盏；展开学习卡，有步骤、验收标准与直达资源。四盏全亮，才标记「已掌握」。</p>
+        <div class="page-meta"><span>已点亮 <b id="treeLitCount">${g.lit}</b> / ${g.max} 灯</span><span>已掌握 <b id="treeMasteredCount">${g.mastered}</b> / ${g.skills} 项</span><span id="treePageCount">当前显示 ${filteredSkills().length} 项</span></div>
+      </div>
+      ${capTreeHTML()}
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="search-box"><input id="treeSearch" type="search" placeholder="搜索技能、关键词或标签…" value="${esc(state.filters.q)}" aria-label="搜索技能" autocomplete="off"></div>
+          <button type="button" class="btn ghost" data-action="expand-all">展开全部</button>
+          <button type="button" class="btn ghost" data-action="collapse-all">收起全部</button>
+        </div>
+        <div class="filter-row" role="group" aria-label="按领域筛选"><span class="filter-label">领域</span>${chips.domChips}</div>
+        <div class="filter-row"><span class="filter-label">类型</span>${chips.kindChips}<span class="filter-label" style="margin-left:8px">状态</span>${chips.statusChips}</div>
+        <div class="result-line"><span id="treeResultCount">找到 <b>${filteredSkills().length}</b> 个技能</span><span>点一次点亮，再点一次熄灭 · 进度自动保存在本机</span></div>
+      </div>
+      <div id="treeList">${treeListHTML()}</div>
+    </section>`;
+  }
+  function applyTreeFilters() {
+    const list = filteredSkills();
+    const treeList = document.getElementById('treeList');
+    if (treeList) treeList.innerHTML = treeListHTML();
+    const countEl = document.getElementById('treeResultCount');
+    if (countEl) countEl.innerHTML = `找到 <b>${list.length}</b> 个技能`;
+    const pageCount = document.getElementById('treePageCount');
+    if (pageCount) pageCount.textContent = `当前显示 ${list.length} 项`;
+    document.querySelectorAll('[data-filter-domain]').forEach(b => b.classList.toggle('active', b.dataset.filterDomain === state.filters.domain));
+    document.querySelectorAll('[data-filter-kind]').forEach(b => b.classList.toggle('active', b.dataset.filterKind === state.filters.kind));
+    document.querySelectorAll('[data-filter-status]').forEach(b => b.classList.toggle('active', b.dataset.filterStatus === state.filters.status));
+  }
+  function syncTreeProgress() {
+    if (state.tab !== 'tree') return;
+    const g = globalStats();
+    const litEl = document.getElementById('treeLitCount');
+    const masteredEl = document.getElementById('treeMasteredCount');
+    if (litEl) litEl.textContent = g.lit;
+    if (masteredEl) masteredEl.textContent = g.mastered;
+    domains.forEach(d => {
+      const group = document.querySelector(`[data-domain-group="${d.id}"]`);
+      if (!group) return;
+      const st = domainStats(d.id);
+      const pct = st.max ? Math.round(st.lit / st.max * 100) : 0;
+      const bar = group.querySelector(`[data-group-bar="${d.id}"]`);
+      const count = group.querySelector(`[data-group-count="${d.id}"]`);
+      if (bar) bar.style.width = pct + '%';
+      if (count) count.innerHTML = `<b>${st.lit}</b> / ${st.max} 灯 · <b>${st.mastered}</b> 掌握 / ${st.count}`;
+    });
+    syncCapTrees();
+    updateTabCount();
+  }
+  function syncCapTrees() {
+    const g = globalStats();
+    document.querySelectorAll('[data-cap-root-meta]').forEach(el => {
+      el.innerHTML = `<b>${g.lit}</b> / ${g.max} 灯 · ${g.mastered} / ${g.skills} 掌握`;
+    });
+    domains.forEach(d => {
+      const st = domainStats(d.id);
+      document.querySelectorAll(`[data-cap-domain-count="${d.id}"]`).forEach(el => { el.textContent = `${st.lit}/${st.max}`; });
+    });
+    skills.forEach(s => {
+      const l = lightsOf(s.id);
+      document.querySelectorAll(`[data-cap-leaf="${s.id}"]`).forEach(el => {
+        el.classList.toggle('mastered', l === 15);
+        el.querySelectorAll('.ct-dots i').forEach((dot, i) => dot.classList.toggle('on', ((l >> i) & 1) === 1));
+      });
+    });
+  }
+  function centerCapTrees() {
+    document.querySelectorAll('.ct-scroll').forEach(el => {
+      if (el.scrollWidth > el.clientWidth + 2) el.scrollLeft = Math.round((el.scrollWidth - el.clientWidth) / 2);
+    });
+  }
+  function toggleLight(skillId, dim) {
+    if (!byId[skillId] || dim < 0 || dim > 3) return;
+    state.lights[skillId] = lightsOf(skillId) ^ (1 << dim);
+    save();
+    const card = document.getElementById('skill-' + skillId);
+    if (card) {
+      const btn = card.querySelector(`[data-skill="${skillId}"][data-dim="${dim}"]`);
+      if (btn) {
+        const on = bitOn(skillId, dim);
+        btn.classList.toggle('on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      card.classList.toggle('mastered', isMastered(skillId));
+      const lights = lightsOf(skillId);
+      if (lights === 15 && document.activeElement === btn) toast('四盏全亮：「' + byId[skillId].title + '」已掌握');
+    }
+    syncTreeProgress();
+  }
+  function updateTabCount() {
+    const el = document.getElementById('tabCountTree');
+    if (el) { const g = globalStats(); el.textContent = `${g.lit}/${g.max}`; }
+    const out = document.getElementById('tabCountOutputs');
+    if (out) out.textContent = String(state.outputs.length);
+  }
+
+  // ---------- roadmap ----------
+  function phaseCardHTML(p) {
+    const st = phaseStats(p);
+    const pct = st.max ? Math.round(st.lit / st.max * 100) : 0;
+    const skillChips = p.skills.map(id => {
+      const s = byId[id];
+      const l = lightsOf(id);
+      const dots = dims.map((_, i) => `<i class="${(l >> i) & 1 ? 'on' : ''}"></i>`).join('');
+      return `<button type="button" class="mini-skill ${l === 15 ? 'full' : ''}" data-skill-jump="${id}" title="${esc(s.title)}"><span class="ms-dots">${dots}</span>${esc(s.title)}</button>`;
+    }).join('');
+    const projChips = p.projects.map(pid => `<button type="button" data-project-jump="${pid}">实战 ${esc(projectById[pid].num)} · ${esc(projectById[pid].title)} →</button>`).join('');
+    return `<section class="phase-card" id="phase-${p.id}">
+      <div class="phase-node"><span class="circle">${esc(p.num)}</span><span>${esc(p.weeks)}</span></div>
+      <div class="phase-body">
+        <div class="pb-head">
+          <div><div class="pb-kicker">PHASE ${esc(p.num)} · ${esc(p.weeks)} · 约 ${p.hours} 小时</div><h2>${esc(p.title)}<small>${esc(p.tagline)}</small></h2></div>
+          <div class="pb-progress"><b>${st.lit}</b><span> / ${st.max} 灯</span><div class="pb-bar"><i style="width:${pct}%"></i></div><span>${st.mastered} 项已掌握</span></div>
+        </div>
+        <p class="pb-summary">${esc(p.summary)}</p>
+        <div class="pb-block"><h4>学完能做到</h4><ul class="pb-outcomes">${p.outcomes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="pb-block"><h4>阶段验收 Gate</h4><ul class="pb-gate">${p.gate.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="pb-block"><h4>${p.skills.length} 个技能节点</h4><div class="pb-skills">${skillChips}</div></div>
+        ${projChips ? `<div class="pb-block"><h4>配套实战</h4><div class="pb-projects">${projChips}</div></div>` : ''}
+      </div>
+    </section>`;
+  }
+  function renderPath() {
+    const g = globalStats();
+    const totalHours = phases.reduce((a, p) => a + p.hours, 0);
+    return `<section class="view" id="view-path">
+      <div class="page-head">
+        <span class="kicker">Learning Path</span>
+        <h1>学习路线</h1>
+        <p>14 周不是硬性课表，而是一条<strong>从输入到输出</strong>的主线：先建立模型直觉，再把 RAG 与 Agent 做出来，最后用评测、安全与交付把它变成作品。可按自己的节奏伸缩，但每阶段的 Gate 不要跳。</p>
+        <div class="page-meta"><span>5 个阶段</span><span>14 周建议节奏</span><span>约 <b>${totalHours}</b> 小时</span><span>当前 <b>${g.lit}</b> / ${g.max} 灯</span></div>
+      </div>
+      <div class="roadmap-top">
+        <div class="rhythm-panel">
+          <h3>14 周节奏建议</h3>
+          <p>把学习挂在固定时段，而不是「有空再说」。以下按每周约 8 小时设计，可按工作强度前后挪动。</p>
+          <div class="rhythm-list">
+            <div class="rhythm-item"><b>主线</b><span>每周读 / 看 1–2 个核心资源，只挑与本周技能强相关的部分；看不懂的先记问题，不从头刷完。</span></div>
+            <div class="rhythm-item"><b>动手</b><span>每个技能至少跑通一遍最小实操，把结果和失败写进学习记录；能跑优先于好看。</span></div>
+            <div class="rhythm-item"><b>作品</b><span>第 6 周开始每两周推进一个作品；学到的技能立刻在作品里用一次，才算真正点亮。</span></div>
+            <div class="rhythm-item"><b>复盘</b><span>每两周回全景地图看一次，补最影响作品的短板；阶段 Gate 通过再进入下一阶段。</span></div>
+          </div>
+          <div class="rhythm-total"><b>${totalHours}h</b><span>≈ 每周 8 小时 · 保留 1 个缓冲周给工作与生活</span></div>
+        </div>
+        <div class="rhythm-panel">
+          <h3>使用方式</h3>
+          <div class="rhythm-list">
+            <div class="rhythm-item"><b>01</b><span>在「技能树」按领域点击四维灯；展开学习卡看步骤与验收标准。</span></div>
+            <div class="rhythm-item"><b>02</b><span>每个阶段结束前，对照 Gate 做一次自测；没过的项回到对应技能补灯。</span></div>
+            <div class="rhythm-item"><b>03</b><span>作品任务在「实战工坊」逐项勾选；每个作品都写 README 与复盘。</span></div>
+            <div class="rhythm-item"><b>04</b><span>每两周打开「全景地图」看雷达，记录一条「这周最值钱的收获」。</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap">${phases.map(phaseCardHTML).join('')}</div>
+    </section>`;
+  }
+
+  // ---------- lab ----------
+  function projectCardHTML(p) {
+    const st = projectStats(p);
+    const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+    const arr = state.projectTasks[p.id] || [];
+    const tasksHTML = p.tasks.map((t, i) => `<label class="pc-task"><input type="checkbox" data-proj-task="${p.id}:${i}" ${arr[i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('');
+    const skillChips = p.skills.map(id => `<button type="button" data-skill-jump="${id}">${esc(byId[id].title)}</button>`).join('');
+    const resLinks = p.resources.map(id => {
+      const r = resById[id];
+      const ico = r.platform === 'bilibili' ? '▶' : r.platform === 'github' ? '◈' : '▤';
+      return `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" data-res-title="${esc(r.title)}"><span>${ico}</span>${esc(r.title)}</a>`;
+    }).join('');
+    return `<article class="project-card" id="project-${p.id}">
+      <div class="pc-top"><span class="pc-num">${esc(p.num)}</span><span class="pc-stage">${esc(p.stage)} · ${esc(p.hours)}</span></div>
+      <h2 class="pc-title">${esc(p.title)}</h2>
+      <div class="pc-tagline">${esc(p.tagline)}</div>
+      <p class="pc-summary">${esc(p.summary)}</p>
+      <div class="pc-meta"><span>涉及技能 <b>${p.skills.length}</b> 项</span><span>验收任务 <b>${st.done}/${st.total}</b></span><span>交付物 <b>${p.deliverables.length}</b> 项</span></div>
+      <div class="pc-block"><h4>验收任务 · 完成一项勾一项</h4><div class="pc-tasks">${tasksHTML}</div>
+        <div class="pc-progress"><div class="bar"><i style="width:${pct}%"></i></div><span>${pct}%</span></div>
+      </div>
+      <div class="pc-block"><h4>交付物</h4><ul class="pc-deliverables">${p.deliverables.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="pc-block"><h4>用到的技能</h4><div class="pc-skills">${skillChips}</div></div>
+      <div class="pc-block"><h4>起步资源</h4><div class="pc-res">${resLinks}</div></div>
+    </article>`;
+  }
+  function renderLab() {
+    const g = globalStats();
+    return `<section class="view" id="view-lab">
+      <div class="page-head">
+        <span class="kicker">Studio</span>
+        <h1>实战工坊</h1>
+        <p>四个项目，从最小闭环走到<strong>可上线的多 Agent 系统</strong>。每个项目都写清了交付物、验收任务与起步资源——做完一个，再做一个。作品是能力最好的证据。</p>
+        <div class="page-meta"><span>4 个作品</span><span>任务完成 <b id="labTaskCount">${g.pDone}</b> / ${g.pTotal}</span><span>已掌握 <b>${g.mastered}</b> / ${g.skills} 项技能</span></div>
+      </div>
+      <div class="lab-grid">${projects.map(projectCardHTML).join('')}</div>
+    </section>`;
+  }
+
+  // ---------- library ----------
+  function renderLibraryList() {
+    const wrap = document.getElementById('libList');
+    if (!wrap) return;
+    const q = state.lib.q.trim().toLowerCase();
+    const platform = state.lib.platform;
+    const filtered = resources.filter(r => {
+      if (platform !== 'all' && r.platform !== platform) return false;
+      if (!q) return true;
+      return [r.title, r.desc, r.author, r.meta].join(' ').toLowerCase().includes(q);
+    });
+    const order = ['bilibili', 'github', 'doc'];
+    let html = '';
+    order.forEach(p => {
+      if (platform !== 'all' && platform !== p) return;
+      const items = filtered.filter(r => r.platform === p);
+      if (!items.length) return;
+      html += `<section class="lib-section"><div class="lib-section-head"><h2>${esc(PLATFORM_NAMES[p].replace(' / 论文', ''))}</h2><span>${items.length} 个资源</span></div><div class="res-grid">${items.map(r => {
+        const used = resourceUsage[r.id] || 0;
+        return `<article class="res-card">
+          <div class="res-top"><span class="platform ${r.platform}">${esc(platformLabel(r.platform))}</span><span class="res-meta">${esc(r.meta || r.author || '')}</span></div>
+          <h3 class="res-title">${esc(r.title)}</h3>
+          <p class="res-desc">${esc(r.desc)}</p>
+          <div class="res-foot"><span class="res-used">被 ${used} 个技能引用</span><a class="res-open" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" data-res-title="${esc(r.title)}">打开资源 ↗</a></div>
+        </article>`;
+      }).join('')}</div></section>`;
+    });
+    if (!html) html = `<div class="empty-state">没有匹配的资源。<br>试试清空搜索，或者切换到「全部」平台。</div>`;
+    wrap.innerHTML = html;
+    const result = document.getElementById('libResultCount');
+    if (result) result.innerHTML = `找到 <b>${filtered.length}</b> 个资源`;
+  }
+  function renderLibrary() {
+    const counts = { all: resources.length, bilibili: resources.filter(r => r.platform === 'bilibili').length, github: resources.filter(r => r.platform === 'github').length, doc: resources.filter(r => r.platform === 'doc').length };
+    return `<section class="view" id="view-library">
+      <div class="page-head">
+        <span class="kicker">Source Library</span>
+        <h1>资源库</h1>
+        <p>这里只收录<strong>已核验可访问</strong>的一手资源：B 站视频、GitHub 仓库、官方文档与论文。它们同样已归档到知识库《Agent 技能书数据源》——网页离线时也能按清单查。</p>
+        <div class="page-meta"><span>共 <b>${resources.length}</b> 个资源</span><span>24 个视频 · 60 个仓库 · 10 篇文档</span><span>链接核验：${esc(meta.verifiedAt)}</span></div>
+      </div>
+      <div class="lib-toolbar">
+        <div class="filter-row" role="group" aria-label="按平台筛选"><span class="filter-label">平台</span>${Object.keys(PLATFORM_NAMES).map(p => `<button type="button" class="chip ${state.lib.platform === p ? 'active' : ''}" data-lib-platform="${p}">${esc(PLATFORM_NAMES[p])}<span class="chip-count">${counts[p]}</span></button>`).join('')}</div>
+        <div class="filter-row"><div class="search-box"><input id="libSearch" type="search" placeholder="搜索标题、作者或简介…" value="${esc(state.lib.q)}" aria-label="搜索资源" autocomplete="off"></div><span class="result-line" id="libResultCount"></span></div>
+      </div>
+      <div id="libList"></div>
+    </section>`;
+  }
+
+  // ---------- render orchestration ----------
+  function updateTabs() {
+    document.querySelectorAll('.tab').forEach(b => {
+      const active = b.dataset.tab === state.tab;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+  }
+  function renderCurrent() {
+    const root = document.getElementById('viewRoot');
+    if (!root) return;
+    let html = '';
+    if (state.tab === 'overview') html = renderOverview();
+    else if (state.tab === 'map') html = renderMap();
+    else if (state.tab === 'tree') html = renderTree();
+    else if (state.tab === 'path') html = renderPath();
+    else if (state.tab === 'lab') html = renderLab();
+    else if (state.tab === 'library') html = renderLibrary();
+    else html = renderOutputs();
+    root.innerHTML = html;
+    updateTabs();
+    updateTabCount();
+    if (state.tab === 'map') requestAnimationFrame(() => { drawRadar(); });
+    if (state.tab === 'overview' || state.tab === 'tree') requestAnimationFrame(centerCapTrees);
+    if (state.tab === 'library') {
+      renderLibraryList();
+      const inp = document.getElementById('libSearch');
+      if (inp && state.lib.q) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+    if (state.tab === 'outputs') {
+      renderOutputsList();
+      const inp = document.getElementById('outputSearch');
+      if (inp && state.outputsFilter.q) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+  }
+  function switchTab(tab, opts) {
+    if (!TABS.includes(tab)) tab = 'overview';
+    state.tab = tab;
+    try { history.replaceState(null, '', '#' + tab); } catch (e) { /* file:// may restrict history; ignore */ }
+    renderCurrent();
+    if (!(opts && opts.keepScroll)) window.scrollTo(0, 0);
+  }
+
+  // ---------- export / import ----------
+  function download(filename, text, type) {
+    const blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1800);
+  }
+  function dateStamp() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+  }
+  function exportJSON() {
+    const g = globalStats();
+    const payload = {
+      app: 'Agent 技能书', version: meta.version, exportedAt: new Date().toISOString(),
+      summary: { lit: g.lit, totalLights: g.max, mastered: g.mastered, skills: g.skills, projectTasksDone: g.pDone, projectTasksTotal: g.pTotal, outputs: state.outputs.length },
+      lights: state.lights, projectTasks: state.projectTasks, outputs: state.outputs,
+    };
+    download(`Agent技能书-进度-${dateStamp()}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+    toast('已导出进度 JSON');
+  }
+  function buildReport() {
+    const g = globalStats();
+    const now = new Date();
+    const lines = [];
+    lines.push('# Agent 技能书 · 学习进度报告');
+    lines.push('');
+    lines.push(`> 导出时间：${now.toLocaleString('zh-CN', { hour12: false })}`);
+    lines.push('');
+    lines.push(`- 已点亮：**${g.lit} / ${g.max}** 盏灯（${Math.round(g.lit / g.max * 100)}%）`);
+    lines.push(`- 已掌握：**${g.mastered} / ${g.skills}** 项技能（四维全亮）`);
+    lines.push(`- 实战任务：**${g.pDone} / ${g.pTotal}** 项完成`);
+    lines.push(`- 产出记录：**${state.outputs.length}** 条`);
+    lines.push(`- 页面版本：v${meta.version} · 数据源核验 ${meta.verifiedAt}`);
+    lines.push('');
+    lines.push('## 一、领域进度');
+    lines.push('');
+    lines.push('| 领域 | 点亮 / 满分 | 已掌握 / 技能数 | 点亮率 |');
+    lines.push('| --- | --- | --- | --- |');
+    domains.forEach(d => {
+      const st = domainStats(d.id);
+      lines.push(`| ${d.num} ${d.title} | ${st.lit} / ${st.max} | ${st.mastered} / ${st.count} | ${st.max ? Math.round(st.lit / st.max * 100) : 0}% |`);
+    });
+    lines.push('');
+    lines.push('## 二、技能明细');
+    lines.push('');
+    domains.forEach(d => {
+      const list = skills.filter(s => s.domain === d.id);
+      lines.push(`### ${d.num} ${d.title}`);
+      lines.push('');
+      list.forEach(s => {
+        const l = lightsOf(s.id);
+        const flag = dims.map((dim, i) => `${dim.label}${(l >> i) & 1 ? '✅' : '⬜'}`).join(' ');
+        lines.push(`- **${s.title}**（${kinds[s.kind].label} · ${s.level}） ${flag}${l === 15 ? ' · **已掌握**' : ''}`);
+      });
+      lines.push('');
+    });
+    lines.push('## 三、实战项目');
+    lines.push('');
+    projects.forEach(p => {
+      const st = projectStats(p);
+      const arr = state.projectTasks[p.id] || [];
+      lines.push(`### ${p.num} ${p.title}（${st.done}/${st.total}）`);
+      lines.push('');
+      lines.push(`${p.tagline}。${p.summary}`);
+      lines.push('');
+      p.tasks.forEach((t, i) => lines.push(`- [${arr[i] ? 'x' : ' '}] ${t}`));
+      lines.push('');
+      lines.push(`交付物：${p.deliverables.join('；')}`);
+      lines.push('');
+    });
+    lines.push('## 四、产出记录');
+    lines.push('');
+    if (state.outputs.length) {
+      lines.push('| 日期 | 类型 | 标题 | 关联技能 | 链接 | 备注 |');
+      lines.push('| --- | --- | --- | --- | --- | --- |');
+      allOutputsSorted().forEach(o => {
+        const s = byId[o.skillId];
+        const d = s ? domainById[s.domain] : null;
+        const cell = v => String(v || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+        lines.push(`| ${cell(o.date)} | ${cell(o.type)} | ${cell(o.title)} | ${cell(s ? (d ? 'M' + d.num + ' ' + d.title + ' / ' : '') + s.title : o.skillId)} | ${cell(o.url)} | ${cell(o.note)} |`);
+      });
+    } else {
+      lines.push('暂无产出记录。');
+    }
+    lines.push('');
+    lines.push('## 五、资源与归档');
+    lines.push('');
+    lines.push(`本技能书共有 ${resources.length} 个已核验资源（24 个 B 站视频、60 个 GitHub 仓库、10 个官方文档 / 论文）。完整清单已归档到知识库《Agent 技能书数据源.md》，可在文库中检索。`);
+    lines.push('');
+    lines.push('---');
+    lines.push('*由「Agent 技能书」单文件页面生成；点亮、项目任务与产出记录会自动写入本地知识库，仅保存在本机，不上传云端。*');
+    return lines.join('\n');
+  }
+  function exportReport() {
+    download(`Agent技能书-学习报告-${dateStamp()}.md`, buildReport(), 'text/markdown;charset=utf-8');
+    toast('已导出 Markdown 学习报告');
+  }
+  function handleImportFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result || ''));
+        if (!obj || typeof obj !== 'object') throw new Error('文件格式不正确');
+        const hasLights = obj.lights && typeof obj.lights === 'object';
+        const hasOutputs = Array.isArray(obj.outputs);
+        if (!hasLights && !hasOutputs && !obj.projectTasks) throw new Error('缺少 lights / outputs / projectTasks 字段');
+        const newLights = normalizeLights(obj.lights);
+        const newOutputs = normalizeOutputs(obj.outputs);
+        const newTasks = normalizeTasks(obj.projectTasks);
+        const rawLightsCount = obj.lights && typeof obj.lights === 'object' ? Object.keys(obj.lights).length : 0;
+        const invalidCount = Math.max(0, rawLightsCount - Object.keys(newLights).length);
+        if (rawLightsCount > 0 && Object.keys(newLights).length === 0 && !hasOutputs) throw new Error('没有任何可识别的技能进度');
+        const msg = `导入将覆盖当前进度：识别 ${Object.keys(newLights).length} 条技能进度、${newOutputs.length} 条产出记录${invalidCount ? `，忽略 ${invalidCount} 条无效技能数据` : ''}。继续吗？`;
+        if (!window.confirm(msg)) return;
+        state.lights = newLights;
+        state.projectTasks = newTasks;
+        state.outputs = newOutputs;
+        state.outputsFilter = { type: 'all', q: '' };
+        state.outputSkillDraft = '';
+        openDetails.clear();
+        save();
+        renderCurrent();
+        toast('进度与产出记录已导入');
+      } catch (err) {
+        toast('导入失败：' + (err && err.message ? err.message : '文件格式不正确'));
+      }
+    };
+    reader.readAsText(file);
+  }
+  function resetAll() {
+    if (!window.confirm('确定要清空所有已点亮的灯、项目勾选和产出记录吗？此操作不可恢复（建议先导出 JSON 备份）。')) return;
+    state.lights = {};
+    state.projectTasks = normalizeTasks({});
+    state.outputs = [];
+    state.outputsFilter = { type: 'all', q: '' };
+    state.outputSkillDraft = '';
+    openDetails.clear();
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    save();
+    renderCurrent();
+    toast(kbOnline ? '已重置所有进度与产出记录' : '已重置所有进度与产出记录，恢复连接后同步至知识库');
+  }
+
+  // ---------- events ----------
+  function jumpToSkill(id) {
+    if (!byId[id]) return;
+    state.filters.domain = byId[id].domain;
+    state.filters.kind = 'all';
+    state.filters.status = 'all';
+    state.filters.q = '';
+    state.tab = 'tree';
+    try { history.replaceState(null, '', '#tree'); } catch (e) { /* ignore */ }
+    renderCurrent();
+    requestAnimationFrame(() => {
+      const el = document.getElementById('skill-' + id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.style.boxShadow = '0 0 0 3px rgba(182,78,42,.38)';
+        setTimeout(() => { el.style.boxShadow = ''; }, 1800);
+      }
+    });
+  }
+  function jumpToProject(id) {
+    if (!projectById[id]) return;
+    state.tab = 'lab';
+    try { history.replaceState(null, '', '#lab'); } catch (e) { /* ignore */ }
+    renderCurrent();
+    requestAnimationFrame(() => {
+      const el = document.getElementById('project-' + id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  function jumpToPhase(id) {
+    if (!phaseById[id]) return;
+    state.tab = 'path';
+    try { history.replaceState(null, '', '#path'); } catch (e) { /* ignore */ }
+    renderCurrent();
+    requestAnimationFrame(() => {
+      const el = document.getElementById('phase-' + id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    const externalLink = target.closest('a[href]');
+    if (externalLink && EMBEDDED && /^https?:/i.test(externalLink.href)) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openLinkModal(externalLink);
+      return;
+    }
+    const tabBtn = target.closest('[data-tab]');
+    if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+    const outputAdd = target.closest('[data-output-add]');
+    if (outputAdd) { openOutputForm(outputAdd.dataset.outputAdd); return; }
+    const outputSubmit = target.closest('[data-output-submit]');
+    if (outputSubmit) {
+      const form = document.getElementById('outputForm');
+      if (form) addOutput(form);
+      return;
+    }
+    const outputSkill = target.closest('[data-output-skill]');
+    if (outputSkill) { jumpToSkill(outputSkill.dataset.outputSkill); return; }
+    const outputDel = target.closest('[data-output-del]');
+    if (outputDel) { deleteOutput(outputDel.dataset.outputDel); return; }
+    const outputType = target.closest('[data-output-type]');
+    if (outputType) {
+      state.outputsFilter.type = outputType.dataset.outputType;
+      document.querySelectorAll('[data-output-type]').forEach(b => b.classList.toggle('active', b.dataset.outputType === state.outputsFilter.type));
+      renderOutputsList();
+      return;
+    }
+    const lightBtn = target.closest('[data-skill][data-dim]');
+    if (lightBtn) { toggleLight(lightBtn.dataset.skill, Number(lightBtn.dataset.dim)); return; }
+    const skillJump = target.closest('[data-skill-jump]');
+    if (skillJump) { jumpToSkill(skillJump.dataset.skillJump); return; }
+    const projJump = target.closest('[data-project-jump]');
+    if (projJump) { jumpToProject(projJump.dataset.projectJump); return; }
+    const phaseJump = target.closest('[data-phase-jump]');
+    if (phaseJump) { jumpToPhase(phaseJump.dataset.phaseJump); return; }
+    const domJump = target.closest('[data-domain-jump]');
+    if (domJump) {
+      const d = domJump.dataset.domainJump;
+      state.filters = { domain: d, kind: 'all', status: 'all', q: '' };
+      switchTab('tree', { keepScroll: true });
+      requestAnimationFrame(() => {
+        const group = document.querySelector(`[data-domain-group="${d}"]`);
+        if (group) group.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
+    const filterDomain = target.closest('[data-filter-domain]');
+    if (filterDomain) { state.filters.domain = filterDomain.dataset.filterDomain; applyTreeFilters(); return; }
+    const filterKind = target.closest('[data-filter-kind]');
+    if (filterKind) { state.filters.kind = filterKind.dataset.filterKind; applyTreeFilters(); return; }
+    const filterStatus = target.closest('[data-filter-status]');
+    if (filterStatus) { state.filters.status = filterStatus.dataset.filterStatus; applyTreeFilters(); return; }
+    const libPlat = target.closest('[data-lib-platform]');
+    if (libPlat) {
+      state.lib.platform = libPlat.dataset.libPlatform;
+      document.querySelectorAll('[data-lib-platform]').forEach(b => b.classList.toggle('active', b.dataset.libPlatform === state.lib.platform));
+      renderLibraryList();
+      return;
+    }
+    const actionBtn = target.closest('[data-action]');
+    if (actionBtn) {
+      const act = actionBtn.dataset.action;
+      if (act === 'export-json') exportJSON();
+      else if (act === 'export-md') exportReport();
+      else if (act === 'import') { const f = document.getElementById('importFile'); if (f) { f.value = ''; f.click(); } }
+      else if (act === 'reset') resetAll();
+      else if (act === 'expand-all') { document.querySelectorAll('#treeList details.skill-detail').forEach(d => { d.open = true; openDetails.add(d.dataset.detail); }); }
+      else if (act === 'collapse-all') { document.querySelectorAll('#treeList details.skill-detail').forEach(d => { d.open = false; openDetails.delete(d.dataset.detail); }); }
+      else if (act === 'clear-tree-filters') { state.filters = { domain: 'all', kind: 'all', status: 'all', q: '' }; renderCurrent(); }
+    }
+  });
+
+  document.addEventListener('input', e => {
+    const target = e.target;
+    if (target.id === 'treeSearch') { state.filters.q = target.value; applyTreeFilters(); }
+    else if (target.id === 'libSearch') { state.lib.q = target.value; renderLibraryList(); }
+    else if (target.id === 'outputSearch') { state.outputsFilter.q = target.value; renderOutputsList(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    if (target.matches('#outputForm input')) {
+      e.preventDefault();
+      const form = document.getElementById('outputForm');
+      if (form) addOutput(form);
+    }
+  });
+
+  document.addEventListener('submit', e => {
+    const target = e.target;
+    if (target && target.id === 'outputForm') {
+      e.preventDefault();
+      addOutput(target);
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const target = e.target;
+    if (target.matches && target.matches('[data-proj-task]')) {
+      const [pid, idxStr] = target.dataset.projTask.split(':');
+      const idx = Number(idxStr);
+      if (!state.projectTasks[pid]) state.projectTasks[pid] = new Array(projectById[pid].tasks.length).fill(false);
+      state.projectTasks[pid][idx] = target.checked;
+      save();
+      const card = document.getElementById('project-' + pid);
+      if (card) {
+        const st = projectStats(projectById[pid]);
+        const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+        const bar = card.querySelector('.pc-progress .bar i');
+        const label = card.querySelector('.pc-progress span');
+        const meta = card.querySelector('.pc-meta');
+        if (bar) bar.style.width = pct + '%';
+        if (label) label.textContent = pct + '%';
+        if (meta) {
+          const spans = meta.querySelectorAll('span');
+          if (spans[1]) spans[1].innerHTML = `验收任务 <b>${st.done}/${st.total}</b>`;
+        }
+      }
+      const countEl = document.getElementById('labTaskCount');
+      if (countEl) { const g = globalStats(); countEl.textContent = g.pDone; }
+      return;
+    }
+    if (target.id === 'importFile') {
+      handleImportFile(target.files && target.files[0]);
+    }
+  });
+
+  document.addEventListener('toggle', e => {
+    const t = e.target;
+    if (t && t.matches && t.matches('details.skill-detail')) {
+      if (t.open) openDetails.add(t.dataset.detail); else openDetails.delete(t.dataset.detail);
+    }
+  }, true);
+
+  window.addEventListener('resize', () => {
+    if (state.tab === 'map') drawRadar();
+    if (state.tab === 'overview' || state.tab === 'tree') centerCapTrees();
+  });
+  window.addEventListener('hashchange', () => {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (TABS.includes(h) && state.tab !== h) {
+      state.tab = h;
+      renderCurrent();
+      window.scrollTo(0, 0);
+    }
+  });
+
+  // ---------- init ----------
+  load();
+  state.projectTasks = normalizeTasks(state.projectTasks);
+  updateRuntimeNotices();
+  const lmCopy = document.getElementById('lmCopy');
+  if (lmCopy) lmCopy.addEventListener('click', () => {
+    const input = document.getElementById('lmUrl');
+    if (!input) return;
+    input.focus();
+    input.select();
+    copyToClipboard(input.value, input).then(ok => {
+      lmCopy.textContent = ok ? '已复制 ✓' : '再试一次复制';
+      toast(ok ? '链接已复制，去浏览器粘贴打开' : '请按 Ctrl+C 复制链接');
+    });
+  });
+  document.querySelectorAll('[data-link-close]').forEach(el => el.addEventListener('click', closeLinkModal));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLinkModal(); });
+  const hash = (location.hash || '').replace(/^#/, '');
+  if (TABS.includes(hash)) state.tab = hash;
+  window.addEventListener('beforeunload', e => {
+    if (kbDirty && !kbOnline && !storageOK) { e.preventDefault(); e.returnValue = ''; }
+  });
+  renderCurrent();
+  initKB();
+})();
+
+  </script>
+</body>
+</html>

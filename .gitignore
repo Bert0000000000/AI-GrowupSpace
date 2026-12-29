@@ -1,0 +1,19 @@
+# local temp / test artifacts
+.tmp/
+kb/
+node_modules/
+
+# machine-specific knowledge base config
+AgentSkillbookService/kb.config.json
+
+# generated test outputs
+tests/*-results.json
+tests/shot-*.png
+tests/outputs-test-results.json
+tests/persist-test-results.json
+tests/test-outputs-import.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

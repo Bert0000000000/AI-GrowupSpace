@@ -1,0 +1,218 @@
+[
+  {
+    "bvid": "BV1aiADewEBC",
+    "ok": true,
+    "title": "【已授权】李宏毅2025《机器学习》",
+    "owner": "啥都会一点的研究生",
+    "duration": "22h0m",
+    "pubdate": "2025-02-23",
+    "desc": "https://speech.ee.ntu.edu.tw/~hylee/ml/2025-spring.php\n- 已联系李宏毅老师得到转载许可\n\n- 本课程核心围绕大模型，今年的内容更偏实际应用，非常符合当下趋势，想学经典传统机器学习的请认准这一版BV1Wv411h7kN"
+  },
+  {
+    "bvid": "BV1BJ4m1e7g8",
+    "ok": true,
+    "title": "李宏毅2024春《生成式人工智能导论》",
+    "owner": "啥都会一点的研究生",
+    "duration": "26h28m",
+    "pubdate": "2024-02-24",
+    "desc": "youtube\r\n- “2023年是AI技术与应用变革的一年，随着技术推进，应该要有不一样的课程”，今年停开《机器学习》，可能2025年春季班继续\r\n- 该课程的目标受众为初学者，不需要任何先验知识，也不要求学生事先修过机器学习或人工智能课程，欢迎每个感兴趣的同学参加\r\n课程网址：https://speech.ee.ntu.edu.tw/~hylee/gen"
+  },
+  {
+    "bvid": "BV1mqrTBvEaf",
+    "ok": true,
+    "title": "Andrej Karpathy【中英⚡从零构建 GPT（重制版）|Neural Networks: Zero to Hero】",
+    "owner": "常青藤中英字幕课程",
+    "duration": "19h21m",
+    "pubdate": "2026-01-09",
+    "desc": "原链接：https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ\n节标题\nP1: 神经网络与反向传播详解：构建 micrograd\nP2: 语言建模详解：构建 makemore\nP3: 构建 makemore 第二部分：多层感知机\nP4: 构建 makemore 第三部分"
+  },
+  {
+    "bvid": "BV1xoJwzDESD",
+    "ok": true,
+    "title": "《Attention is all you need》论文解读及Transformer架构详细介绍",
+    "owner": "堂吉诃德拉曼查的英豪",
+    "duration": "52m",
+    "pubdate": "2025-05-17",
+    "desc": "PPT、论文笔记版github地址：https://github.com/huangyf2013320506/bilibili_repository"
+  },
+  {
+    "bvid": "BV1GF4m1L7Nt",
+    "ok": true,
+    "title": "DPO (Direct Preference Optimization) 算法讲解",
+    "owner": "RethinkFun",
+    "duration": "14m",
+    "pubdate": "2024-03-03",
+    "desc": "DPO (Direct Preference Optimization) 算法推理"
+  },
+  {
+    "bvid": "BV1aPuLzMER1",
+    "ok": true,
+    "title": "吴恩达《大型语言模型的后训练|Post-training of LLMs》中英字幕",
+    "owner": "GPT中英字幕课程资源",
+    "duration": "1h16m",
+    "pubdate": "2025-07-13",
+    "desc": ""
+  },
+  {
+    "bvid": "BV1173jzNELG",
+    "ok": true,
+    "title": "【吴恩达】2025年公认最好的【提示词工程】教程！大模型入门到进阶，一套全解决！Prompt Engineering-附带课件代码",
+    "owner": "吴恩达深度学习",
+    "duration": "1h33m",
+    "pubdate": "2025-07-04",
+    "desc": "视频来源：DeepLearning.AI\r\n课件代码：评论区自取\r\n①学习提示工程最好的应用开发实践\r\n②探索使用LLM的新方法，包括如何构建自己的自定义聊天机器人\r\n③使用OpenAI API上手练习编写和迭代提示词"
+  },
+  {
+    "bvid": "BV1q8x56uESZ",
+    "ok": true,
+    "title": "【吴恩达】2026年公认最好的【上下文工程】教程！大模型入门到进阶，一套全解决！Context Engineering—附带课件",
+    "owner": "吴恩达深度学习",
+    "duration": "3h29m",
+    "pubdate": "2026-10-28",
+    "desc": "本课程我们将学习到：\n1、情境工程导论：你将了解代理上下文的构成、其失败机制，以及为什么上下文腐烂使长上下文不可靠。你会利用代理框架中的钩子和痕迹来发现并防止上下文问题。\n2、代理搜索：给经纪人正确的信息。你将指导它使用词汇、语义、混合和结构化检索，撰写工具描述以帮助它选择合适的工具，并仅在需要时使用工具注册库加载工具。然后你会通过分块、代码解析和元数据提升"
+  },
+  {
+    "bvid": "BV1JLN2z4EZQ",
+    "ok": true,
+    "title": "RAG 工作机制详解——一个高质量知识库背后的技术全流程",
+    "owner": "马克的技术工作坊",
+    "duration": "17m",
+    "pubdate": "2025-06-21",
+    "desc": "RAG 工作机制详解——一个高质量知识库背后的技术全流程"
+  },
+  {
+    "bvid": "BV1m682ziE9b",
+    "ok": true,
+    "title": "从零RAG入门与大模型知识库问答系统开发实战！LangChain RAG API全体系教学，手撕工业级Agentic RAG系统开发！",
+    "owner": "九天Hector",
+    "duration": "4h26m",
+    "pubdate": "2025-08-01",
+    "desc": "大模型知识库问答系统开发实战教程来啦！从零高效掌握RAG全体系技术，深度详解LangChain RAG API调用方法，快速上手主流Embedding、词向量数据库应用，手撕工业级Agentic RAG系统开发！\n✅置顶评论扫码加入【赋范大模型技术社区】，领【本课程完整课件】，以及更多【大模型Agent智能体开发硬核技术干货】内容+无门槛技术交流，期待你的加"
+  },
+  {
+    "bvid": "BV1fYZaBAEKZ",
+    "ok": true,
+    "title": "【RAG】15分钟跑通GraphRAG完整流程：从知识图谱构建到Global和Local Search问答GraphRAG实战",
+    "owner": "认真工作的JIA",
+    "duration": "15m",
+    "pubdate": "2026-02-19",
+    "desc": "本期视频带你完整实战 GraphRAG，从文本构建知识图谱，到使用 Neo4j 可视化实体与社区结构，再到通过 Global Search 和 Local Search 实现结构化问答。\n\n全程代码演示，深入理解 GraphRAG 如何让大模型从“文本检索”升级为“结构化推理”。"
+  },
+  {
+    "bvid": "BV1aaxyz8ELY",
+    "ok": true,
+    "title": "（中英双语!）吴恩达最新《Agentic AI》大佬亲授智能体教程，附示例代码！_deeplearning.ai",
+    "owner": "吴恩达机器学习",
+    "duration": "3h4m",
+    "pubdate": "2025-10-09",
+    "desc": "【代码已整理】课程内容：\n1. 构建智能体设计模式：反射、工具使用、规划与多智能体工作流；\n2. 将人工智能与外部工具集成：数据库、API、网络搜索与代码执行；\n3. 评估并优化人工智能系统：性能指标、错误分析与生产部署。"
+  },
+  {
+    "bvid": "BV1z3NY66EY1",
+    "ok": true,
+    "title": "尚硅谷LangGraph教程，langgraph入门，langgraph智能体项目实战",
+    "owner": "尚硅谷",
+    "duration": "21h16m",
+    "pubdate": "2026-07-15",
+    "desc": "【课程简介】从入门到部署，零基础上手智能体Agent必备技能！"
+  },
+  {
+    "bvid": "BV1uronYREWR",
+    "ok": true,
+    "title": "MCP终极指南 - 从原理到实战，带你深入掌握MCP（基础篇）",
+    "owner": "马克的技术工作坊",
+    "duration": "27m",
+    "pubdate": "2025-04-15",
+    "desc": "MCP终极指南 - 带你深入掌握MCP（基础篇）\n\n时间轴：\n01:05 MCP简要介绍\n02:47 安装 MCP Host（Cline）\n03:15 配置 Cline 用的 API Key\n06:01 第一个 MCP 问题\n06:31 概念解释：MCP Server 和 Tool\n09:13 配置 MCP Server\n14:19 使用 MCP Serve"
+  },
+  {
+    "bvid": "BV1RNTtzMENj",
+    "ok": true,
+    "title": "从零编写MCP并发布上线，超简单！手把手教程",
+    "owner": "技术爬爬虾",
+    "duration": "16m",
+    "pubdate": "2025-06-05",
+    "desc": "UV安装：https://docs.astral.sh/uv/getting-started/installation/\nMCP Github首页：https://github.com/modelcontextprotocol\nMCP Python SKD: https://github.com/modelcontextprotocol/python-sdk"
+  },
+  {
+    "bvid": "BV1eK5DzHEWu",
+    "ok": true,
+    "title": "MCP实战指南，mcp视频教程，2小时学透mcp",
+    "owner": "尚硅谷",
+    "duration": "2h3m",
+    "pubdate": "2025-04-23",
+    "desc": "【课程简介】对于程序员，MCP必知必学，Java+SpringAI / LangChain / LangChain4J+MCP，一旦掌握AI智能落地项目，会大大增加在就业市场的竞争力！"
+  },
+  {
+    "bvid": "BV1F7P9zLErb",
+    "ok": true,
+    "title": "GitHub 4.9万星 | mem0 开源框架架构解析与实战",
+    "owner": "加菲大杂烩",
+    "duration": "40m",
+    "pubdate": "2026-03-09",
+    "desc": "你有没有遇到过这样的问题：每次和 AI 对话，它都像第一次见面一样，完全不记得你之前说过什么？\n\n本期视频深度解读 mem0——一个专为 AI 应用设计的开源长期记忆框架（GitHub 4.9万 ⭐），帮你彻底解决 LLM \"失忆\"问题。\n\n视频内容：\n\n🚀 Quick Demo：5分钟跑通 mem0，直观感受 AI 拥有记忆前后的差异\n🔍 源码精讲：逐"
+  },
+  {
+    "bvid": "BV1p2DyB4Ee3",
+    "ok": true,
+    "title": "Agent记忆框架怎么选？5大Agent Memory项目工程级横向对比，哪一种才是未来Agent记忆的标准答案",
+    "owner": "唐国梁Tommy",
+    "duration": "15m",
+    "pubdate": "2026-04-11",
+    "desc": "Agent 为什么总\"失忆\"？本期系统拆解 5 个最具代表性的开源记忆框架，适合有 Agent开发基础、想搞清楚记忆层该怎么设计的同学，看完可以建立完整的认知框架。                       \n                                  \n 本期内容：                                 "
+  },
+  {
+    "bvid": "BV1ovKBzeEcz",
+    "ok": true,
+    "title": "【2025版】这绝对是B站讲的最好的AutoGen实战教程！手把手带你使用AutoGen Studio调用本地大模型实现多Agent应用，全程干货无废话！",
+    "owner": "AI智能体笔记",
+    "duration": "2h54m",
+    "pubdate": "2025-06-27",
+    "desc": "【视频配套籽料 + 问题解答请看 ”置顶平论” 自取哦】\n如果视频对你有用的话请 一键三连【长按点赞】支持一下UP哦，拜托，这对我真的很重要！"
+  },
+  {
+    "bvid": "BV1xEpuzrEJ4",
+    "ok": true,
+    "title": "【大模型教程】如何“考评”大模型？手把手教你评估微调后的大模型，人工+自动化评估，企业级评估方案！",
+    "owner": "讲AI的小坛",
+    "duration": "20m",
+    "pubdate": "2025-09-15",
+    "desc": "【大模型教程】如何“考评”大模型？手把手教你评估微调后的大模型，人工+自动化评估，企业级评估方案！"
+  },
+  {
+    "bvid": "BV1yFv1BXESr",
+    "ok": true,
+    "title": "AI安全之大模型提示词注入",
+    "owner": "SecureNexusLab",
+    "duration": "47m",
+    "pubdate": "2025-12-29",
+    "desc": "分享主题：AI安全之大模型提示词注入\n分享人：lucian \nQQ技术交流群 4：701934709\n绿色软件搜索：SecNL安全团队"
+  },
+  {
+    "bvid": "BV1Gc17zvEfs",
+    "ok": true,
+    "title": "【FDE100公开课 第一期】FDE的段位与方法论",
+    "owner": "二次元的Datawhale",
+    "duration": "1h29m",
+    "pubdate": "2026-11-26",
+    "desc": "中国FDE是什么样的？不同段位的FDE需要哪些能力？本期邀请徐旭初老师一起聊聊他对中国FDE的理解，分享FDE的分层、能力与十二条方法论原则。"
+  },
+  {
+    "bvid": "BV1iebY6FE26",
+    "ok": true,
+    "title": "【特辑】真正在交付的FDE到底是怎么做的？从工作实践到系统产品化，FDE的全维度经验分享",
+    "owner": "二次元的Datawhale",
+    "duration": "2h2m",
+    "pubdate": "2026-08-17",
+    "desc": "8月16日杭州云谷中心，我们邀请了真正在交付AI的FDE来到现场，和大家一起碰头、分享他们在做的事。\n\n视频中的分享主题与嘉宾信息如下：\n Micheal: 《FDE的真实工作:连接AI与业务落地的最后一公里》Cherry Studio商业化和 FDE负责人\n张新卓:《Notion、飞书还是 Agent?企业不同阶段的FDE落地实践》Pathwyze拓径智询"
+  },
+  {
+    "bvid": "BV116w5zuEbo",
+    "ok": true,
+    "title": "黑马程序员零基础玩转Dify，5小时极速入门Agent开发，从Prompt到企业级项目实战，涵盖RAG+Text2SQL、电商客服+LOL助手全实战",
+    "owner": "黑马程序员",
+    "duration": "4h23m",
+    "pubdate": "2026-03-16",
+    "desc": "本套视频教程所有配套资料领取方式如下：\n关注黑马程序员公 粽 号，回复关键词：260316\n【AI大模型学习路线图】展开查看更多内容\nhttps://www.bilibili.com/opus/1129722427782201345\n如何下载资料\nhttps://www.bilibili.com/opus/443715248901563958\n\n人工智能开发"
+  }
+]

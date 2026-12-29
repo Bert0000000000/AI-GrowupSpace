@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>个人工作台 · 页面自检</title>
+<!--
+  独立自检页：用真实 React 渲染工作台的全部子组件，喂真实结构的数据。
+  用途：每次改 client.js 后打开本页跑一遍，能在浏览器里提前发现
+  「数据到达后崩溃」这类只在重渲染时才暴露的错误。
+
+  用法：
+    1. 把本文件与 client.js 放同一目录，或改下面的 CLIENT_PATH
+    2. 双击打开，看页面上的红绿结果
+-->
+<style>
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;margin:0;padding:24px;background:#f3f1ec;color:#1a1d21;font-size:14px;line-height:1.6}
+  h1{font-size:18px;margin:0 0 4px}
+  .sub{color:#6b6862;font-size:12px;margin-bottom:16px}
+  .card{background:#fff;border:1px solid #dfdad0;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+  .ok{color:#1a7f37;font-weight:700}
+  .bad{color:#b4471a;font-weight:700}
+  pre{margin:6px 0 0;padding:10px;background:#fbf9f6;border-radius:6px;font-size:12px;overflow:auto;white-space:pre-wrap;word-break:break-all;max-height:220px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #ece9e2}
+  .row:last-child{border-bottom:0}
+  .name{font-weight:600}
+  .note{color:#6b6862;font-size:12px}
+</style>
+</head>
+<body>
+<h1>个人工作台 · 页面自检</h1>
+<div class="sub" id="sub">加载中…</div>
+<div id="out"></div>
+
+<script>
+/* ---------- 极简 DOM / window 桩，供插件模块运行 ---------- */
+(function () {
+  var store = {}
+  window.localStorage = {
+    getItem: function (k) { return store[k] == null ? null : store[k] },
+    setItem: function (k, v) { store[k] = v },
+  }
+  window.__ModuleLoader__ = { load: function (spec) { window.__CAP = spec } }
+})()
+</script>
+
+<!-- 真实 React（CDN UMD 版） -->
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+
+<script>
+(function () {
+  var out = document.getElementById('out')
+  var sub = document.getElementById('sub')
+
+  function line(name, ok, note, detail) {
+    var div = document.createElement('div')
+    div.className = 'row'
+    div.innerHTML = '<div><div class="name">' + name + '</div><div class="note">' + (note || '') + '</div></div>' +
+      '<div class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '通过' : '失败') + '</div>'
+    out.appendChild(div)
+    if (detail) {
+      var pre = document.createElement('pre')
+      pre.textContent = detail
+      out.appendChild(pre)
+    }
+  }
+
+  if (!window.React || !window.ReactDOM) {
+    sub.textContent = '未能加载 React（离线时 CDN 不可用）。本页需要联网。'
+    return
+  }
+  sub.textContent = 'React ' + window.React.version
+
+  /* 真实结构的数据样本 */
+  var MONTH = {
+    month: '2026-11',
+    file: 'D:\\v\\2-工作台\\日记\\2026年\\11月\\2026-11 工作台账-记录.md',
+    exists: true, created: false, vault: 'D:\\v',
+    daily: {
+      '11-17': { type: '工作日', total: 6, done: 5, carry: 1, planned: 6, note: '' },
+      '11-18': { type: '工作日', total: 5, done: 0, carry: 5, planned: 5, note: '' },
+    },
+    tasks: {
+      '11-17': [{ title: '年度复盘材料的整理', tag: '临时', id: 'tb363s136f', done: false }],
+      '11-18': [{ title: '项目材料预审skill封装', tag: '临时', id: 'tg3hvcc1ru', done: false }],
+    },
+    deferred: [
+      { date: '11-17', daysLate: 1, task: { title: '年度复盘材料的整理', tag: '临时', id: 'tb363s136f' } },
+    ],
+  }
+  window.fetch = function (u) {
+    return Promise.resolve({
+      ok: true, status: 200,
+      json: function () {
+        return Promise.resolve(String(u).indexOf('/year') >= 0
+          ? { ok: true, year: 2026, months: { '2026-11': MONTH.daily } }
+          : { ok: true, vault: 'D:\\v', data: MONTH })
+      },
+    })
+  }
+
+  /* 加载插件模块：把 client.js 内容注入执行 */
+  var CLIENT_PATH = 'client.js'
+  fetch(CLIENT_PATH).then(function (r) { return r.text() }).then(function (code) {
+    /* 在 factory 结尾挂出内部组件 */
+    var patched = code.replace(
+      "return { apply, inject: ['slots', 'locale', 'layout'] }",
+      "window.__WB = { DayColumnInner, DeferredPanel, CalendarCard, TimelineCard, HeatmapCard, LinksPanel, SourceBar };" +
+      "return { apply, inject: ['slots', 'locale', 'layout'] }",
+    )
+    if (patched === code) {
+      sub.textContent = '未能找到导出钩子，检查 client.js 的 return 语句'
+      return
+    }
+    try {
+      new Function('window', 'document', 'navigator', 'fetch', patched)(
+        window, document, navigator, window.fetch,
+      )
+    } catch (e) {
+      sub.textContent = '模块执行失败'
+      line('模块加载', false, e.message, e.stack)
+      return
+    }
+
+    var cap = window.__CAP
+    var mod = cap.factory(function (n) { return n === 'react' ? window.React : {} })
+    try {
+      mod.apply({
+        effect: function (fn) { fn() },
+        slots: { inject: function (n, fn) { fn() }, register: function () { return function () {} } },
+        locale: { register: function () {}, bind: function () { return function (k) { return k } } },
+        layout: {},
+      })
+    } catch (e) {
+      line('插件 apply', false, e.message, e.stack)
+      return
+    }
+    line('插件加载与 apply', true, '导出 ' + Object.keys(mod).join(' / '))
+
+    var C = window.__WB || {}
+    var t = function (k) { return k }
+    var cases = [
+      ['DeferredPanel（有延期）', C.DeferredPanel, { t: t, items: MONTH.deferred, busy: false, onToggle: function () {} }],
+      ['DeferredPanel（空）', C.DeferredPanel, { t: t, items: [], busy: false, onToggle: function () {} }],
+      ['DayColumnInner', C.DayColumnInner, {
+        t: t, dayLabel: '2026 年 11 月 18 日 · 周三', dayType: '工作日',
+        tasks: MONTH.tasks['11-18'], isToday: true, busy: false,
+        onAdd: function () {}, onToggle: function () {}, onDelete: function () {}, notice: '',
+      }],
+      ['DayColumnInner（空任务）', C.DayColumnInner, {
+        t: t, dayLabel: '2026 年 12 月 1 日 · 周二', dayType: '工作日',
+        tasks: [], isToday: false, busy: false,
+        onAdd: function () {}, onToggle: function () {}, onDelete: function () {}, notice: '',
+      }],
+      ['CalendarCard', C.CalendarCard, {
+        t: t, month: '2026-11', daily: MONTH.daily, selected: '11-18',
+        onSelect: function () {}, onShift: function () {}, onToday: function () {},
+      }],
+      ['TimelineCard', C.TimelineCard, { t: t, month: '2026-11', daily: MONTH.daily, onShift: function () {}, onReset: function () {} }],
+      ['HeatmapCard（月）', C.HeatmapCard, {
+        t: t, year: 2026, month: '2026-11', mode: 'month',
+        cache: { data: { 2026: { '2026-11': MONTH.daily } }, loading: {} },
+        onModeChange: function () {}, onPick: function () {},
+      }],
+      ['HeatmapCard（年）', C.HeatmapCard, {
+        t: t, year: 2026, month: '2026-11', mode: 'year',
+        cache: { data: { 2026: { '2026-11': MONTH.daily } }, loading: {} },
+        onModeChange: function () {}, onPick: function () {},
+      }],
+      ['LinksPanel', C.LinksPanel, { t: t, links: [], reminders: {}, onAdd: function () {}, onRemove: function () {}, onToggle: function () {} }],
+      ['SourceBar', C.SourceBar, { t: t, file: MONTH.file, month: '2026-11', created: false, exists: true, vault: 'D:\\v', onCopy: function () {} }],
+    ]
+
+    var fail = 0
+    cases.forEach(function (c) {
+      var label = c[0], Comp = c[1], props = c[2]
+      if (typeof Comp !== 'function') { line(label, false, '组件未导出'); fail++; return }
+      try {
+        var html = window.ReactDOMServer
+          ? window.ReactDOMServer.renderToString(window.React.createElement(Comp, props))
+          : '（无 server 渲染）'
+        line(label, true, html.length + ' chars')
+      } catch (e) {
+        fail++
+        line(label, false, e.message, e.stack)
+      }
+    })
+    sub.textContent = fail === 0 ? '全部通过（' + cases.length + ' 项）' : fail + ' 项失败'
+  }).catch(function (e) {
+    sub.textContent = '读取 client.js 失败：' + e.message
+  })
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+[
+  {
+    "repo": "karpathy/micrograd",
+    "ok": true,
+    "url": "https://github.com/karpathy/micrograd",
+    "desc": "A tiny scalar-valued autograd engine and a neural net library on top of it with PyTorch-like API",
+    "stars": 19585,
+    "lang": "Jupyter Notebook",
+    "pushed": "2026-08-03T04:04:05Z",
+    "archived": false
+  },
+  {
+    "repo": "karpathy/nanoGPT",
+    "ok": true,
+    "url": "https://github.com/karpathy/nanoGPT",
+    "desc": "The simplest, fastest repository for training/finetuning medium-sized GPTs.",
+    "stars": 65996,
+    "lang": "Python",
+    "pushed": "2025-11-12T19:52:34Z",
+    "archived": false
+  },
+  {
+    "repo": "karpathy/minbpe",
+    "ok": true,
+    "url": "https://github.com/karpathy/minbpe",
+    "desc": "Minimal, clean code for the Byte Pair Encoding (BPE) algorithm commonly used in LLM tokenization.",
+    "stars": 11165,
+    "lang": "Python",
+    "pushed": "2024-07-01T14:20:22Z",
+    "archived": false
+  },
+  {
+    "repo": "karpathy/llm.c",
+    "ok": true,
+    "url": "https://github.com/karpathy/llm.c",
+    "desc": "LLM training in simple, raw C/CUDA",
+    "stars": 31800,
+    "lang": "Cuda",
+    "pushed": "2025-06-26T17:03:40Z",
+    "archived": false
+  },
+  {
+    "repo": "karpathy/nanochat",
+    "ok": true,
+    "url": "https://github.com/karpathy/nanochat",
+    "desc": "The best ChatGPT that $100 can buy.",
+    "stars": 61617,
+    "lang": "Python",
+    "pushed": "2026-09-07T20:06:43Z",
+    "archived": false
+  },
+  {
+    "repo": "d2l-ai/d2l-zh",
+    "ok": true,
+    "url": "https://github.com/d2l-ai/d2l-zh",
+    "desc": "《动手学深度学习》：面向中文读者、能运行、可讨论。中英文版被70多个国家的500多所大学用于教学。",
+    "stars": 83132,
+    "lang": "Python",
+    "pushed": "2024-07-30T09:32:19Z",
+    "archived": false
+  },
+  {
+    "repo": "rasbt/LLMs-from-scratch",
+    "ok": true,
+    "url": "https://github.com/rasbt/LLMs-from-scratch",
+    "desc": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
+    "stars": 110646,
+    "lang": "Jupyter Notebook",
+    "pushed": "2026-12-27T21:32:41Z",
+    "archived": false
+  },
+  {
+    "repo": "datawhalechina/tiny-universe",
+    "ok": true,
+    "url": "https://github.com/datawhalechina/tiny-universe",
+    "desc": "《大模型白盒子构建指南》：一个全手搓的Tiny-Universe",
+    "stars": 5199,
+    "lang": "Jupyter Notebook",
+    "pushed": "2026-02-12T02:00:08Z",
+    "archived": false
+  },
+  {
+    "repo": "huggingface/transformers",
+    "ok": true,
+    "url": "https://github.com/huggingface/transformers",
+    "desc": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+    "stars": 170457,
+    "lang": "Python",
+    "pushed": "2026-12-28T14:03:09Z",
+    "archived": false
+  },
+  {
+    "repo": "huggingface/peft",
+    "ok": true,
+    "url": "https://github.com/huggingface/peft",
+    "desc": "🤗 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning.",
+    "stars": 22082,
+    "lang": "Python",
+    "pushed": "2026-12-23T11:48:36Z",
+    "archived": false
+  },
+  {
+    "repo": "huggingface/trl",
+    "ok": true,
+    "url": "https://github.com/huggingface/trl",
+    "desc": "Train transformer language models with reinforcement learning.",
+    "stars": 20111,
+    "lang": "Python",
+    "pushed": "2026-12-28T13:53:43Z",
+    "archived": false
+  },
+  {
+    "repo": "hiyouga/LlamaFactory",
+    "ok": true,
+    "url": "https://github.com/hiyouga/LlamaFactory",
+    "desc": "Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)",
+    "stars": 76737,
+    "lang": "Python",
+    "pushed": "2026-12-28T12:35:11Z",
+    "archived": false
+  },
+  {
+    "repo": "openai/tiktoken",
+    "ok": true,
+    "url": "https://github.com/openai/tiktoken",
+    "desc": "tiktoken is a fast BPE tokeniser for use with OpenAI's models.",
+    "stars": 19939,
+    "lang": "Python",
+    "pushed": "2026-11-08T08:48:20Z",
+    "archived": false
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "ok": true,
+    "url": "https://github.com/vllm-project/vllm",
+    "desc": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+    "stars": 99761,
+    "lang": "Python",
+    "pushed": "2026-12-28T14:06:16Z",
+    "archived": false
+  },
+  {
+    "repo": "ggml-org/llama.cpp",
+    "ok": true,
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "desc": "LLM inference in C/C++",
+    "stars": 141047,
+    "lang": "C++",
+    "pushed": "2026-12-28T14:19:02Z",
+    "archived": false
+  },
+  {
+    "repo": "EleutherAI/lm-evaluation-harness",
+    "ok": true,
+    "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+    "desc": "A framework for few-shot evaluation of language models.",
+    "stars": 14769,
+    "lang": "Python",
+    "pushed": "2026-12-21T14:44:09Z",
+    "archived": false
+  },
+  {
+    "repo": "openai/openai-cookbook",
+    "ok": true,
+    "url": "https://github.com/openai/openai-cookbook",
+    "desc": "Examples and guides for using the OpenAI API",
+    "stars": 78798,
+    "lang": "Python",
+    "pushed": "2026-12-28T09:00:13Z",
+    "archived": false
+  },
+  {
+    "repo": "dair-ai/Prompt-Engineering-Guide",
+    "ok": true,
+    "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+    "desc": "🐙 Guides, papers, lessons, notebooks and resources for prompt engineering, context engineering, RAG, and AI Agents.",
+    "stars": 81058,
+    "lang": "MDX",
+    "pushed": "2026-03-11T20:09:13Z",
+    "archived": false
+  },
+  {
+    "repo": "anthropics/claude-cookbooks",
+    "ok": true,
+    "url": "https://github.com/anthropics/claude-cookbooks",
+    "desc": "A collection of notebooks/recipes showcasing some fun and effective ways of using Claude.",
+    "stars": 56929,
+    "lang": "Jupyter Notebook",
+    "pushed": "2026-12-22T18:36:35Z",
+    "archived": false
+  },
+  {
+    "repo": "567-labs/instructor",
+    "ok": true,
+    "url": "https://github.com/567-labs/instructor",
+    "desc": "structured outputs for llms ",
+    "stars": 14230,
+    "lang": "Python",
+    "pushed": "2026-12-22T21:56:15Z",
+    "archived": false
+  },
+  {
+    "repo": "BerriAI/litellm",
+    "ok": true,
+    "url": "https://github.com/BerriAI/litellm",
+    "desc": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+    "stars": 66284,
+    "lang": "Python",
+    "pushed": "2026-12-28T14:14:37Z",
+    "archived": false
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "ok": true,
+    "url": "https://github.com/langchain-ai/langchain",
+    "desc": "The agent engineering platform.",
+    "stars": 151290,
+    "lang": "Python",
+    "pushed": "2026-12-28T08:11:20Z",
+    "archived": false
+  },
+  {
+    "repo": "run-llama/llama_index",
+    "ok": true,
+    "url": "https://github.com/run-llama/llama_index",
+    "desc": "LlamaIndex is the document processing platform for AI",
+    "stars": 53416,
+    "lang": "Python",
+    "pushed": "2026-12-22T22:04:05Z",
+    "archived": false
+  },
+  {
+    "repo": "datawhalechina/all-in-rag",
+    "ok": true,
+    "url": "https://github.com/datawhalechina/all-in-rag",
+    "desc": "🔍大模型应用开发实战一：RAG 技术全栈指南，在线阅读地址：https://datawhalechina.github.io/all-in-rag/",
+    "stars": 13858,
+    "lang": "Python",
+    "pushed": "2026-11-16T11:47:34Z",
+    "archived": false
+  },
+  {
+    "repo": "datawhalechina/llm-cookbook",
+    "ok": true,
+    "url": "https://github.com/datawhalechina/llm-cookbook",
+    "desc": "面向开发者的 LLM 入门教程，吴恩达大模型系列课程中文版",
+    "stars": 25089,
+    "lang": "Jupyter Notebook",
+    "pushed": "2026-12-07T05:10:14Z",
+    "archived": false
+  },
+  {
+    "repo": "qdrant/qdrant",
+    "ok": true,
+    "url": "https://github.com/qdrant/qdrant",
+    "desc": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
+    "stars": 36209,
+    "lang": "Rust",
+    "pushed": "2026-12-28T12:44:26Z",
+    "archived": false
+  },
+  {
+    "repo": "pgvector/pgvector",
+    "ok": true,
+    "url": "https://github.com/pgvector/pgvector",
+    "desc": "Open-source vector similarity search for Postgres",
+    "stars": 24139,
+    "lang": "C",
+    "pushed": "2026-12-26T17:40:43Z",
+    "archived": false
+  },
+  {
+    "repo": "FlagOpen/FlagEmbedding",
+    "ok": true,
+    "url": "https://github.com/FlagOpen/FlagEmbedding",
+    "desc": "Retrieval and Retrieval-augmented LLMs",
+    "stars": 12450,
+    "lang": "Python",
+    "pushed": "2026-10-27T09:50:16Z",
+    "archived": false
+  },
+  {
+    "repo": "microsoft/graphrag",
+    "ok": true,
+    "url": "https://github.com/microsoft/graphrag",
+    "desc": "A modular graph-based Retrieval-Augmented Generation (RAG) system",
+    "stars": 37552,
+    "lang": "Python",
+    "pushed": "2026-12-28T00:58:55Z",
+    "archived": false
+  },
+  {
+    "repo": "vibrantlabsai/ragas",
+    "ok": true,
+    "url": "https://github.com/vibrantlabsai/ragas",
+    "desc": "Supercharge Your LLM Application Evaluations 🚀",
+    "stars": 16712,
+    "lang": "Python",
+    "pushed": "2026-11-14T03:06:20Z",
+    "archived": false
+  },
+  {
+    "repo": "Unstructured-IO/unstructured",
+    "ok": true,
+    "url": "https://github.com/Unstructured-IO/unstructured",
+    "desc": "Convert documents to structured data effortlessly. Unstructured is open-source ETL solution for transforming complex documents into clean, structured formats for language models.  Visit our website to learn more about our enterprise grade Platform product for production grade workflows, partitioning, enrichments, chunking and embedding.",
+    "stars": 16045,
+    "lang": "HTML",
+    "pushed": "2026-12-28T05:07:56Z",
+    "archived": false
+  },
+  {
+    "repo": "microsoft/markitdown",
+    "ok": true,
+    "url": "https://github.com/microsoft/markitdown",
+    "desc": "Python tool for converting files and office documents to Markdown.",
+    "stars": 205021,
+    "lang": "Python",
+    "pushed": "2026-12-14T08:12:46Z",
+    "archived": false
+  },
+  {
+    "repo": "microsoft/ai-agents-for-beginners",
+    "ok": true,
+    "url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "desc": "18 Lessons to Get Started Building AI Agents",
+    "stars": 84263,
+    "lang": "Jupyter Notebook",
+    "pushed": "2026-12-19T16:54:45Z",
+    "archived": false
+  },
+  {
+    "repo": "datawhalechina/hello-agents",
+    "ok": true,
+    "url": "https://github.com/datawhalechina/hello-agents",
+    "desc": "📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程",
+    "stars": 91248,
+    "lang": "Python",
+    "pushed": "2026-12-16T08:31:49Z",
+    "archived": false
+  },
+  {
+    "repo": "huggingface/agents-course",
+    "ok": true,
+    "url": "https://github.com/huggingface/agents-course",
+    "desc": "This repository contains the Hugging Face Agents Course. ",
+    "stars": 37304,
+    "lang": "MDX",
+    "pushed": "2026-12-01T00:56:11Z",
+    "archived": false
+  },
+  {
+    "repo": "langchain-ai/langgraph",
+    "ok": true,
+    "url": "https://github.com/langchain-ai/langgraph",
+    "desc": "Build resilient agents.",
+    "stars": 46909,
+    "lang": "Python",
+    "pushed": "2026-12-27T12:17:30Z",
+    "archived": false
+  },
+  {
+    "repo": "openai/openai-agents-python",
+    "ok": true,
+    "url": "https://github.com/openai/openai-agents-python",
+    "desc": "A lightweight, powerful framework for multi-agent workflows",
+    "stars": 31626,
+    "lang": "Python",
+    "pushed": "2026-12-28T07:02:36Z",
+    "archived": false
+  },
+  {
+    "repo": "microsoft/autogen",
+    "ok": true,
+    "url": "https://github.com/microsoft/autogen",
+    "desc": "A programming framework for agentic AI",
+    "stars": 62049,
+    "lang": "Python",
+    "pushed": "2026-11-12T10:19:36Z",
+    "archived": true
+  },
+  {
+    "repo": "crewAIInc/crewAI",
+    "ok": true,
+    "url": "https://github.com/crewAIInc/crewAI",
+    "desc": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+    "stars": 62336,
+    "lang": "Python",
+    "pushed": "2026-12-28T10:31:17Z",
+    "archived": false
+  },
+  {
+    "repo": "ysymyth/ReAct",
+    "ok": true,
+    "url": "https://github.com/ysymyth/ReAct",
+    "desc": "[ICLR 2023] ReAct: Synergizing Reasoning and Acting in Language Models",
+    "stars": 4337,
+    "lang": "Jupyter Notebook",
+    "pushed": "2024-02-06T02:34:32Z",
+    "archived": false
+  },
+  {
+    "repo": "princeton-nlp/tree-of-thought-llm",
+    "ok": true,
+    "url": "https://github.com/princeton-nlp/tree-of-thought-llm",
+    "desc": "[NeurIPS 2023] Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "stars": 6107,
+    "lang": "Python",
+    "pushed": "2025-01-16T20:02:00Z",
+    "archived": false
+  },
+  {
+    "repo": "noahshinn/reflexion",
+    "ok": true,
+    "url": "https://github.com/noahshinn/reflexion",
+    "desc": "[NeurIPS 2023] Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "stars": 3475,
+    "lang": "Python",
+    "pushed": "2025-01-14T07:54:02Z",
+    "archived": false
+  },
+  {
+    "repo": "FoundationAgents/MetaGPT",
+    "ok": true,
+    "url": "https://github.com/FoundationAgents/MetaGPT",
+    "desc": "🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming",
+    "stars": 71884,
+    "lang": "Python",
+    "pushed": "2026-01-21T10:12:33Z",
+    "archived": false
+  },
+  {
+    "repo": "modelcontextprotocol/modelcontextprotocol",
+    "ok": true,
+    "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+    "desc": "Specification and documentation for the Model Context Protocol",
+    "stars": 10030,
+    "lang": "TypeScript",
+    "pushed": "2026-12-28T08:08:10Z",
+    "archived": false
+  },
+  {
+    "repo": "modelcontextprotocol/servers",
+    "ok": true,
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "desc": "Model Context Protocol Reference Servers",
+    "stars": 93267,
+    "lang": "TypeScript",
+    "pushed": "2026-12-26T01:33:07Z",
+    "archived": false
+  },
+  {
+    "repo": "modelcontextprotocol/python-sdk",
+    "ok": true,
+    "url": "https://github.com/modelcontextprotocol/python-sdk",
+    "desc": "The official Python SDK for Model Context Protocol servers and clients",
+    "stars": 25298,
+    "lang": "Python",
+    "pushed": "2026-12-23T10:42:02Z",
+    "archived": false
+  },
+  {
+    "repo": "PrefectHQ/fastmcp",
+    "ok": true,
+    "url": "https://github.com/PrefectHQ/fastmcp",
+    "desc": "🚀 The fast, Pythonic way to build MCP servers and clients.",
+    "stars": 29158,
+    "lang": "Python",
+    "pushed": "2026-12-28T14:21:45Z",
+    "archived": false
+  },
+  {
+    "repo": "microsoft/playwright-mcp",
+    "ok": true,
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "desc": "Playwright MCP server",
+    "stars": 41590,
+    "lang": "TypeScript",
+    "pushed": "2026-12-28T09:26:07Z",
+    "archived": false
+  },
+  {
+    "repo": "OpenHands/OpenHands",
+    "ok": true,
+    "url": "https://github.com/OpenHands/OpenHands",
+    "desc": "🙌 OpenHands: AI-Driven Development",
+    "stars": 96577,
+    "lang": "TypeScript",
+    "pushed": "2026-12-28T12:03:31Z",
+    "archived": false
+  },
+  {
+    "repo": "Aider-AI/aider",
+    "ok": true,
+    "url": "https://github.com/Aider-AI/aider",
+    "desc": "aider is AI pair programming in your terminal",
+    "stars": 50638,
+    "lang": "Python",
+    "pushed": "2026-05-22T14:02:20Z",
+    "archived": false
+  },
+  {
+    "repo": "anthropics/claude-quickstarts",
+    "ok": true,
+    "url": "https://github.com/anthropics/claude-quickstarts",
+    "desc": "A collection of projects designed to help developers quickly get started with building deployable applications using the Claude API",
+    "stars": 22871,
+    "lang": "Python",
+    "pushed": "2026-12-21T16:52:11Z",
+    "archived": false
+  },
+  {
+    "repo": "mem0ai/mem0",
+    "ok": true,
+    "url": "https://github.com/mem0ai/mem0",
+    "desc": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+    "stars": 71080,
+    "lang": "Python",
+    "pushed": "2026-12-16T11:30:24Z",
+    "archived": false
+  },
+  {
+    "repo": "letta-ai/letta",
+    "ok": true,
+    "url": "https://github.com/letta-ai/letta",
+    "desc": "Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.",
+    "stars": 25850,
+    "lang": null,
+    "pushed": "2026-10-18T22:28:04Z",
+    "archived": false
+  },
+  {
+    "repo": "getzep/graphiti",
+    "ok": true,
+    "url": "https://github.com/getzep/graphiti",
+    "desc": "Build Real-Time Knowledge Graphs for AI Agents",
+    "stars": 33990,
+    "lang": "Python",
+    "pushed": "2026-12-28T13:37:05Z",
+    "archived": false
+  },
+  {
+    "repo": "a2aproject/A2A",
+    "ok": false,
+    "status": 403
+  },
+  {
+    "repo": "openai/evals",
+    "ok": false,
+    "status": 403
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "ok": false,
+    "status": 403
+  },
+  {
+    "repo": "Arize-ai/phoenix",
+    "ok": false,
+    "status": 403
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "ok": false,
+    "status": 403
+  },
+  {
+    "repo": "OWASP/www-project-top-10-for-large-language-model-applications",
+    "ok": false,
+    "status": 403
+  },
+  {
+    "repo": "protectai/llm-guard",
+    "ok": false,
+    "status": 403
+  },
+  {
+    "repo": "NVIDIA/NeMo-Guardrails",
+    "ok": false,
+    "status": 403
+  }
+]

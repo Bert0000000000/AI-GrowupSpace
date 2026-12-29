@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人工作台 · 月度台账</title>
+<!-- AI 生成 2026-11-17 v2：换成「完成度 = 时间轴」+ 可切月。
+     数据源：内嵌种子 + 浏览器本地存储（按 YYYY-MM 分键）+ Markdown 粘贴导入 / 导出。
+     口径：完成率 = 完成 ÷ 登记（先加总再相除）；未记录 ≠ 0；月度分母只取工作日。 -->
+<style>
+  :root{
+    --page:#F3F1EC; --card:#FFFFFF; --ink:#1A1D21; --muted:#6B6862;
+    --line:#DFDAD0; --accent:#B4471A; --accent-soft:#FBEDE4;
+    --warm:#FBF5EC; --warm-line:#E8D9C4; --dark:#17191D; --dark-muted:#A9A49B;
+    --grey:#ECE9E2; --track:#EDE8DE; --radius:14px;
+    --shadow:0 1px 2px rgba(23,25,29,.04), 0 8px 24px rgba(23,25,29,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--page); color:var(--ink);
+    font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.45}
+
+  /* ---------- Header ---------- */
+  header{
+    height:68px; background:var(--card); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 32px; position:sticky; top:0; z-index:20;
+  }
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand-tile{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+  .brand-name{font-size:17px;font-weight:700;line-height:1.2}
+  .brand-sub{font-size:12px;color:var(--muted)}
+  .h-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;background:var(--warm);border:1px solid var(--warm-line);color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:650;white-space:nowrap;transition:.15s}
+  .btn:hover{background:var(--warm);border-color:var(--warm-line)}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary:hover{background:#9d3d16;border-color:#9d3d16}
+  .btn-ghost{background:transparent}
+  .btn-sm{height:32px;padding:0 12px;font-size:13px}
+
+  /* ---------- Layout ---------- */
+  main{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:16px;padding:20px 32px 32px;align-items:start}
+  .right-col{display:flex;flex-direction:column;gap:16px;position:sticky;top:88px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 0}
+  .card-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+  .card-meta{font-size:12px;color:var(--muted);font-weight:500}
+  .card-body{padding:14px 20px 20px}
+
+  /* ---------- 月份切换器 ---------- */
+  .month-switch{display:inline-flex;align-items:center;gap:2px;background:var(--warm);border:1px solid var(--warm-line);border-radius:10px;padding:2px}
+  .ms-btn{width:30px;height:30px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;font-size:15px;color:var(--muted);line-height:1}
+  .ms-btn:hover:not(:disabled){background:var(--card);color:var(--accent)}
+  .ms-label{min-width:92px;text-align:center;font-size:13px;font-weight:700;color:var(--ink);background:transparent;border:0;padding:0 4px;height:30px;border-radius:8px}
+  .ms-label:hover:not(:disabled){background:var(--card);color:var(--accent)}
+
+  /* ---------- 区1 ---------- */
+  .day-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:4px}
+  .day-title{font-size:24px;font-weight:750;letter-spacing:-.2px}
+  .day-sub{font-size:13px;color:var(--muted);margin-top:4px}
+  .pill-soft{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:650;white-space:nowrap}
+
+  .task{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:#F7F5F1;transition:.15s}
+  .task + .task{margin-top:8px}
+  .task:hover{background:#F1EEE7}
+  .task.done{background:var(--warm)}
+  .tick{flex:0 0 22px;width:22px;height:22px;border-radius:6px;border:1.5px solid #B8B2A6;background:var(--card);display:grid;place-items:center;transition:.15s;padding:0}
+  .task.done .tick{background:var(--accent);border-color:var(--accent)}
+  .tick svg{width:14px;height:14px;stroke:#fff;stroke-width:2.6;fill:none;opacity:0}
+  .task.done .tick svg{opacity:1}
+  .t-main{flex:1;min-width:0}
+  .t-title{font-size:15px;font-weight:600;line-height:1.45;word-break:break-word}
+  .task.done .t-title{font-weight:500;color:#8C867C;text-decoration:line-through;text-decoration-color:#D6D0C4}
+  .t-note{font-size:12px;color:var(--muted);margin-top:2px}
+  .t-tag{flex:0 0 auto;font-size:11px;font-weight:650;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px}
+  .task.done .t-tag{color:#7A7469;background:#E9E4D9}
+  .t-del{flex:0 0 auto;border:0;background:transparent;color:#B8B2A6;font-size:16px;line-height:1;padding:4px;border-radius:4px;opacity:0;transition:.15s}
+  .task:hover .t-del{opacity:1}
+  .t-del:hover{color:var(--accent);background:var(--accent-soft)}
+
+  .add-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .add-row input{flex:1;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14px;color:var(--ink);outline:none}
+  .add-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .add-row input::placeholder{color:#A8A29E}
+  .empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:13px;background:#F7F5F1;border-radius:10px}
+
+  /* ---------- 区2 日历 ---------- */
+  .icon-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:14px;color:var(--muted);padding:0}
+  .icon-btn:hover{background:var(--warm);color:var(--accent);border-color:var(--warm-line)}
+  .cal-toolbar{display:flex;align-items:center;gap:6px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal-dow{text-align:center;font-size:11px;font-weight:650;color:var(--muted);padding-bottom:2px;letter-spacing:.5px}
+  .cell{position:relative;aspect-ratio:1/1;border-radius:9px;background:var(--card);border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.12s}
+  .cell.blank{background:transparent}
+  .cell .num{font-size:13px;font-weight:600;color:var(--ink);line-height:1}
+  .cell .ratio{font-size:10px;font-weight:600;color:var(--muted);line-height:1}
+  .cell.weekend{background:#F5F3EE}
+  .cell.weekend .num{color:#8C867C}
+  .cell.holiday{background:var(--warm);border-color:var(--warm-line)}
+  .cell.holiday .num{color:var(--accent)}
+  .cell.holiday .ratio{font-size:9px;color:var(--accent);font-weight:700}
+  .cell.unrecorded{background:var(--grey)}
+  .cell.unrecorded .num{color:#A8A29E}
+  .cell.today{border-color:var(--accent);border-width:2px;box-shadow:0 0 0 3px var(--accent-soft)}
+  .cell.future .num{color:#C9C4B9}
+  .cell.clickable{cursor:pointer}
+  .cell.clickable:hover{transform:translateY(-1px);border-color:#C9C4B9}
+  .cell.active{outline:2px solid var(--accent);outline-offset:1px}
+  .cell.makeup{background:#F0F4F8;border-color:#C9D6E2}
+  .cell.makeup::after{content:"班";position:absolute;top:2px;right:3px;font-size:8px;font-weight:700;color:#4A6A85;line-height:1}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .lg{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .sw{width:12px;height:12px;border-radius:3px;border:1px solid var(--line);flex:0 0 auto}
+  .sw.wd{background:#fff}.sw.we{background:#F5F3EE}.sw.hd{background:var(--warm);border-color:var(--warm-line)}
+  .sw.ur{background:var(--grey)}.sw.td{background:#fff;border-color:var(--accent);border-width:2px}.sw.mk{background:#F0F4F8;border-color:#C9D6E2}
+
+  /* ---------- 区3 时间轴 ---------- */
+  .tl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .tl-label{font-size:12px;font-weight:650;color:var(--muted);letter-spacing:.3px}
+  .tl-value{font-size:26px;font-weight:800;color:var(--accent);line-height:1.1;letter-spacing:-.5px;margin-top:2px}
+  .tl-frac{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;font-variant-numeric:tabular-nums}
+
+  .timeline{position:relative;margin-top:16px;padding-left:2px}
+  .week{position:relative;display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:9px 10px 10px 26px;border-radius:9px;transition:.12s}
+  .week:hover{background:#FBFAF7}
+  .week + .week{margin-top:2px}
+  .week::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--track)}
+  .week:first-child::before{top:14px}
+  .week:last-child::before{bottom:calc(100% - 16px)}
+  .week::after{content:"";position:absolute;left:6px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--line);z-index:1}
+  .week.active::after{border-color:var(--accent)}
+  .week.done::after{border-color:var(--accent);background:var(--accent)}
+  .week.current{background:var(--accent-soft)}
+  .week.current::after{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .wk-top{display:flex;align-items:baseline;gap:8px}
+  .wk-tag{font-size:12px;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}
+  .wk-range{font-size:11px;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+  .wk-right{text-align:right}
+  .wk-nums{font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
+  .wk-cov{font-size:10px;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+  .week .bar{grid-column:1/-1;height:6px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:4px}
+  .week .bar > i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .4s}
+  .week.nodata .wk-nums{color:#A8A29E}
+
+  .summary{margin-top:14px;padding:14px;border-radius:10px;background:var(--dark);color:#FAF8F3}
+  .sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px}
+  .sum-row + .sum-row{margin-top:8px}
+  .sum-row b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+  .sum-row .k{color:var(--dark-muted);font-weight:500}
+  .warn{margin-top:10px;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.5;background:rgba(255,255,255,.08);color:#F3D9C8}
+
+  /* ---------- Modal / Toast ---------- */
+  .modal{position:fixed;inset:0;background:rgba(23,25,29,.45);display:none;place-items:center;z-index:50;padding:24px}
+  .modal.open{display:grid}
+  .sheet{width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.24)}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .sheet-title{font-size:16px;font-weight:700}
+  .sheet-desc{font-size:12px;color:var(--muted);margin-top:2px}
+  .sheet-body{padding:18px 22px;overflow:auto}
+  textarea{width:100%;min-height:300px;padding:14px;border-radius:10px;border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:var(--ink);background:#FBFAF7;resize:vertical;outline:none}
+  textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-top:1px solid var(--line);background:#FBFAF7;flex-wrap:wrap}
+  .hint{font-size:12px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:var(--dark);color:#fff;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1180px){
+    main{grid-template-columns:minmax(0,1fr)}
+    .right-col{position:static}
+  }
+  @media (max-width:640px){
+    header{padding:0 16px;height:auto;padding-block:10px;flex-wrap:wrap;gap:8px}
+    main{padding:14px 16px 24px}
+    .day-title{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-tile">台</div>
+    <div>
+      <div class="brand-name">个人工作台</div>
+      <div class="brand-sub">日事日毕 · 月度台账驱动</div>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="pill" id="remindPill"><span class="dot"></span><span id="remindText">09:00 计划 · 18:00 总结</span></div>
+    <button class="btn btn-ghost btn-sm" id="btnImport">粘贴记录</button>
+    <button class="btn btn-primary" id="btnExport">导出 Markdown</button>
+  </div>
+</header>
+
+<main>
+  <!-- 区1 -->
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <div class="day-head">
+      <div>
+        <div class="day-title" id="dayTitle">—</div>
+        <div class="day-sub" id="daySub">—</div>
+      </div>
+      <div class="pill-soft" id="dayRatio">未记录</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">☀ 今日计划</div>
+        <div class="card-meta" id="planMeta">—</div>
+      </div>
+      <div class="card-body">
+        <div id="planList"></div>
+        <div class="add-row">
+          <input id="newTask" placeholder="记一件事，回车保存" autocomplete="off">
+          <button class="btn" id="btnAdd">添加</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">✓ 已完成</div>
+        <div class="card-meta" id="doneMeta">—</div>
+      </div>
+      <div class="card-body">
+        <div id="doneList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区2 + 区3 -->
+  <aside class="right-col">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title" id="calTitle">—</div>
+        <div class="cal-toolbar">
+          <button class="icon-btn" id="prevMonth" title="上个月">‹</button>
+          <button class="icon-btn" id="todayBtn" title="回到本月">今</button>
+          <button class="icon-btn" id="nextMonth" title="下个月">›</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend">
+          <span class="lg"><i class="sw wd"></i>工作日</span>
+          <span class="lg"><i class="sw we"></i>周末</span>
+          <span class="lg"><i class="sw hd"></i>法定节假日</span>
+          <span class="lg"><i class="sw ur"></i>无记录</span>
+          <span class="lg"><i class="sw td"></i>今天</span>
+          <span class="lg"><i class="sw mk"></i>调休上班</span>
+          <span class="lg">格内：完成 / 登记</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">完成度时间轴</div>
+        <div class="month-switch">
+          <button class="ms-btn" id="tlPrev" title="上个月">‹</button>
+          <button class="ms-label" id="tlLabel" title="回到本月">—</button>
+          <button class="ms-btn" id="tlNext" title="下个月">›</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="tl-head">
+          <div>
+            <div class="tl-label">本月完成度</div>
+            <div class="tl-value" id="monthPct">—</div>
+            <div class="tl-frac" id="monthFrac">—</div>
+          </div>
+          <div style="text-align:right">
+            <div class="tl-label">已记录工作日</div>
+            <div class="tl-frac" id="monthCov" style="font-size:18px;font-weight:800;color:var(--ink)">—</div>
+          </div>
+        </div>
+        <div class="timeline" id="weekList"></div>
+        <div class="summary">
+          <div class="sum-row"><span class="k">累计 完成 / 登记</span><b id="sumFrac">—</b></div>
+          <div class="sum-row"><span class="k">已记录工作日</span><span id="sumDays" style="font-weight:700">—</span></div>
+          <div class="sum-row"><span class="k">未完成池结转</span><span id="sumPool" style="font-weight:700">—</span></div>
+          <div class="warn" id="sumWarn" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title">导入任务记录 · <span id="importMonth">—</span></div>
+        <div class="sheet-desc">粘贴当月台账里的 Markdown 表格，或点「载入当前数据」后编辑</div>
+      </div>
+      <button class="icon-btn" id="closeModal" title="关闭">✕</button>
+    </div>
+    <div class="sheet-body">
+      <textarea id="importArea" spellcheck="false"></textarea>
+    </div>
+    <div class="sheet-foot">
+      <span class="hint" id="importHint">表头需含「日期 / 类型 / 登记 / 完成」</span>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm" id="loadCurrent">载入当前数据</button>
+        <button class="btn btn-primary btn-sm" id="applyImport">解析并保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 换成 4-系统舱/数据/<年份> 法定节假日与调休.md 里的数据块即可更新节假日 */
+  var STORE_KEY = "dsh-workbench-v2:";
+  var MIN_MONTH = "2026-01";
+  var MAX_MONTH = "2027-12";
+  var NOW = new Date();
+  var DOW = ["周日","周一","周二","周三","周四","周五","周六"];
+
+  /* ========== 1. 种子数据：{"YYYY-MM": {records:{}, tasks:{}}} ========== */
+  var SEED = {
+    "2026-11": {
+      records: {
+        "2026-11-17": { type:"工作日", total:3, planned:3, done:2, carry:1, note:"示例数据：整理本周计划" },
+        "2026-11-18": { type:"工作日", total:0, planned:0, done:0, carry:0, note:"未记录" }
+      },
+      tasks: {
+        "2026-11-17": [
+          { id:"t1", title:"整理本周待办清单", tag:"计划", done:true,  note:"09:40 完成 · 示例数据" },
+          { id:"t2", title:"阅读《Agent 技能书》第一章", tag:"学习", done:true,  note:"10:25 完成 · 示例数据" },
+          { id:"t3", title:"完成月度复盘初稿", tag:"复盘", done:false, note:"示例任务，可自由替换" }
+        ]
+      }
+    },
+    "2026-10": {
+      records: {
+        "2026-10-20": { type:"工作日", total:4, planned:4, done:3, carry:1, note:"" },
+        "2026-10-21": { type:"工作日", total:5, planned:4, done:5, carry:0, note:"" },
+        "2026-10-22": { type:"工作日", total:2, planned:2, done:1, carry:1, note:"" },
+        "2026-10-23": { type:"工作日", total:3, planned:3, done:3, carry:0, note:"" },
+        "2026-10-27": { type:"工作日", total:4, planned:3, done:2, carry:2, note:"示例数据：会议较多" },
+        "2026-10-28": { type:"工作日", total:3, planned:3, done:3, carry:0, note:"" }
+      },
+      tasks: {}
+    }
+  };
+
+  /* 数据来自 4-系统舱/数据/<年份> 法定节假日与调休.md（国务院通知 → holiday-cn） */
+  var HOLIDAYS = {
+    /* 2026 国务院办公厅通知 */
+    "2026-01-01":"元旦", "2026-01-02":"元旦", "2026-01-03":"元旦", "2026-02-15":"春节", "2026-02-16":"除夕", "2026-02-17":"春节",
+    "2026-02-18":"春节", "2026-02-19":"春节", "2026-02-20":"春节", "2026-02-21":"春节", "2026-02-22":"春节", "2026-02-23":"春节",
+    "2026-04-04":"清明", "2026-04-05":"清明", "2026-04-06":"清明", "2026-05-01":"劳动", "2026-05-02":"劳动", "2026-05-03":"劳动",
+    "2026-05-04":"劳动", "2026-05-05":"劳动", "2026-06-19":"端午", "2026-06-20":"端午", "2026-06-21":"端午", "2026-09-25":"中秋",
+    "2026-09-26":"中秋", "2026-09-27":"中秋", "2026-10-01":"国庆", "2026-10-02":"国庆", "2026-10-03":"国庆", "2026-10-04":"国庆",
+    "2026-10-05":"国庆", "2026-10-06":"国庆", "2026-10-07":"国庆",
+    /* 2027 国务院办公厅通知 */
+    "2027-01-01":"元旦", "2027-01-02":"元旦", "2027-01-03":"元旦", "2027-02-05":"春节", "2027-02-06":"春节", "2027-02-07":"春节",
+    "2027-02-08":"春节", "2027-02-09":"春节", "2027-02-10":"春节", "2027-02-11":"春节", "2027-02-12":"春节", "2027-02-13":"春节",
+    "2027-04-03":"清明", "2027-04-04":"清明", "2027-04-05":"清明", "2027-05-01":"劳动", "2027-05-02":"劳动", "2027-05-03":"劳动",
+    "2027-05-04":"劳动", "2027-05-05":"劳动", "2027-06-09":"端午", "2027-09-15":"中秋", "2027-10-01":"国庆", "2027-10-02":"国庆",
+    "2027-10-03":"国庆", "2027-10-04":"国庆", "2027-10-05":"国庆", "2027-10-06":"国庆", "2027-10-07":"国庆"
+  };
+  /* 调休补班：本来是周末但上班，计入工作日 */
+  var MAKEUP = [
+    "2026-01-04", "2026-02-14", "2026-02-28", "2026-05-09", "2026-09-20", "2026-10-10", "2027-01-31", "2027-02-14", "2027-05-08", "2027-09-26", "2027-10-09"
+  ];
+
+  /* ========== 2. 存储（按月份分键） ========== */
+  function storeGet(k, fb){ try{ var r = localStorage.getItem(STORE_KEY + k); return r ? JSON.parse(r) : fb; }catch(e){ return fb; } }
+  function storeSet(k, v){ try{ localStorage.setItem(STORE_KEY + k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+
+  function monthData(mk){
+    var seed = SEED[mk] || { records:{}, tasks:{} };
+    return {
+      records: storeGet("records:" + mk, seed.records),
+      tasks:   storeGet("tasks:" + mk,   seed.tasks)
+    };
+  }
+  function saveRecords(mk, v){ storeSet("records:" + mk, v); }
+  function saveTasks(mk, v){ storeSet("tasks:" + mk, v); }
+
+  /* ========== 3. 日期工具 ========== */
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function mKey(y, m){ return y + "-" + pad(m); }
+  function parseMonth(mk){ var p = mk.split("-"); return { y:+p[0], m:+p[1] }; }
+  function dKey(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function daysIn(y, m){ return new Date(y, m, 0).getDate(); }
+  function todayKey(){ return dKey(NOW); }
+  function thisMonth(){ return mKey(NOW.getFullYear(), NOW.getMonth()+1); }
+  function shiftMonth(mk, delta){
+    var p = parseMonth(mk);
+    var d = new Date(p.y, p.m - 1 + delta, 1);
+    return mKey(d.getFullYear(), d.getMonth()+1);
+  }
+  function inRange(mk){ return mk >= MIN_MONTH && mk <= MAX_MONTH; }
+
+  function typeOf(d){
+    var k = dKey(d);
+    if(MAKEUP.indexOf(k) >= 0) return "工作日";   /* 调休补班：周末上班 */
+    if(HOLIDAYS[k]) return "节假日";
+    var w = d.getDay();
+    return (w === 0 || w === 6) ? "周末" : "工作日";
+  }
+
+  /* 当前状态 */
+  var viewMonth = thisMonth();
+  if(!inRange(viewMonth)) viewMonth = "2026-11";
+  var selectedKey = null;
+  (function initSelected(){
+    var t = todayKey();
+    if(t.slice(0,7) === viewMonth){ selectedKey = t; return; }
+    // 选该月里最近一个有记录的日子，否则 1 号
+    var data = monthData(viewMonth);
+    var keys = Object.keys(data.records).sort();
+    selectedKey = keys.length ? keys[keys.length-1] : viewMonth + "-01";
+  })();
+
+  var data = monthData(viewMonth);
+
+  /* ========== 4. 区1 ========== */
+  function renderDay(){
+    var d = new Date(selectedKey + "T00:00:00");
+    var tk = data.tasks[selectedKey] || [];
+    var doneN = tk.filter(function(t){ return t.done; }).length;
+    var totalN = tk.length;
+
+    document.getElementById("dayTitle").textContent =
+      d.getFullYear() + " 年 " + (d.getMonth()+1) + " 月 " + d.getDate() + " 日 · " + DOW[d.getDay()];
+
+    document.getElementById("daySub").textContent =
+      (tk.length ? "今日登记 " + totalN + " 件事" : "今天还没有登记任务") +
+      " · " + typeOf(d) + (selectedKey === todayKey() ? " · 今天" : "");
+
+    var ratioEl = document.getElementById("dayRatio");
+    if(totalN === 0){
+      ratioEl.textContent = "未记录";
+      ratioEl.style.background = "var(--grey)";
+      ratioEl.style.color = "#8C867C";
+    }else{
+      var pct = Math.round(doneN / totalN * 100);
+      ratioEl.textContent = "已完成 " + doneN + " / " + totalN + "  ·  " + pct + "%";
+      ratioEl.style.background = "var(--accent-soft)";
+      ratioEl.style.color = "var(--accent)";
+    }
+
+    var planBox = document.getElementById("planList");
+    var doneBox = document.getElementById("doneList");
+    planBox.innerHTML = ""; doneBox.innerHTML = "";
+
+    var pending = tk.filter(function(t){ return !t.done; });
+    var finished = tk.filter(function(t){ return t.done; });
+
+    if(pending.length === 0){
+      planBox.innerHTML = '<div class="empty">' + (tk.length ? "今天的任务都收口了 ✓" : "先记一件事，回车保存") + '</div>';
+    }else{ pending.forEach(function(t){ planBox.appendChild(taskEl(t)); }); }
+
+    if(finished.length === 0){
+      doneBox.innerHTML = '<div class="empty">还没有完成的任务</div>';
+    }else{ finished.forEach(function(t){ doneBox.appendChild(taskEl(t)); }); }
+
+    document.getElementById("planMeta").textContent = pending.length ? "待办 " + pending.length + " 件" : "全部完成";
+    document.getElementById("doneMeta").textContent = finished.length ? finished.length + " 项 · 完成度 " + Math.round(doneN/totalN*100) + "%" : "—";
+
+    syncRecordFromTasks();
+  }
+
+  function taskEl(t){
+    var wrap = document.createElement("div");
+    wrap.className = "task" + (t.done ? " done" : "");
+
+    var tick = document.createElement("button");
+    tick.className = "tick";
+    tick.setAttribute("aria-label", t.done ? "标记为未完成" : "标记为完成");
+    tick.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"/></svg>';
+    tick.addEventListener("click", function(){
+      t.done = !t.done;
+      saveTasks(viewMonth, data.tasks);
+      renderDay(); renderCalendar(); renderTimeline();
+    });
+
+    var main = document.createElement("div");
+    main.className = "t-main";
+    var title = document.createElement("div");
+    title.className = "t-title";
+    title.textContent = t.title;
+    main.appendChild(title);
+    if(t.note){
+      var note = document.createElement("div");
+      note.className = "t-note";
+      note.textContent = t.note;
+      main.appendChild(note);
+    }
+
+    var del = document.createElement("button");
+    del.className = "t-del";
+    del.textContent = "✕";
+    del.title = "删除这条";
+    del.addEventListener("click", function(){
+      data.tasks[selectedKey] = data.tasks[selectedKey].filter(function(x){ return x.id !== t.id; });
+      saveTasks(viewMonth, data.tasks);
+      renderDay(); renderCalendar(); renderTimeline();
+    });
+
+    wrap.appendChild(tick); wrap.appendChild(main);
+    if(t.tag){
+      var tag = document.createElement("span");
+      tag.className = "t-tag"; tag.textContent = t.tag;
+      wrap.appendChild(tag);
+    }
+    wrap.appendChild(del);
+    return wrap;
+  }
+
+  function syncRecordFromTasks(){
+    var tk = data.tasks[selectedKey] || [];
+    var d = new Date(selectedKey + "T00:00:00");
+    var rec = data.records[selectedKey] || { type: typeOf(d), total:0, planned:0, done:0, carry:0, note:"" };
+    rec.type = rec.type || typeOf(d);
+    rec.total = tk.length;
+    rec.done = tk.filter(function(t){ return t.done; }).length;
+    rec.carry = Math.max(0, tk.length - rec.done);
+    data.records[selectedKey] = rec;
+    saveRecords(viewMonth, data.records);
+  }
+
+  function addTask(text){
+    var v = (text || "").trim();
+    if(!v) return;
+    if(!data.tasks[selectedKey]) data.tasks[selectedKey] = [];
+    data.tasks[selectedKey].push({ id:"t" + Date.now(), title:v, tag:"临时", done:false, note:"" });
+    saveTasks(viewMonth, data.tasks);
+    renderDay(); renderCalendar(); renderTimeline();
+  }
+
+  /* ========== 5. 区2 日历 ========== */
+  function renderCalendar(){
+    var p = parseMonth(viewMonth);
+    document.getElementById("calTitle").textContent = p.y + " 年 " + p.m + " 月";
+
+    var grid = document.getElementById("calGrid");
+    grid.innerHTML = "";
+    ["一","二","三","四","五","六","日"].forEach(function(w){
+      var el = document.createElement("div");
+      el.className = "cal-dow"; el.textContent = w;
+      grid.appendChild(el);
+    });
+
+    var offset = (new Date(p.y, p.m-1, 1).getDay() + 6) % 7;
+    for(var i=0;i<offset;i++){
+      var b = document.createElement("div");
+      b.className = "cell blank";
+      grid.appendChild(b);
+    }
+
+    var dim = daysIn(p.y, p.m);
+    var tk = todayKey();
+    for(var day=1; day<=dim; day++){
+      var d = new Date(p.y, p.m-1, day);
+      var k = dKey(d);
+      var ty = typeOf(d);
+      var rec = data.records[k];
+      var cell = document.createElement("div");
+      cell.className = "cell";
+      if(ty === "周末") cell.classList.add("weekend");
+      if(ty === "节假日") cell.classList.add("holiday");
+      if(MAKEUP.indexOf(k) >= 0) cell.classList.add("makeup");
+      if(k === tk) cell.classList.add("today");
+      if(k === selectedKey) cell.classList.add("active");
+      if(d > NOW && k !== tk) cell.classList.add("future");
+
+      if(rec && rec.total > 0){
+        cell.classList.add("clickable");
+        cell.innerHTML = '<div class="num">' + day + '</div><div class="ratio">' + rec.done + '/' + rec.total + '</div>';
+      }else if(rec && rec.note === "未记录"){
+        cell.classList.add("unrecorded", "clickable");
+        cell.innerHTML = '<div class="num">' + day + '</div><div class="ratio">—</div>';
+      }else if(ty === "节假日"){
+        cell.innerHTML = '<div class="num">' + day + '</div><div class="ratio">假</div>';
+      }else{
+        cell.innerHTML = '<div class="num">' + day + '</div>';
+      }
+
+      cell.addEventListener("click", (function(kk){
+        return function(){ selectedKey = kk; renderDay(); renderCalendar(); };
+      })(k));
+      grid.appendChild(cell);
+    }
+  }
+
+  /* ========== 6. 区3 时间轴 ========== */
+  function weeksOf(y, m){
+    var out = [], cur = [], dim = daysIn(y, m);
+    for(var day=1; day<=dim; day++){
+      var d = new Date(y, m-1, day);
+      cur.push(d);
+      if(d.getDay() === 0 || day === dim){ out.push(cur); cur = []; }
+    }
+    return out;
+  }
+
+  function pctOf(a, b){ return b > 0 ? Math.round(a / b * 100) : null; }
+
+  function renderTimeline(){
+    var p = parseMonth(viewMonth);
+    document.getElementById("tlLabel").textContent = p.y + "." + pad(p.m);
+
+    var workDays = 0, workRecorded = 0, sumTotal = 0, sumDone = 0, sumCarry = 0;
+    var dim = daysIn(p.y, p.m);
+    for(var day=1; day<=dim; day++){
+      var d = new Date(p.y, p.m-1, day);
+      var rec = data.records[dKey(d)];
+      if(typeOf(d) === "工作日") workDays++;
+      if(rec && rec.total > 0){
+        if(typeOf(d) === "工作日") workRecorded++;
+        sumTotal += rec.total; sumDone += rec.done; sumCarry += (rec.carry || 0);
+      }
+    }
+
+    var mPct = pctOf(sumDone, sumTotal);
+    document.getElementById("monthPct").textContent = mPct === null ? "—" : mPct + "%";
+    document.getElementById("monthFrac").textContent = sumTotal ? sumDone + " / " + sumTotal + " 件任务" : "本月暂无记录";
+    document.getElementById("monthCov").textContent = workRecorded + " / " + workDays;
+
+    var box = document.getElementById("weekList");
+    box.innerHTML = "";
+    var tKey = todayKey();
+    var weeks = weeksOf(p.y, p.m);
+
+    weeks.forEach(function(wk, idx){
+      var wdCount = 0, recorded = 0, wt = 0, wd = 0, isCurrent = false;
+      wk.forEach(function(d){
+        var k = dKey(d), rec = data.records[k], ty = typeOf(d);
+        if(ty === "工作日") wdCount++;
+        if(k === tKey) isCurrent = true;
+        if(rec && rec.total > 0){ recorded++; wt += rec.total; wd += rec.done; }
+      });
+
+      var pr = pctOf(wd, wt);
+      var row = document.createElement("div");
+      row.className = "week";
+      if(!wt) row.classList.add("nodata");
+      if(pr === 100 && wt) row.classList.add("done");
+      else if(wt) row.classList.add("active");
+      if(isCurrent) row.classList.add("current");
+
+      var a = wk[0], b = wk[wk.length-1];
+      var range;
+      if(a.getMonth() === b.getMonth()){
+        range = pad(a.getMonth()+1) + "-" + pad(a.getDate()) + " ~ " + pad(b.getMonth()+1) + "-" + pad(b.getDate());
+      }else{
+        range = (a.getFullYear() + "-" + pad(a.getMonth()+1)) + "-" + pad(a.getDate()) + " ~ " + pad(b.getMonth()+1) + "-" + pad(b.getDate());
+      }
+
+      row.innerHTML =
+        '<div class="wk-top"><span class="wk-tag">第 ' + (idx+1) + ' 周</span><span class="wk-range">' + range + ' · 工作日 ' + wdCount + '</span></div>' +
+        '<div class="wk-right"><div class="wk-nums">' + (wt ? wd + ' / ' + wt : '—') + '</div><div class="wk-cov">已记录 ' + recorded + '/' + (idx===0||idx===weeks.length-1 ? wdCount : wdCount) + '</div></div>' +
+        '<div class="bar"><i style="width:' + (pr === null ? 0 : pr) + '%"></i></div>' +
+        '<div style="grid-column:1/-1;display:flex;justify-content:flex-end;font-size:10px;color:var(--muted);font-weight:600;margin-top:-2px">' + (pr === null ? '无记录' : pr + '%') + '</div>';
+
+      box.appendChild(row);
+    });
+
+    if(!box.children.length){ box.innerHTML = '<div class="empty">这个月没有可显示的周</div>'; }
+
+    document.getElementById("sumFrac").textContent = sumDone + " / " + sumTotal;
+    document.getElementById("sumDays").textContent = workRecorded + " / " + workDays + " 天";
+    document.getElementById("sumPool").textContent = sumCarry + " 项";
+
+    var warn = document.getElementById("sumWarn");
+    var coverage = workDays ? workRecorded / workDays : 0;
+    if(sumTotal === 0){
+      warn.style.display = "block";
+      warn.textContent = "这个月还没有任何记录。补一条任务的登记与完成，时间轴才会长出来。";
+    }else if(coverage < 0.6){
+      warn.style.display = "block";
+      warn.textContent = "只有 " + workRecorded + " 个工作日有记录（共 " + workDays + " 个），这个完成率的支撑不足，仅供参考。";
+    }else if(sumCarry / sumTotal > 0.35){
+      warn.style.display = "block";
+      warn.textContent = "结转占到登记量 " + Math.round(sumCarry/sumTotal*100) + "%，计划很可能定得太满。";
+    }else{
+      warn.style.display = "none";
+    }
+
+    document.getElementById("tlPrev").disabled = !inRange(shiftMonth(viewMonth, -1));
+    document.getElementById("tlNext").disabled = !inRange(shiftMonth(viewMonth, 1));
+  }
+
+  /* ========== 7. 切月 ========== */
+  function switchMonth(mk){
+    if(!inRange(mk)){ toast("支持范围 " + MIN_MONTH + " ~ " + MAX_MONTH); return; }
+    viewMonth = mk;
+    data = monthData(viewMonth);
+    var t = todayKey();
+    if(t.slice(0,7) === viewMonth){
+      selectedKey = t;
+    }else{
+      var keys = Object.keys(data.records).sort();
+      selectedKey = keys.length ? keys[keys.length-1] : viewMonth + "-01";
+    }
+    renderAll();
+  }
+
+  function renderAll(){ renderDay(); renderCalendar(); renderTimeline(); }
+
+  /* ========== 8. 导入 / 导出 ========== */
+  function buildTable(){
+    var head = "| 日期 | 周几 | 类型 | 登记 | 其中计划内 | 完成 | 未完成结转 | 备注 |\n" +
+               "|------|------|------|-----:|-----:|-----:|-----:|------|\n";
+    var keys = Object.keys(data.records).sort();
+    var rows = keys.map(function(k){
+      var r = data.records[k], d = new Date(k + "T00:00:00");
+      return "| " + k.slice(5) + " | " + DOW[d.getDay()] + " | " + (r.type || "工作日") + " | " +
+             r.total + " | " + (r.planned||0) + " | " + r.done + " | " + (r.carry||0) + " | " + (r.note||"") + " |";
+    }).join("\n");
+    return head + rows;
+  }
+
+  function exportMarkdown(){
+    var full = buildTable() + "\n\n<!-- 导出 " + new Date().toLocaleString("zh-CN") + " · " + viewMonth + " -->\n";
+    copyText(full, "已复制 " + viewMonth + " 的记录表，粘进当月台账覆盖原表");
+  }
+
+  function parseMarkdownTable(text){
+    var lines = text.split(/\r?\n/).filter(function(l){ return l.trim().indexOf("|") >= 0; });
+    var header = null, out = {}, count = 0;
+    lines.forEach(function(line){
+      var cells = line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c){ return c.trim(); });
+      if(cells.every(function(c){ return /^:?-{2,}:?$/.test(c); })) return;
+      if(!header){
+        if(cells.indexOf("日期") >= 0) header = cells;
+        return;
+      }
+      function col(name){ var i = header.indexOf(name); return i >= 0 ? cells[i] : ""; }
+      var raw = col("日期");
+      if(!/^(\d{4}-)?\d{1,2}-\d{1,2}$/.test(raw)) return;
+      var k = raw.length <= 5 ? viewMonth + "-" + raw : raw;
+      out[k] = {
+        type: col("类型") || "工作日",
+        total: parseInt(col("登记"), 10) || 0,
+        planned: parseInt(col("其中计划内"), 10) || 0,
+        done: parseInt(col("完成"), 10) || 0,
+        carry: parseInt(col("未完成结转"), 10) || 0,
+        note: col("备注") || ""
+      };
+      count++;
+    });
+    return { data: out, count: count };
+  }
+
+  function copyText(text, msg){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ toast(msg); }, function(){ fallbackCopy(text, msg); });
+    }else{ fallbackCopy(text, msg); }
+  }
+  function fallbackCopy(text, msg){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(msg); }catch(e){ toast("复制失败，请手动全选复制"); }
+    document.body.removeChild(ta);
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
+
+  /* ========== 9. 交互 ========== */
+  document.getElementById("btnAdd").addEventListener("click", function(){
+    var inp = document.getElementById("newTask");
+    addTask(inp.value); inp.value = ""; inp.focus();
+  });
+  document.getElementById("newTask").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ addTask(this.value); this.value = ""; }
+  });
+  document.getElementById("btnExport").addEventListener("click", exportMarkdown);
+
+  var modal = document.getElementById("modal");
+  var area = document.getElementById("importArea");
+  document.getElementById("btnImport").addEventListener("click", function(){
+    area.value = "";
+    document.getElementById("importMonth").textContent = viewMonth;
+    document.getElementById("importHint").textContent = "表头需含「日期 / 类型 / 登记 / 完成」；日期写 11-17 或 2026-11-17 都行";
+    modal.classList.add("open"); area.focus();
+  });
+  document.getElementById("closeModal").addEventListener("click", function(){ modal.classList.remove("open"); });
+  modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("open"); });
+
+  document.getElementById("loadCurrent").addEventListener("click", function(){ area.value = buildTable(); });
+
+  document.getElementById("applyImport").addEventListener("click", function(){
+    var res = parseMarkdownTable(area.value);
+    if(!res.count){
+      document.getElementById("importHint").textContent = "没解析到有效行，检查表头是否含「日期 / 登记 / 完成」";
+      return;
+    }
+    data.records = res.data;
+    saveRecords(viewMonth, data.records);
+    renderAll();
+    modal.classList.remove("open");
+    toast("已导入 " + res.count + " 天记录到 " + viewMonth);
+  });
+
+  document.getElementById("prevMonth").addEventListener("click", function(){ switchMonth(shiftMonth(viewMonth, -1)); });
+  document.getElementById("nextMonth").addEventListener("click", function(){ switchMonth(shiftMonth(viewMonth, 1)); });
+  document.getElementById("tlPrev").addEventListener("click", function(){ switchMonth(shiftMonth(viewMonth, -1)); });
+  document.getElementById("tlNext").addEventListener("click", function(){ switchMonth(shiftMonth(viewMonth, 1)); });
+  document.getElementById("tlLabel").addEventListener("click", function(){ switchMonth(thisMonth()); });
+  document.getElementById("todayBtn").addEventListener("click", function(){ switchMonth(thisMonth()); });
+
+  /* 提醒状态条 */
+  (function(){
+    var h = NOW.getHours();
+    var el = document.getElementById("remindText");
+    var pill = document.getElementById("remindPill");
+    if(h < 9){ el.textContent = "等待 09:00 计划提醒"; }
+    else if(h < 18){ el.textContent = "09:00 计划已发 · 18:00 待总结"; }
+    else{
+      el.textContent = "18:00 总结时间到";
+      pill.style.background = "var(--accent)"; pill.style.borderColor = "var(--accent)"; pill.style.color = "#fff";
+      var dot = pill.querySelector(".dot");
+      if(dot) dot.style.background = "#fff";
+    }
+  })();
+
+  /* ========== 10. 首屏 ========== */
+  renderAll();
+})();
+</script>
+</body>
+</html>
